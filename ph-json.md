@@ -1,0 +1,13 @@
+Another simple library to read and write JSON documents and streams using a custom parser.
+
+## Maven usage
+
+Add the following to your pom.xml to use this artifact:
+
+```xml
+<dependency>
+  <groupId>com.helger.commons</groupId>
+  <artifactId>ph-json</artifactId>
+  <version>x.y.z</version>
+</dependency>
+```
