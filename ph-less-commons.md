@@ -13,6 +13,8 @@ Add the following to your pom.xml to use this artifact:
 </dependency>
 ```
 
+Note: the Maven groupId changed in v10 from `com.helger` to `com.helger.commons`
+
 ## Contents
 
   * `com.helger.lesscommons.charset` - special String encoder/decoder based on ByteBuffer
