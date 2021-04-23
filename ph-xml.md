@@ -1,6 +1,7 @@
 A special XML reading and writing project.
 
 ## Maven usage
+
 Add the following to your pom.xml to use this artifact:
 
 ```xml
@@ -11,7 +12,9 @@ Add the following to your pom.xml to use this artifact:
 </dependency>
 ```
 
-## Packages
+Note: the Maven groupId changed in v10 from `com.helger` to `com.helger.commons`
+
+## Contents
 
   * `com.helger.xml` - utility classes to work with standard W3C nodes
   * `com.helger.xml.dom` - XML utility classes only relevant for DOM

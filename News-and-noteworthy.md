@@ -1,6 +1,7 @@
 # Releases
 
 * v10.0.1 - work in progress
+    * Started the explicit Wiki
     * Added `CHttpHeader.HOST`
     * Extended `Copy*StreamBuilder` with `limit (Long)`
     * Added `Predicates.and` and `Predicates.or`

@@ -1,4 +1,5 @@
 ## Maven usage
+
 Add the following to your pom.xml to use this artifact:
 
 ```xml

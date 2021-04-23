@@ -1,4 +1,6 @@
 * [[Home]]
+    * [[ph-commons]]
+    * [[ph-xml]]
 * [[News and noteworthy]]
 * [[License]]
 * [[History]]
