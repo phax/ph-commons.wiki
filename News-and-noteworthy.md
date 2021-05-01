@@ -1,14 +1,16 @@
 # Releases
 
-* v10.0.1 - work in progress
+* v10.0 - work in progress
     * Started the explicit Wiki
     * Added `CHttpHeader.HOST`
     * Extended `Copy*StreamBuilder` with `limit (Long)`
     * Added `Predicates.and` and `Predicates.or`
     * Create new classes `XMLOffsetDate` and `AdapterXMLOffsetDate` similar to `OffsetDate` but with an optional zone offset
+    * Create new classes `XMLOffsetTime` and `AdapterXMLOffsetTime` similar to `OffsetTime` but with an optional zone offset
+    * Create new classes `XMLOffsetDateTime` and `AdapterXMLOffsetDateTime` similar to `OffsetDateTime` but with an optional zone offset
     * Added method `Version.hasQualifier`
     * Changed `Version.parse` to use the new format by default. Added `Version.parseDotOnly` for the old version.
-    * Added missing `PDTToString.getAsString (OffsetDate)` overloads
+    * Added missing `PDTToString.getAsString` overloads
 * v10.0.0 - 2021-03-21
     * Changed Maven groupId from `com.helger` to `com.helger.commons`
     * The submodule `ph-xml` no longer depends on `ph-collection`
