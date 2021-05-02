@@ -1,6 +1,6 @@
 # Releases
 
-* v10.0 - work in progress
+* v10.1.0 - 2021-05-02
     * Started the explicit Wiki
     * Added `CHttpHeader.HOST`
     * Extended `Copy*StreamBuilder` with `limit (Long)`
@@ -11,6 +11,7 @@
     * Added method `Version.hasQualifier`
     * Changed `Version.parse` to use the new format by default. Added `Version.parseDotOnly` for the old version.
     * Added missing `PDTToString.getAsString` overloads
+    * Avoid the inclusion of JAXB and JAX-WS implementation artefacts
 * v10.0.0 - 2021-03-21
     * Changed Maven groupId from `com.helger` to `com.helger.commons`
     * The submodule `ph-xml` no longer depends on `ph-collection`
