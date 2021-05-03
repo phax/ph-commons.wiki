@@ -15,7 +15,13 @@
     * Added method `Version.hasQualifier`
     * Changed `Version.parse` to use the new format by default. Added `Version.parseDotOnly` for the old version.
     * Added missing `PDTToString.getAsString` overloads
-    * Avoid the inclusion of JAXB and JAX-WS implementation artefacts
+    * Avoid the inclusion of JAXB and JAX-WS implementation artefacts. The JAXB implementation must now explicitly be added to an application pom.xml e.g. like this:
+```xml
+<dependency>
+  <groupId>com.sun.xml.bind</groupId>
+  <artifactId>jaxb-impl</artifactId>
+</dependency>
+```
 * v10.0.0 - 2021-03-21
     * Changed Maven groupId from `com.helger` to `com.helger.commons`
     * The submodule `ph-xml` no longer depends on `ph-collection`
