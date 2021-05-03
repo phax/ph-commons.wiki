@@ -2,6 +2,8 @@
 
 * v10.1.2 - work in progress
     * Added type converter for destination type `XMLOffsetDateTime`
+    * Added type converters from the `XMLOffset*` classes to `String`
+    * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
 * v10.1.1 - 2021-05-02
     * Build with Java 1.8 instead of Java 11 because of binary incompatibility with `ByteBuffer.flip()` signature
 * v10.1.0 - 2021-05-02
