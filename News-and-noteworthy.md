@@ -6,6 +6,7 @@
     * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
     * Fixed an error that `PDTToString` with an `OffsetDate` would try to use a time formatter
     * `PDTToString` now handles `ZoneOffset` and `ZoneId` better
+    * Added `XMLHelper.getChildElementOfNames` as a sanity method
 * v10.1.1 - 2021-05-02
     * Build with Java 1.8 instead of Java 11 because of binary incompatibility with `ByteBuffer.flip()` signature
 * v10.1.0 - 2021-05-02
