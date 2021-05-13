@@ -1,12 +1,12 @@
 # Releases
 
-* v10.1.2 - work in progress
+* v10.1.2 - 2021-05-13
     * Added type converter for destination type `XMLOffsetDateTime`
-    * Added type converters from the `XMLOffset*` classes to `String`
     * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
     * Fixed an error that `PDTToString` with an `OffsetDate` would try to use a time formatter
     * `PDTToString` now handles `ZoneOffset` and `ZoneId` better
     * Added `XMLHelper.getChildElementOfNames` as a sanity method
+    * Favouring `XMLOffset*.toString` over the `getAsString` variant for better interoperability
 * v10.1.1 - 2021-05-02
     * Build with Java 1.8 instead of Java 11 because of binary incompatibility with `ByteBuffer.flip()` signature
 * v10.1.0 - 2021-05-02
