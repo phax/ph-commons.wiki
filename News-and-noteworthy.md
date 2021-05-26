@@ -1,5 +1,7 @@
 # Releases
 
+* v10.1.3 - work in progess
+    * Made `XMLOffset(Date|Time|DateTime)` implement `Serializable` (see [issue #26](https://github.com/phax/ph-commons/issues/26))
 * v10.1.2 - 2021-05-13
     * Added type converter for destination type `XMLOffsetDateTime`
     * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
