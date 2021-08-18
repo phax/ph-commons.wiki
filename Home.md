@@ -21,5 +21,6 @@ This project has the following modules:
 * [[ph-scopes]] - based library for non-web related scope handling
 * [[ph-security]] - security related topics like key store handling, message digests etc
 * [[ph-settings]] - a small library for handling configuration files in an easy way
+* [[ph-wsclient]] - a small library with an easy to use WebService client based on JAX-WS
 * [[ph-tree]] - generic tree structures and tree singleton base classes
 * [[ph-xml]] - everything to read and write XML, including "MicroDOM" my personal minimum XML representation shipping with its own serializer.
