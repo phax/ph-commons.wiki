@@ -4,6 +4,7 @@
     * Made `XMLOffset(Date|Time|DateTime)` implement `Serializable` (see [issue #26](https://github.com/phax/ph-commons/issues/26))
     * Updated to BouncyCastle 1.69
     * Honouring the default value in `CollectionHelper.findFirst`
+    * AnnotationUsageCache is no longer thread-safe for performance reasons, as the number of read operation is so much higher
 * v10.1.2 - 2021-05-13
     * Added type converter for destination type `XMLOffsetDateTime`
     * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
