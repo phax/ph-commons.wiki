@@ -5,6 +5,9 @@
     * Updated to BouncyCastle 1.69
     * Honouring the default value in `CollectionHelper.findFirst`
     * AnnotationUsageCache is no longer thread-safe for performance reasons, as the number of read operation is so much higher
+    * Added new `ArrayHelper.startsWith` overloads
+    * `IHasByteArray.getAllBytes` now honours offset and size
+    * Added new method `IHasByteArray.getBytesAsString` to convert it to a String
 * v10.1.2 - 2021-05-13
     * Added type converter for destination type `XMLOffsetDateTime`
     * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
