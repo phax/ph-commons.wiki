@@ -1,6 +1,6 @@
 # Releases
 
-* v10.1.3 - work in progress
+* v10.1.3 - 2021-09-19
     * Made `XMLOffset(Date|Time|DateTime)` implement `Serializable` (see [issue #26](https://github.com/phax/ph-commons/issues/26))
     * Updated to BouncyCastle 1.69
     * Honouring the default value in `CollectionHelper.findFirst`
@@ -8,6 +8,7 @@
     * Added new `ArrayHelper.startsWith` overloads
     * `IHasByteArray.getAllBytes` now honours offset and size
     * Added new method `IHasByteArray.getBytesAsString` to convert it to a String
+    * The time formatter for XSD no longer prints a mandatory fractional second (see https://github.com/phax/ph-ubl/issues/40)
 * v10.1.2 - 2021-05-13
     * Added type converter for destination type `XMLOffsetDateTime`
     * Avoid an `NoClassDefFoundError` when using a different JAXB implementation
