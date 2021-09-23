@@ -2,6 +2,7 @@
 
 * v10.1.4 - work in progress
     * Made `AbstractReadOnlyMapBasedMultilingualText` implement `Serializable`
+    * Added special `ReadableResourceString` factory methods for UTF-8
 * v10.1.3 - 2021-09-19
     * Made `XMLOffset(Date|Time|DateTime)` implement `Serializable` (see [issue #26](https://github.com/phax/ph-commons/issues/26))
     * Updated to BouncyCastle 1.69
