@@ -1,5 +1,8 @@
 # Releases
 
+* v10.1.5 - work in progress
+    * Updated to JAXB 2.3.5
+    * Updated to JAXWS 2.3.5
 * v10.1.4 - 2021-10-30
     * Made `AbstractReadOnlyMapBasedMultilingualText` implement `Serializable`
     * Added special `ReadableResourceString` factory methods for UTF-8
