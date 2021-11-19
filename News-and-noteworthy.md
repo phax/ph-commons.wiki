@@ -5,6 +5,7 @@
     * Updated to JAXWS 2.3.5
     * Added factory method `StringInputStream.utf8`
     * Added new method `WatchDir.runAsyncAndReturn`
+    * Ensuring unique resource ID in `ReadableResourceByteArray` (see https://github.com/phax/ph-schematron/issues/118)
 * v10.1.4 - 2021-10-30
     * Made `AbstractReadOnlyMapBasedMultilingualText` implement `Serializable`
     * Added special `ReadableResourceString` factory methods for UTF-8
