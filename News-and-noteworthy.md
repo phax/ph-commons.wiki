@@ -8,6 +8,7 @@
     * Ensuring unique resource ID in `ReadableResourceByteArray` (see https://github.com/phax/ph-schematron/issues/118)
     * Added new methods `getAndInc` and `incAndGet` to the `Mutable*` classes
     * `IConfig.forEachConfigurationValueProvider` now iterates the priorities correctly when a `MultiConfigurationValueProvider` is used.
+    * Added support for JDK 15, 16 and 17 in class `EJavaVersion`
 * v10.1.4 - 2021-10-30
     * Made `AbstractReadOnlyMapBasedMultilingualText` implement `Serializable`
     * Added special `ReadableResourceString` factory methods for UTF-8
