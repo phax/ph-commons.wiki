@@ -1,5 +1,7 @@
 # Releases
 
+* v10.1.6 - work in progress
+    * Updated to BouncyCastle 1.70
 * v10.1.5 - 2021-11-21
     * Updated to JAXB 2.3.5
     * Updated to JAXWS 2.3.5
