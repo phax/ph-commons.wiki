@@ -2,6 +2,7 @@
 
 * v10.1.6 - work in progress
     * Updated to BouncyCastle 1.70
+    * Changed `CommonsAssert.FLOAT_ALLOWED_ROUNDING_DIFFERENCE` from 1e-5 to 1e-4
 * v10.1.5 - 2021-11-21
     * Updated to JAXB 2.3.5
     * Updated to JAXWS 2.3.5
