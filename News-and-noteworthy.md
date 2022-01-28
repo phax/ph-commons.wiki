@@ -1,9 +1,10 @@
 # Releases
 
-* v10.1.6 - work in progress
+* v10.1.6 - 2022-01-28
     * Updated to BouncyCastle 1.70
     * Changed `CommonsAssert.FLOAT_ALLOWED_ROUNDING_DIFFERENCE` from 1e-5 to 1e-4
     * Fixed a potential `ConcurrentModificationException` in `AnnotationUsageCache` in Java 11+ - see [issue #27](https://github.com/phax/ph-commons/issues/27)
+    * Allowed country codes to follow the scheme `[0-9A-Z]` to support the country code for Kosovo used by the EC Publication Office (`1A`)
 * v10.1.5 - 2021-11-21
     * Updated to JAXB 2.3.5
     * Updated to JAXWS 2.3.5
