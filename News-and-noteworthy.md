@@ -1,5 +1,7 @@
 # Releases
 
+* v10.1.7 - work in progress
+    * Extended `IError` with an optional error date time
 * v10.1.6 - 2022-01-28
     * Updated to BouncyCastle 1.70
     * Changed `CommonsAssert.FLOAT_ALLOWED_ROUNDING_DIFFERENCE` from 1e-5 to 1e-4
