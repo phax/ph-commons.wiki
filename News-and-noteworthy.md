@@ -4,6 +4,7 @@
     * Extended `IError` with an optional error date time
     * The algorithm name in `PasswordHash` may not exceed 100 characters
     * Added `CMimeType.APPLICATION_X509_USER_CERT`
+    * Extended `IJsonObject` API slightly
 * v10.1.6 - 2022-01-28
     * Updated to BouncyCastle 1.70
     * Changed `CommonsAssert.FLOAT_ALLOWED_ROUNDING_DIFFERENCE` from 1e-5 to 1e-4
