@@ -7,6 +7,7 @@
     * Extended `IJsonObject` API slightly
     * Added new methods `XMLHelper.iterateChildren` and `XMLHelper.recursiveIterateChildren`
     * Added new enum entries `EXMLParserFeature.ACCESS_EXTERNAL_*`
+    * Added new class `NaturalNumericOrderComparator`
 * v10.1.6 - 2022-01-28
     * Updated to BouncyCastle 1.70
     * Changed `CommonsAssert.FLOAT_ALLOWED_ROUNDING_DIFFERENCE` from 1e-5 to 1e-4
