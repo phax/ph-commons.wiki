@@ -1,6 +1,6 @@
 # Releases
 
-* v10.1.7 - work in progress
+* v10.1.7 - 2022-06-24
     * Extended `IError` with an optional error date time
     * The algorithm name in `PasswordHash` may not exceed 100 characters
     * Added `CMimeType.APPLICATION_X509_USER_CERT`
