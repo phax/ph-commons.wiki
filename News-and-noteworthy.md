@@ -1,5 +1,7 @@
 # Releases
 
+* v10.1.8 - work in progress
+    * Added `StringHelper.isEmpty` and `StringHelper.isNotEmpty` for more consistent naming
 * v10.1.7 - 2022-06-24
     * Extended `IError` with an optional error date time
     * The algorithm name in `PasswordHash` may not exceed 100 characters
