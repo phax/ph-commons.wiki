@@ -1,5 +1,8 @@
 # Releases
 
+* v10.1.9 - work in progress
+    * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
+    * Added new class `TextVariableHelper` that can be used to replace `${bla}` like variables
 * v10.1.8 - 2022-07-13
     * Added `StringHelper.isEmpty` and `StringHelper.isNotEmpty` for more consistent naming
     * Fixed JAXB formatting which partially indented wrong
