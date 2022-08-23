@@ -12,13 +12,18 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 1. all properties files called `application.properties` that are in the classpath - priority 180.
 1. all properties files called `reference.properties` that are in the classpath - priority 1.
 
-* Note: the default configuration does NOT contain any custom configuration files.
+* Note: the default configuration does NOT contain any custom configuration files. It is solely based on system properties and environment variables.
 * Note: JSON and Properties files are expected to be UTF-8 encoded
 
 ## JSON format
 
 The JSON configuration file must be a single large object so it must start with "{" and end with "}".
-The JSON syntax is a bit relaxed and allows for unquoted names but other than that it is regular JSON.
+The JSON syntax is a bit relaxed and allows for unquoted names (as in `key: "value"`) but other than that it is regular JSON.
+
+## Configuration property resolution
+
+Each configuration property is trying to be resolved in all configured sources.
+Each configured source is iterated in descending priority, so in the default setup stated above system properties would be searched first, then environment variables and then the optional available configuration files.
 
 ## Maven usage
 
