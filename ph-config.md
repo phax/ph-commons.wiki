@@ -16,6 +16,28 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 * Note: JSON and Properties files are expected to be UTF-8 
 * Note: The usage of variables (as in `${xyz}`) to reference to other properties is currently not yet implemented
 
+## Variables
+
+Since ph-config 10.2.0 the usage of variables in configuration properties can be enabled. By default the usage of variables is disabled for backwards compatibility reasons. To enable usage of variables, call `setReplaceVariables (true)` on your existing `Config` project.
+
+Variables are represents in the form `${name}` where `name` is the name variable.
+During the resolution of configuration values, `${name}` is replaced with the configuration item with the key `name`.
+A configuration value can contain zero, one or more variables.
+Configuration values with variables can reference other configuration values that also contain variables. Cyclic references between variables (e.g. `key1` references `key2` references `key3` references `key1` again) is detected and will lead to a non-resolution of variables in that particular value. Additionally a log message is emitted.
+
+Example:
+```ini
+key1: value
+key2: Also a ${key1}
+key3: ${key2} but more ${key1}
+```
+
+Resolving `key2` will lead to the string `Also a value`.
+Resolving `key3` will lead to the string `Also a value but more value`.
+
+Note: To represent the dollar sign (`$`) in a configuration value mask it with a backslash (`\`) as in `\$`.
+Note: In case a variable is referenced, that is not resolved the handling can be customized.
+
 ## JSON format
 
 The JSON configuration file must be a single large object so it must start with "{" and end with "}".
