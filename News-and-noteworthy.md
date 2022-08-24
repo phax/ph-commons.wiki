@@ -1,6 +1,6 @@
 # Releases
 
-* v10.2.0 - work in progress
+* v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
     * Added new class `TextVariableHelper` that can be used to replace `${bla}` like variables
