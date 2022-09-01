@@ -1,5 +1,13 @@
 # Releases
 
+* v11.0.0 - work in progress
+    * Requires Java 11 as the baseline
+    * Updated to BouncyCastle 1.71.1
+    * Updated to JAXB 4.0.0
+    * Updated to JAX-WS 4.0.0
+    * Updated to SLF4J 2.0.0
+    * Removed all classes and methods marked as deprecated
+    * Renamed `IConfigurationValueProviderWithPriorityCallback` method `onConfigurationSource` to `onConfigurationValueProvider`
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
