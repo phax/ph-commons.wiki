@@ -8,6 +8,7 @@
     * Updated to SLF4J 2.0.0
     * Removed all classes and methods marked as deprecated
     * Renamed `IConfigurationValueProviderWithPriorityCallback` method `onConfigurationSource` to `onConfigurationValueProvider`
+    * Added additional overloads of `XMLOffset(Date|Time|DateTime).of` without `ZoneOffset`
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
