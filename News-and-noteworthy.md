@@ -9,6 +9,7 @@
     * Removed all classes and methods marked as deprecated
     * Renamed `IConfigurationValueProviderWithPriorityCallback` method `onConfigurationSource` to `onConfigurationValueProvider`
     * Added additional overloads of `XMLOffset(Date|Time|DateTime).of` without `ZoneOffset`
+    * Renamed `JAXBMarshallerHelper.(is|get|set)Sun` to `(is|get|set)Jakarta` - this is an backwards incompatible change, even though that part should not be used externally anyway
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
