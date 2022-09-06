@@ -15,6 +15,7 @@
     * The default `TransformerFactory` created in `XMLTransformerFactory` uses now the secure reading
     * Made silent mode in class `SystemProperties` customizable
     * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
+    * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
