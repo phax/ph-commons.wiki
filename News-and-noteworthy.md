@@ -7,9 +7,14 @@
     * Updated to JAX-WS 4.0.0
     * Updated to SLF4J 2.0.0
     * Removed all classes and methods marked as deprecated
+    * By default all XML processing disables DTD processing and disallows all external entities
     * Renamed `IConfigurationValueProviderWithPriorityCallback` method `onConfigurationSource` to `onConfigurationValueProvider`
     * Added additional overloads of `XMLOffset(Date|Time|DateTime).of` without `ZoneOffset`
     * Renamed `JAXBMarshallerHelper.(is|get|set)Sun` to `(is|get|set)Jakarta` - this is an backwards incompatible change, even though that part should not be used externally anyway
+    * Added new interface `IIterableConfigurationSource` to enumerate all available configuration items
+    * The default `TransformerFactory` created in `XMLTransformerFactory` uses now the secure reading
+    * Made silent mode in class `SystemProperties` customizable
+    * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
