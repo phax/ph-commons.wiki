@@ -1,6 +1,6 @@
 # Releases
 
-* v11.0.0 - work in progress
+* v11.0.0 - 2022-09-11
     * Requires Java 11 as the baseline
     * Updated to BouncyCastle 1.71.1
     * Updated to JAXB 4.0.0
