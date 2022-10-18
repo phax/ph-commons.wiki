@@ -1,7 +1,9 @@
 # Releases
 
 * v11.0.1 - work in progress
+    * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions 
+    * Added support to detect Java 18 
 * v11.0.0 - 2022-09-11
     * Requires Java 11 as the baseline
     * Updated to BouncyCastle 1.71.1
@@ -20,7 +22,8 @@
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
 * v10.2.1 - 2022-10-18
     * Updated to BouncyCastle 1.72
-    * Improved the Java Version number parser to not throw exceptions on unsupported versions 
+    * Improved the Java Version number parser to not throw exceptions on unsupported versions
+    * Added support to detect Java 18 
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
