@@ -1,5 +1,7 @@
 # Releases
 
+* v11.0.1 - work in progress
+    * Improved the Java Version number parser to not throw exceptions on unsupported versions 
 * v11.0.0 - 2022-09-11
     * Requires Java 11 as the baseline
     * Updated to BouncyCastle 1.71.1
