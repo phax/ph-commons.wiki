@@ -18,6 +18,9 @@
     * Made silent mode in class `SystemProperties` customizable
     * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+* v10.2.1 - 2022-10-18
+    * Updated to BouncyCastle 1.72
+    * Improved the Java Version number parser to not throw exceptions on unsupported versions 
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
