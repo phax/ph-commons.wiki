@@ -20,6 +20,8 @@
     * Made silent mode in class `SystemProperties` customizable
     * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+* v10.2.2 - 2022-11-17
+    * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31) 
 * v10.2.1 - 2022-10-18
     * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions

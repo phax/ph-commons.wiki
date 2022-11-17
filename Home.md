@@ -1,6 +1,8 @@
 Welcome to the ph-commons wiki!
 
-ph-commons is a Java 1.8+ Library with tons of utility classes required in basically all of the ph-* projects.
+ph-commons is a Java Library with tons of utility classes required in basically all of the ph-* projects.
+* Version 11 of ph-commons an onwards require Java 11+
+* Versions <= 10 of ph-commons require Java 1.8+
 
 This Wiki contains high level information about the ph-commons project and all it's submodules.
 
