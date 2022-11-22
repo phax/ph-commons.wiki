@@ -1,4 +1,5 @@
 * [[Home]]
+    * [[ph-bc]]
     * [[ph-cli]]
     * [[ph-collection]]
     * [[ph-commons]]
@@ -15,6 +16,7 @@
     * [[ph-security]]
     * [[ph-settings]]
     * [[ph-tree]]
+    * [[ph-wsclient]]
     * [[ph-xml]]
 * [[News and noteworthy]]
 * [[License]]
