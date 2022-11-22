@@ -14,6 +14,15 @@ Add the following to your pom.xml to use this artifact:
 
 Note: the Maven groupId changed in v10 from `com.helger` to `com.helger.commons`
 
+In your application you also need to provide a real JAX_WS implementation, as this project is only using the JAX-WS API as a dependency. To include the reference implementation add this depndency:
+
+```xml
+<dependency>
+  <groupId>com.sun.xml.ws</groupId>
+  <artifactId>jaxws-rt</artifactId>
+</dependency>
+```
+
 ## Contents
 
 * `com.helger.wsclient` - contains the main class to easily configure a WebService client
