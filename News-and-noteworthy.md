@@ -4,7 +4,8 @@
     * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions 
     * Added support to detect Java 18 
-    * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31) 
+    * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31)
+    * Catching `Throwable` in classes `ConcurrentCollectorSingle` and `ConcurrentCollectorMultiple` to avoid unnoticed errors 
 * v11.0.0 - 2022-09-11
     * Requires Java 11 as the baseline
     * Updated to BouncyCastle 1.71.1
