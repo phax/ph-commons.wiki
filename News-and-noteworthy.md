@@ -4,6 +4,7 @@
     * Added missing MicroType converter for the `XMLOffset(Date|Time)` data types and others
     * Added additional `MathHelper.getDividedBigDecimal` overload
     * Added additional method `IJAXBWriter.getAsElement`
+    * Added additional `ArrayHelper.forEach` overload
 * v11.0.1 - 2023-01-08
     * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions 
