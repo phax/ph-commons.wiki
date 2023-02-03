@@ -5,6 +5,7 @@
     * Added additional `MathHelper.getDividedBigDecimal` overload
     * Added additional method `IJAXBWriter.getAsElement`
     * Added additional `ArrayHelper.forEach` overload
+    * Changed BouncyCastle dependency from `org.bouncycastle:bcmail-jdk18on` to `org.bouncycastle:bcjmail-jdk18on` for Jakarta usage
 * v11.0.1 - 2023-01-08
     * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions 
