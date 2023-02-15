@@ -6,6 +6,7 @@
     * Added additional method `IJAXBWriter.getAsElement`
     * Added additional `ArrayHelper.forEach` overload
     * Changed BouncyCastle dependency from `org.bouncycastle:bcmail-jdk18on` to `org.bouncycastle:bcjmail-jdk18on` for Jakarta usage
+    * Fixed an `ArrayIndexOutOfBoundsException` when a single `$` character is contained in a configuration property with variable resolution enabled - see [issue SMP #234](https://github.com/phax/phoss-smp/issues/234)
 * v11.0.1 - 2023-01-08
     * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions 
@@ -28,6 +29,8 @@
     * Made silent mode in class `SystemProperties` customizable
     * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+* v10.2.3 - 2023-02-15
+    * Backported the configuration file fix from v11.0.2
 * v10.2.2 - 2022-11-17
     * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31) 
 * v10.2.1 - 2022-10-18
