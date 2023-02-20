@@ -1,6 +1,7 @@
 # Releases
 
 * v11.0.2 - work in progress
+    * Updated to JAXB 4.0.2
     * Added missing MicroType converter for the `XMLOffset(Date|Time)` data types and others
     * Added additional `MathHelper.getDividedBigDecimal` overload
     * Added additional method `IJAXBWriter.getAsElement`
