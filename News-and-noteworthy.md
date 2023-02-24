@@ -1,14 +1,15 @@
 # Releases
 
-* v11.0.2 - work in progress
+* v11.0.2 - 2023-02-24
     * Updated to parent POM 2.0.1
     * Updated to JAXB 4.0.2
+    * Updated to JAX-WS 4.0.1
     * Updated to SLF4J 2.0.6
     * Added missing MicroType converter for the `XMLOffset(Date|Time)` data types and others
     * Added additional `MathHelper.getDividedBigDecimal` overload
     * Added additional method `IJAXBWriter.getAsElement`
     * Added additional `ArrayHelper.forEach` overload
-    * Added BouncyCastle dependency `org.bouncycastle:bcjmail-jdk18on` for Jakarta usage
+    * Using BouncyCastle dependency `org.bouncycastle:bcjmail-jdk18on` for Jakarta usage
     * Fixed an `ArrayIndexOutOfBoundsException` when a single `$` character is contained in a configuration property with variable resolution enabled - see [issue SMP #234](https://github.com/phax/phoss-smp/issues/234)
     * Variable resolution in configuration files is now enabled by default
 * v11.0.1 - 2023-01-08
