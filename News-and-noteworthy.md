@@ -1,5 +1,8 @@
 # Releases
 
+* v11.0.3 - work in progress
+    * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
+    * Classes `LoggingJAXBReadExceptionHandler` and `LoggingJAXBWriteExceptionHandler` received a singleton accessor field
 * v11.0.2 - 2023-02-24
     * Updated to parent POM 2.0.1
     * Updated to JAXB 4.0.2
