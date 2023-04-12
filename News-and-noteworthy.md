@@ -1,6 +1,7 @@
 # Releases
 
 * v11.0.3 - work in progress
+    * Updated to BouncyCastle 1.73
     * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
     * Classes `LoggingJAXBReadExceptionHandler` and `LoggingJAXBWriteExceptionHandler` received a singleton accessor field
     * Extended `IKeyStoreType` interface with method `isKeyStorePathRequired`
