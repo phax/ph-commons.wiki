@@ -1,6 +1,6 @@
 # Releases
 
-* v11.0.3 - work in progress
+* v11.0.3 - 2023-04-16
     * Updated to BouncyCastle 1.73
     * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
     * Classes `LoggingJAXBReadExceptionHandler` and `LoggingJAXBWriteExceptionHandler` received a singleton accessor field
@@ -8,6 +8,7 @@
     * Added new enum entry `EKeyStoreType.PKCS11` for support of PKCS11 - see [PR #34](https://github.com/phax/ph-commons/pull/34) - thx @sopgreg
     * Deprecated classes `JAXBDocumentType` and `IJAXBDocumentType`
     * The `GenericJAXBMarshaller` now has an API to disable the usage of XML Schema that applies for reading, writing and validation
+    * Added an optional progress callback to the `StreamHelper.copy(Byte|Char)Stream` builders
 * v11.0.2 - 2023-02-24
     * Updated to parent POM 2.0.1
     * Updated to JAXB 4.0.2
