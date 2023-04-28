@@ -1,5 +1,8 @@
 # Releases
 
+* v11.0.4 - work in progress
+    * Extended the class `JAXBContextCacheKey` to support multiple packages as well
+    * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
 * v11.0.3 - 2023-04-16
     * Updated to BouncyCastle 1.73
     * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
