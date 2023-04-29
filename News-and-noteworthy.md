@@ -1,8 +1,11 @@
 # Releases
 
-* v11.0.4 - work in progress
+* v11.0.4 - 2023-04-29
     * Extended the class `JAXBContextCacheKey` to support multiple packages as well
     * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
+    * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate`
+    * Added support for writing Surrogate pairs in the XML write
+    * `XMLFactory.createDefaultTransformerFactory` no longer emits warnings of unsupported features
 * v11.0.3 - 2023-04-16
     * Updated to BouncyCastle 1.73
     * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
