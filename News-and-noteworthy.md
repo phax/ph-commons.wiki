@@ -4,7 +4,7 @@
     * Extended the class `JAXBContextCacheKey` to support multiple packages as well
     * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
     * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate`
-    * Added support for writing Surrogate pairs in the XML write
+    * Added support for writing Surrogate pairs in the XML writer
     * `XMLFactory.createDefaultTransformerFactory` no longer emits warnings of unsupported features
     * Added classes `ConditionalLogger` and `IHasConditionalLogger`
 * v11.0.3 - 2023-04-16
@@ -50,6 +50,9 @@
     * Made silent mode in class `SystemProperties` customizable
     * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+* v10.2.4 - 2023-04-29
+    * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate` (backport from 11.0.4)
+    * Added support for writing Surrogate pairs in the XML writer (backport from 11.0.4)
 * v10.2.3 - 2023-02-15
     * Backported the configuration file fix from v11.0.2
 * v10.2.2 - 2022-11-17
