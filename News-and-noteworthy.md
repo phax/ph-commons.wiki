@@ -6,6 +6,7 @@
     * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate`
     * Added support for writing Surrogate pairs in the XML write
     * `XMLFactory.createDefaultTransformerFactory` no longer emits warnings of unsupported features
+    * Added classes `ConditionalLogger` and `IHasConditionalLogger`
 * v11.0.3 - 2023-04-16
     * Updated to BouncyCastle 1.73
     * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
