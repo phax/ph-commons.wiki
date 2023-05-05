@@ -2,6 +2,7 @@
 
 * v11.0.5 - work in progress
     * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
+    * Logging warnings when a configuration value contains a trailing whitespace character
 * v11.0.4 - 2023-04-29
     * Extended the class `JAXBContextCacheKey` to support multiple packages as well
     * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
