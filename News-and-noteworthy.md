@@ -4,7 +4,7 @@
     * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
     * Logging warnings when a configuration value contains a trailing whitespace character
     * Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35)
-    * Added support to detect Java 20 
+    * Added support to detect Java 20
 * v11.0.4 - 2023-04-29
     * Extended the class `JAXBContextCacheKey` to support multiple packages as well
     * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
@@ -57,6 +57,7 @@
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
 * v10.2.5 - 2023-06-18
     * Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35) (backport from 11.0.5)
+    * Added support to detect Java 20 (backport from 11.0.5)
     * Updated to BouncyCastle 1.73 (backport from 11.0.3)
 * v10.2.4 - 2023-04-29
     * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate` (backport from 11.0.4)
