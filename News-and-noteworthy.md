@@ -1,8 +1,10 @@
 # Releases
 
-* v11.0.5 - work in progress
+* v11.0.5 - 2023-06-18
     * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
     * Logging warnings when a configuration value contains a trailing whitespace character
+    * Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35)
+    * Added support to detect Java 20 
 * v11.0.4 - 2023-04-29
     * Extended the class `JAXBContextCacheKey` to support multiple packages as well
     * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
@@ -34,7 +36,7 @@
 * v11.0.1 - 2023-01-08
     * Updated to BouncyCastle 1.72
     * Improved the Java Version number parser to not throw exceptions on unsupported versions 
-    * Added support to detect JDK 18 and 19 
+    * Added support to detect Java 18 and 19 
     * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31)
     * Catching `Throwable` in classes `ConcurrentCollectorSingle` and `ConcurrentCollectorMultiple` to avoid unnoticed errors 
 * v11.0.0 - 2022-09-11
@@ -53,17 +55,20 @@
     * Made silent mode in class `SystemProperties` customizable
     * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
     * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+* v10.2.5 - 2023-06-18
+    * Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35) (backport from 11.0.5)
+    * Updated to BouncyCastle 1.73 (backport from 11.0.3)
 * v10.2.4 - 2023-04-29
     * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate` (backport from 11.0.4)
     * Added support for writing Surrogate pairs in the XML writer (backport from 11.0.4)
 * v10.2.3 - 2023-02-15
-    * Backported the configuration file fix from v11.0.2
+    * Fixed an `ArrayIndexOutOfBoundsException` when a single `$` character is contained in a configuration property with variable resolution enabled - see [issue SMP #234](https://github.com/phax/phoss-smp/issues/234) (backport from 11.0.2)
 * v10.2.2 - 2022-11-17
-    * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31) 
+    * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31) (backport from 11.0.1)
 * v10.2.1 - 2022-10-18
-    * Updated to BouncyCastle 1.72
-    * Improved the Java Version number parser to not throw exceptions on unsupported versions
-    * Added support to detect Java 18 
+    * Updated to BouncyCastle 1.72 (backport from 11.0.1)
+    * Improved the Java Version number parser to not throw exceptions on unsupported versions (backport from 11.0.1)
+    * Added support to detect Java 18 (backport from 11.0.1)
 * v10.2.0 - 2022-08-24
     * Updated to BouncyCastle 1.71
     * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
