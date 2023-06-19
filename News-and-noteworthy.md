@@ -1,3 +1,9 @@
+# Maintenance
+
+* v11.x [Java 11] - is actively maintained
+* v10.x [Java 1.8] - critical fixes are backported
+* v9.x and older [Java 1.8] - not maintained anymore
+
 # Releases
 
 * v11.0.5 - 2023-06-18
