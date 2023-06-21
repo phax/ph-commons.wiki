@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.0.6 - work in progress
+    * Updated to BouncyCastle 1.75
 * v11.0.5 - 2023-06-18
     * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
     * Logging warnings when a configuration value contains a trailing whitespace character
