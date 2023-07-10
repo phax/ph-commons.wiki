@@ -6,9 +6,10 @@
 
 # Releases
 
-* v11.0.6 - work in progress
+* v11.0.6 - 2023-07-10
     * Updated to BouncyCastle 1.75
     * Extended ObjectPool API
+    * Improved DAO debug logging
 * v11.0.5 - 2023-06-18
     * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
     * Logging warnings when a configuration value contains a trailing whitespace character
