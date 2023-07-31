@@ -6,9 +6,10 @@
 
 # Releases
 
-* v11.1.0 - work in progress
+* v11.1.0 - 2023-07-31
     * Removed the explicit `SuppressFBWarnings` class in favour of an optional include of `spotbugs-annotations`. See [issue #36](https://github.com/phax/ph-commons/issues/36)
     * Changed the constructor parameter of `CollectingSAXErrorHandler` from `Supplier <ErrorList>` to `Supplier <? extends ErrorList>` 
+    * Added new interface `IObjectPoolFactory` to extend the functionality of the `ObjectPool` class  
 * v11.0.6 - 2023-07-10
     * Updated to BouncyCastle 1.75
     * Extended ObjectPool API
