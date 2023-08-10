@@ -6,9 +6,11 @@
 
 # Releases
 
-* v11.1.1 - work in progress
+* v11.1.1 - 2023-08-10
     * Updated to BouncyCastle 1.76
     * Extended `KeyStoreHelper` APIs to be able to provide custom security `Provider` in it.
+    * Renamed `CertificateHelper.getWithPEMHeader` to `getCertificateWithPEMHeader`
+    * Added overload of `CertificateHelper.convertStringToCertficate`
 * v11.1.0 - 2023-07-31
     * Removed the explicit `SuppressFBWarnings` class in favour of an optional include of `spotbugs-annotations`. See [issue #36](https://github.com/phax/ph-commons/issues/36)
     * Changed the constructor parameter of `CollectingSAXErrorHandler` from `Supplier <ErrorList>` to `Supplier <? extends ErrorList>` 
