@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.1.2 - 2023-08-16
+    * Added new keystore type `BKS` to support the BouncyCastle internal keystore format
 * v11.1.1 - 2023-08-10
     * Updated to BouncyCastle 1.76
     * Extended `KeyStoreHelper` APIs to be able to provide custom security `Provider` in it.
