@@ -8,6 +8,7 @@
 
 * v11.1.3 - work in progress
     * Fixed spelling error in `EXMLParserProperty.JAXP_SCHEMA_SORUCE`
+    * Removed `final` from class `Version`
 * v11.1.2 - 2023-08-16
     * Added new keystore type `BKS` to support the BouncyCastle internal keystore format
 * v11.1.1 - 2023-08-10
