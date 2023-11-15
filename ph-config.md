@@ -15,10 +15,11 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 * Note: the default configuration does NOT contain any custom configuration files. It is solely based on system properties and environment variables.
 * Note: JSON and Properties files are expected to be UTF-8 
 * Note: The usage of variables (as in `${xyz}`) to reference to other properties is currently not yet implemented
+* Note: the name of the respective environment variables are created using `EnvVarHelper.getUnifiedSysEnvName` - they are basically mapped onto the regular expression `[A-Z_]+[A-Z0-9_]*` - each unsupported character is replaced with an underscore character (`_`).
 
 ## Variables
 
-Since ph-config 10.2.0 the usage of variables in configuration properties can be enabled. By default the usage of variables is disabled for backwards compatibility reasons. To enable usage of variables, call `setReplaceVariables (true)` on your existing `Config` project.
+Since ph-config 10.2.0 the usage of variables in configuration properties can be enabled (but was disabled by default). Since ph-config 11.0.2 the usage of variables is enabled by default. To disable usage of variables, call `setReplaceVariables (false)` on your existing `Config` project.
 
 Variables are represents in the form `${name}` where `name` is the name variable.
 During the resolution of configuration values, `${name}` is replaced with the configuration item with the key `name`.
@@ -46,7 +47,7 @@ The JSON syntax is a bit relaxed and allows for unquoted names (as in `key: "val
 ## Configuration property resolution
 
 Each configuration property is trying to be resolved in all configured sources.
-Each configured source is iterated in descending priority, so in the default setup stated above system properties would be searched first, then environment variables and then the optional available configuration files.
+Each configured source is iterated in descending priority, so in the default setup stated above system properties would be searched first, then environment variables and then the optionally available configuration files.
 
 ## Maven usage
 
