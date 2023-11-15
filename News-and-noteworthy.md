@@ -6,9 +6,12 @@
 
 # Releases
 
-* v11.1.3 - work in progress
+* v11.1.3 - 2023-11-15
+    * Updated to BouncyCastle 1.77. See [PR #38](https://github.com/phax/ph-commons/pull/38) - thx @problemzebra2
     * Fixed spelling error in `EXMLParserProperty.JAXP_SCHEMA_SORUCE`
     * Removed `final` from class `Version`
+    * Added new method `IJsonArray.addIfNotEmpty`
+    * Added new method `IJsonObject.addIfNotEmpty`
 * v11.1.2 - 2023-08-16
     * Added new keystore type `BKS` to support the BouncyCastle internal keystore format
 * v11.1.1 - 2023-08-10
