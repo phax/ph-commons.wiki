@@ -7,6 +7,8 @@
 # Releases
 
 * v11.1.3 - 2023-11-15
+    * Updated to parent POM 2.0.5
+    * Updated to SLF4J 2.0.9
     * Updated to BouncyCastle 1.77. See [PR #38](https://github.com/phax/ph-commons/pull/38) - thx @problemzebra2
     * Fixed spelling error in `EXMLParserProperty.JAXP_SCHEMA_SORUCE`
     * Removed `final` from class `Version`
