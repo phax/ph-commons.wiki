@@ -8,7 +8,8 @@
 
 * v11.1.4 - work in progress
     * Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
-    * Added "LTS" flag on the `EJavaVersion` enum entries 
+    * Added "LTS" flag on the `EJavaVersion` enum entries
+    * The default `ErrorTextProvider` was slightly changed to put the error field in brackets as well
 * v11.1.3 - 2023-11-15
     * Updated to parent POM 2.0.5
     * Updated to SLF4J 2.0.9
