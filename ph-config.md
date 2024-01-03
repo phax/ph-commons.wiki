@@ -14,7 +14,7 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 
 * Note: the default configuration does NOT contain any custom configuration files. It is solely based on system properties and environment variables.
 * Note: JSON and Properties files are expected to be UTF-8 
-* Note: The usage of variables (as in `${xyz}`) to reference to other properties is currently not yet implemented
+* Note: The usage of variables (as in `${xyz}`) to reference to other properties is available since v10.2.0
 * Note: the name of the respective environment variables are created using `EnvVarHelper.getUnifiedSysEnvName` - they are basically mapped onto the regular expression `[A-Z_]+[A-Z0-9_]*` - each unsupported character is replaced with an underscore character (`_`).
 
 ## Variables
