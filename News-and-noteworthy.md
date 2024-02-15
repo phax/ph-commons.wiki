@@ -6,7 +6,7 @@
 
 # Releases
 
-* v11.1.4 - work in progress
+* v11.1.4 - 2024-02-15
     * Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
     * Added "LTS" flag on the `EJavaVersion` enum entries
     * The default `ErrorTextProvider` was slightly changed to put the error field in brackets as well
