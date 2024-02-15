@@ -12,6 +12,7 @@
     * The default `ErrorTextProvider` was slightly changed to put the error field in brackets as well
     * Class `ErrorTextProvider.FormattableItem` is no longer `final`
     * Added new interface method `IError.getAsStringLocaleIndepdent ()`
+    * Added new interface `IConditionalLogger`
 * v11.1.3 - 2023-11-15
     * Updated to parent POM 2.0.5
     * Updated to SLF4J 2.0.9
