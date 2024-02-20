@@ -39,6 +39,13 @@ Resolving `key3` will lead to the string `Also a value but more value`.
 Note: To represent the dollar sign (`$`) in a configuration value mask it with a backslash (`\`) as in `\$`.
 Note: In case a variable is referenced, that is not resolved the handling can be customized.
 
+## Properties format
+
+The Properties configuration file is ready according to the default Java [`Properties`](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html#load-java.io.Reader-) format.
+
+Note: the `#` can be used to provide comments, but only if it is on the beginning of the line. In the form `x=y # really` the value of `x` is `y # really`!
+Note: multiline values are possible when the first line ends with a backslash (`\`)
+
 ## JSON format
 
 The JSON configuration file must be a single large object so it must start with "{" and end with "}".
