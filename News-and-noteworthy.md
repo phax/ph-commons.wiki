@@ -8,6 +8,7 @@
 
 * v11.1.5 - work in progress
     * Added new interface `IHasSizeLong`
+    * Added new interface methods `IHasInputStream.withInputStreamDo` and `IHasInputStream.withBufferedInputStreamDo`
 * v11.1.4 - 2024-02-15
     * Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
     * Added "LTS" flag on the `EJavaVersion` enum entries
