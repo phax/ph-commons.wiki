@@ -10,6 +10,11 @@
     * Added new interface `IHasSizeLong`
     * Added new interface methods `IHasInputStream.withInputStreamDo` and `IHasInputStream.withBufferedInputStreamDo`
     * Added new interface method `IHasByteArray.isPartialArray`
+    * Added build compatiblity with Java 21
+    * Deprecated method `ICommonsList.getFirst()` in favour of `ICommonsList.getFirstOrNull()` because of clash with JDK 21 API extension
+    * Deprecated method `ICommonsList.getLast()` in favour of `ICommonsList.getLastOrNull()` because of clash with JDK 21 API extension
+    * Deprecated method `ICommonsList.removeFirst()` in favour of `ICommonsList.removeFirstOrNull()` because of clash with JDK 21 API extension
+    * Deprecated method `ICommonsList.removeLast()` in favour of `ICommonsList.removeLastOrNull()` because of clash with JDK 21 API extension
 * v11.1.4 - 2024-02-15
     * Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
     * Added "LTS" flag on the `EJavaVersion` enum entries
