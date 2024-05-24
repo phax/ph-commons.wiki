@@ -15,7 +15,7 @@
     * Added new interface `IHasSizeLong`
     * Added new interface methods `IHasInputStream.withInputStreamDo` and `IHasInputStream.withBufferedInputStreamDo`
     * Added new interface method `IHasByteArray.isPartialArray`
-    * Added build compatiblity with Java 21
+    * Added build compatibility with Java 21
     * Deprecated method `ICommonsList.getFirst()` in favour of `ICommonsList.getFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
     * Deprecated method `ICommonsList.getLast()` in favour of `ICommonsList.getLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
     * Deprecated method `ICommonsList.removeFirst()` in favour of `ICommonsList.removeFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
