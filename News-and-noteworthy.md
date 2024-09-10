@@ -6,11 +6,12 @@
 
 # Releases
 
-* v11.1.7 - work in progress
+* v11.1.7 - 2024-09-10
     * Updated to BouncyCastle 1.78.1
     * Added method `CertificateHelper.isCA`
     * Added additional Commons...Map constructor overloads
     * Added method `EqualsHelper.identityDifferent`
+    * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all `\r`, `\n` and `\t` into a single space 
 * v11.1.6 - 2024-04-09
     * Updated to BouncyCastle 1.78. This fixes CVE-2024-29857, CVE-2024-30171, CVE-2024-30172 and CVE-2024-301XX. See [PR #43](https://github.com/phax/ph-commons/pull/43) - thx @problemzebra2
 * v11.1.5 - 2024-03-27
