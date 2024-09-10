@@ -7,11 +7,11 @@
 # Releases
 
 * v11.1.8 - 2024-09-10
-    * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all ` `, `\r`, `\n` and `\t` into a single space
+    * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all whitespaces into a single space
 * v11.1.7 - 2024-09-10
     * Updated to BouncyCastle 1.78.1
     * Added method `CertificateHelper.isCA`
-    * Added additional Commons...Map constructor overloads
+    * Added additional `Commons...Map` constructor overloads
     * Added method `EqualsHelper.identityDifferent`
     * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all `\r`, `\n` and `\t` into a single space
     * The method `EnvVarHelper.getUnifiedSysEnvName` can now also remove invalid characters on demand 
