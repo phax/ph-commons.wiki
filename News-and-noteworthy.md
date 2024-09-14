@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.1.9 - work in progress
+    * Added new annotation `ChangeNextMajorRelease`
 * v11.1.8 - 2024-09-10
     * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all whitespaces into a single space
 * v11.1.7 - 2024-09-10
