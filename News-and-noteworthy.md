@@ -8,6 +8,9 @@
 
 * v11.1.9 - work in progress
     * Added new annotation `ChangeNextMajorRelease`
+    * Deprecated `KeyStoreHelper.loadKeyStoreDirect` methods with `String` password in favour of versions with `char[]` password
+    * Added `KeyStoreHelper.loadKeyStore` methods with `char[]` as password type
+    * Deprecated `KeyStoreHelper.loadKeyStore` methods with `String` password in favour of versions with `char[]` password
 * v11.1.8 - 2024-09-10
     * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all whitespaces into a single space
 * v11.1.7 - 2024-09-10
