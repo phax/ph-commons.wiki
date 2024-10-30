@@ -7,6 +7,7 @@
 # Releases
 
 * v11.1.9 - work in progress
+    * Updated to BouncyCastle 1.79.0
     * Added new annotation `ChangeNextMajorRelease`
     * Deprecated `KeyStoreHelper.loadKeyStoreDirect` methods with `String` password in favour of versions with `char[]` password
     * Added `KeyStoreHelper.loadKeyStore` methods with `char[]` as password type
