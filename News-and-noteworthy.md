@@ -6,12 +6,13 @@
 
 # Releases
 
-* v11.1.9 - work in progress
+* v11.1.9 - 2024-10-30
     * Updated to BouncyCastle 1.79.0
     * Added new annotation `ChangeNextMajorRelease`
     * Deprecated `KeyStoreHelper.loadKeyStoreDirect` methods with `String` password in favour of versions with `char[]` password
     * Added `KeyStoreHelper.loadKeyStore` methods with `char[]` as password type
     * Deprecated `KeyStoreHelper.loadKeyStore` methods with `String` password in favour of versions with `char[]` password
+    * Added support for JDK 22 and JDK 23 in `EJavaVersion`
 * v11.1.8 - 2024-09-10
     * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all whitespaces into a single space
 * v11.1.7 - 2024-09-10
