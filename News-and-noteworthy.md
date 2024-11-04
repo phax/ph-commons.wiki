@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.1.10 - work in progress
+    * Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
 * v11.1.9 - 2024-10-30
     * Updated to BouncyCastle 1.79.0
     * Added new annotation `ChangeNextMajorRelease`
