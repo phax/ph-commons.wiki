@@ -6,8 +6,11 @@
 
 # Releases
 
-* v11.1.10 - work in progress
+* v11.1.10 - 2024-11-08
     * Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
+    * Added new interfaces `IKeyStoreDescriptor`, `IKeyStoreAndKeyDescriptor` and `ITrustStoreDescriptor` in ph-security
+    * Added new classes `KeyStoreDescriptor`, `KeyStoreAndKeyDescriptor` and `TrustStoreDescriptor` in ph-security
+    * Added new method `KeyStoreHelper.iterateKeyStore`
 * v11.1.9 - 2024-10-30
     * Updated to BouncyCastle 1.79.0
     * Added new annotation `ChangeNextMajorRelease`
