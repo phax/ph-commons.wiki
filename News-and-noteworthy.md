@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.1.11 - work in progress
+    * Added support for configuration variable default values when used in the form `${property:default}`
 * v11.1.10 - 2024-11-08
     * Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
     * Added new interfaces `IKeyStoreDescriptor`, `IKeyStoreAndKeyDescriptor` and `ITrustStoreDescriptor` in ph-security
