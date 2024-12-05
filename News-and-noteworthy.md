@@ -7,6 +7,7 @@
 # Releases
 
 * v11.1.11 - work in progress
+    * Removed `bcprov-ext-jdk18on` from the parent pom, as seems to be included in `bcprov-jdk18on` instead
     * Added support for configuration variable default values when used in the form `${property:default}`
 * v11.1.10 - 2024-11-08
     * Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
