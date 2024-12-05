@@ -15,6 +15,7 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 * Note: the default configuration does NOT contain any custom configuration files. It is solely based on system properties and environment variables.
 * Note: JSON and Properties files are expected to be UTF-8 
 * Note: The usage of variables (as in `${xyz}`) to reference to other properties is available since v10.2.0
+* Note: The usage of variable default values (as in `${xyz:default}`) is available since v11.1.11
 * Note: the name of the respective environment variables are created using `EnvVarHelper.getUnifiedSysEnvName` - they are basically mapped onto the regular expression `[A-Z_]+[A-Z0-9_]*` - each unsupported character is replaced with an underscore character (`_`).
 
 ## Variables
@@ -81,7 +82,9 @@ The JSON syntax is a bit relaxed and allows for unquoted names (as in `key: "val
 ## Configuration property resolution
 
 Each configuration property is trying to be resolved in all configured sources.
-Each configured source is iterated in descending priority, so in the default setup stated above system properties would be searched first, then environment variables and then the optionally available configuration files.
+Each configured source is iterated in descending priority.
+In the default setup stated above system properties would be searched first, 
+  then environment variables and then the optionally available configuration files.
 
 ## Maven usage
 
