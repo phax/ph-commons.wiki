@@ -6,9 +6,11 @@
 
 # Releases
 
-* v11.1.11 - work in progress
+* v11.1.11 - 2024-12-05
     * Removed `bcprov-ext-jdk18on` from the parent pom, as seems to be included in `bcprov-jdk18on` instead
     * Added support for configuration variable default values when used in the form `${property:default}`
+    * Added additional `IMicroNode.appendText` overloads for `boolean`, `int` and `long`
+    * Deprecated `EXMLSerializeIndent.INDENT_ONLY` as well as  
 * v11.1.10 - 2024-11-08
     * Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
     * Added new interfaces `IKeyStoreDescriptor`, `IKeyStoreAndKeyDescriptor` and `ITrustStoreDescriptor` in ph-security
