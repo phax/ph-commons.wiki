@@ -36,9 +36,10 @@ key3: ${key2} but more ${key1}
 Resolving `key2` will lead to the string `Also a value`.
 Resolving `key3` will lead to the string `Also a value but more value`.
 
-Note: To represent the dollar sign (`$`) in a configuration value mask it with a backslash (`\`) as in `\$`.
+Note: To represent the dollar sign (`$`) in a configuration value mask it with a backslash (`\`) as in `\$`. Also characters `{` and `}` can be masked with the backslash.
 
-Note: In case a variable is referenced, that is not resolved the handling can be customized.
+Note: In case a variable is referenced, a default value can be configured (see below for the details).
+  In case a variable is referenced and not default value is provided, the handling can be customized.
 
 ### Variable default values
 
