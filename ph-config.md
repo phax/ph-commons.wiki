@@ -40,6 +40,30 @@ Note: To represent the dollar sign (`$`) in a configuration value mask it with a
 
 Note: In case a variable is referenced, that is not resolved the handling can be customized.
 
+### Variable default values
+
+Starting from ph-config 11.1.11 the usage of default values in configuration variables is supported.
+
+The general format is to use `${configurationProperty:defaultValue}`.
+This may be helpful to provide default values for a development environment.
+The syntax is aligned with the default value provision of Spring and Spring Boot.
+
+Example:
+```ini
+key2: Example ${key1:default}
+```
+
+Resolving `key2` with the existence of `key1` with a value of `test` will lead to the value `Example test`.
+Resolving `key2` without the existence of `key1` will lead to the value `Example default`.
+
+It is possible to provide multiple nested variables for resolution as in the following example:
+
+```ini
+key2: Example ${key1:${key3:default}}
+```
+
+First the property `key1` is resolved. If it is not found, `key3` is resolved and only if this one is not found either, the value `default` is returned.
+
 ## Properties format
 
 The Properties configuration file is ready according to the default Java [`Properties`](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html#load-java.io.Reader-) format.
