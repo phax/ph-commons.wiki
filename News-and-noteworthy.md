@@ -6,6 +6,9 @@
 
 # Releases
 
+* v11.1.12 - work in progress
+    * Made sure, that the XML "Secure processing" flag is set anyway in `XMLFactory.createDefaultDocumentBuilderFactory` in case an external XML parser is in the classpath
+    * Extracted the methods `XMLFactory.defaultCustomize(DocumentBuilder|SAXParser|Transformer)Factory` to allow external factories to be secured as well
 * v11.1.11 - 2024-12-05
     * Removed `bcprov-ext-jdk18on` from the parent pom, as seems to be included in `bcprov-jdk18on` instead
     * Added support for configuration variable default values when used in the form `${property:default}`
