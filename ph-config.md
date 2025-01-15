@@ -21,6 +21,8 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 
 The name of the respective environment variables are created using `EnvVarHelper.getUnifiedSysEnvName` - they are basically mapped onto the regular expression `[A-Z_]+[A-Z0-9_]*` - each unsupported character is replaced with an underscore character (`_`).
 
+Note: Environment variables names MUST be provided all uppercase.
+
 ## Configuration Variables
 
 Since ph-config 10.2.0 the usage of variables in configuration properties can be enabled (but was disabled by default). Since ph-config 11.0.2 the usage of variables is enabled by default. To disable usage of variables, call `setReplaceVariables (false)` on your existing `Config` project.
