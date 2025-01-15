@@ -13,9 +13,8 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 1. all properties files called `reference.properties` that are in the classpath - priority 1.
 
 * Note: the default configuration does NOT contain any custom configuration files. It is solely based on system properties and environment variables.
-* Note: JSON and Properties files are expected to be UTF-8 
-* Note: The usage of variables (as in `${xyz}`) to reference to other properties is available since v10.2.0
-* Note: The usage of variable default values (as in `${xyz:default}`) is available since v11.1.11
+* Note: The usage of variables (as in `${xyz}`) to reference to other properties is available since v10.2.0 (see below)
+* Note: The usage of variable default values (as in `${xyz:default}`) is available since v11.1.11 (See below)
 
 ## Environment Variables
 
@@ -79,10 +78,14 @@ Note: the `#` can be used to provide comments, but only if it is on the beginnin
 
 Note: multiline values are possible when the first line ends with a backslash (`\`)
 
+Note: Properties files must be encoded in UTF-8 
+
 ## JSON format
 
 The JSON configuration file must be a single large object so it must start with "{" and end with "}".
 The JSON syntax is a bit relaxed and allows for unquoted names (as in `key: "value"`) but other than that it is regular JSON.
+
+Note: JSON files must be encoded in UTF-8 
 
 ## Configuration property resolution
 
