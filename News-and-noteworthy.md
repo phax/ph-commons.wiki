@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.1.13 - work in progress
+    * Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
 * v11.1.12 - 2025-01-21
     * Updated to BouncyCastle 1.80
     * Made sure, that the XML "Secure processing" flag is set anyway in `XMLFactory.createDefaultDocumentBuilderFactory` in case an external XML parser is in the classpath
