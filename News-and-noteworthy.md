@@ -9,6 +9,7 @@
 * v11.1.13 - work in progress
     * Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
     * Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode chars
+    * Added `HasInputStream.create` overload with `byte[]` parameter
 * v11.1.12 - 2025-01-21
     * Updated to BouncyCastle 1.80
     * Made sure, that the XML "Secure processing" flag is set anyway in `XMLFactory.createDefaultDocumentBuilderFactory` in case an external XML parser is in the classpath
