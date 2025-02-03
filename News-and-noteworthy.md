@@ -6,10 +6,15 @@
 
 # Releases
 
-* v11.1.13 - work in progress
+* v11.2.0 - 2025-02-03
     * Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
-    * Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode chars
+    * Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode characters
     * Added `HasInputStream.create` overload with `byte[]` parameter
+    * Added method `IExpirable.isExpiredIn`
+    * Added interface `IURLDownloader` to ph-commons
+    * Added class `ExpiringObject` to ph-datetime
+    * Added classes `TrustedCACertificates`, `CRLCache`, `CRLDownloader`, `CRLHelper`, `AbstractRevocationCheckBuilder`, `CertificateRevocationCheckerDefaults`, `ERevocationCheckMode`, `ERevoked`, `IRevokedIndicator` and `RevocationCheckResultCache` to ph-security
+    * Added method `KeyStoreHelper.getAllTrustedCertificates`
 * v11.1.12 - 2025-01-21
     * Updated to BouncyCastle 1.80
     * Made sure, that the XML "Secure processing" flag is set anyway in `XMLFactory.createDefaultDocumentBuilderFactory` in case an external XML parser is in the classpath
