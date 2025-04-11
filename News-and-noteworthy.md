@@ -8,6 +8,9 @@
 
 * v11.2.1 - work in progress
     * Added method `AbstractMemoryReadableResource.setPath` to define a path different from the empty string
+    * Added new enum `ECertificateCheckResult`
+    * Added new method `CertificateHelper.checkCertificate`
+    * Added new class `TrustedCAChecker`
 * v11.2.0 - 2025-02-03
     * Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
     * Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode characters
