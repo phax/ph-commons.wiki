@@ -11,6 +11,7 @@
     * Added new enum `ECertificateCheckResult` as an enumeration contain X.509 certification validation results
     * Added new method `CertificateHelper.checkCertificate` to verify if an X.509 certificate is valid in several aspects 
     * Added new class `TrustedCAChecker` to check if a certificate is based on one of certain CAs
+    * Added new methods to `CertificateHelper` to easily access the `CN` and the `O` part of a certificate principal
 * v11.2.0 - 2025-02-03
     * Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
     * Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode characters
