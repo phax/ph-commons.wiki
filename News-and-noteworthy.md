@@ -1,11 +1,17 @@
 # Maintenance
 
+* v12.x [Java 17] - is in development
 * v11.x [Java 11] - is actively maintained
 * v10.x [Java 1.8] - critical fixes are backported
 * v9.x and older [Java 1.8] - not maintained anymore
 
 # Releases
 
+* v12.0.0 - work in progress
+    * The baseline is now Java 17 - older Java versions are no longer supported
+    * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
+    * Removed deprecated package `com.helger.jaxb.builder`
+    * Removed all methods marked as deprecated for removal 
 * v11.2.3 - 2025-05-13
     * Added support for Java 24
     * The default XML entity expansion limit for Java 24+ is now correctly identified as `2500`
