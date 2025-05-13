@@ -6,6 +6,10 @@
 
 # Releases
 
+* v11.2.3 - 2025-05-13
+    * Added support for Java 24
+    * The default XML entity expansion limit for Java 24+ is now correctly identified as `2500`
+    * All tests are now also running on Java 24
 * v11.2.2 - 2025-05-13
     * Using the correct locale in `LoadedKey.getLoadError` and `LoadedKeyStore.getLoadError`
 * v11.2.1 - 2025-04-11
