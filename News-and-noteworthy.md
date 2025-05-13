@@ -6,6 +6,8 @@
 
 # Releases
 
+* v11.2.2 - 2025-05-13
+    * Using the correct locale in `LoadedKey.getLoadError` and `LoadedKeyStore.getLoadError`
 * v11.2.1 - 2025-04-11
     * Added method `AbstractMemoryReadableResource.setPath` to define a path different from the empty string
     * Added new enum `ECertificateCheckResult` as an enumeration contain X.509 certification validation results
