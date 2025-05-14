@@ -12,6 +12,9 @@
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
     * Removed all methods marked as deprecated for removal 
+* v11.2.4 - 2025-05-14
+    * Increased maximum string length for IDs created by `GlobalIDFactory`. See [#45](https://github.com/phax/ph-commons/issues/45) - thx @andreasa-winenet
+    * Added new class `StringIDFromUUIDFactory` using random UUIDs as String IDs
 * v11.2.3 - 2025-05-13
     * Added support for Java 24
     * The default XML entity expansion limit for Java 24+ is now correctly identified as `2500`
