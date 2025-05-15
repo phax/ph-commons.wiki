@@ -9,6 +9,8 @@
 
 * v12.0.0 - work in progress
     * The baseline is now Java 17 - older Java versions are no longer supported
+    * Added new submodule `ph-annotations` including the contents of JSR305
+    * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
     * Removed all methods marked as deprecated for removal 
