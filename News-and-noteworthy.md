@@ -31,6 +31,8 @@
         * Added new class `CacheBuilder`
     * Incompatible changes
         * Extended the `JsonReader` builder to include all the settings directly
+* v11.2.5 - 2025-05-19
+    * Fixed a bug in `ConfigWithFallback.getAsCharArrayOrFallback` so that fallbacks were performed in the wrong scenario
 * v11.2.4 - 2025-05-14
     * Increased maximum string length for IDs created by `GlobalIDFactory`. See [#45](https://github.com/phax/ph-commons/issues/45) - thx @andreasa-winenet
     * Added new class `StringIDFromUUIDFactory` using random UUIDs as String IDs
