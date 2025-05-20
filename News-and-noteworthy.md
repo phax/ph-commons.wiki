@@ -26,6 +26,7 @@
         * Renamed class `TrustStoreDescriptor.TrustStoreDescriptorBuilder` to `TrustStoreDescriptorBuilder`
         * Renamed class `BasicThreadFactory.Builder` to `BasicThreadFactoryBuilder`
         * Renamed class `JsonReader.Builder` to `JsonReader.JsonBuilder`
+        * Renamed methods `IMicroNode.append*` to `add*`
     * Additions
         * Added classes `(I)JsonParserSettings`
         * Added new class `CacheBuilder`
