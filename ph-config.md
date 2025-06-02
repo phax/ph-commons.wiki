@@ -6,8 +6,8 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 1. if the system property `config.resources` (note the trailing "s") or the environment variable `CONFIG_RESOURCES` is present, and it points to an existing classpath resource, **all matching** ones are used - priority 200 or determined by the system property `config.resources.priority` (also note the trailing "s") or the environment variable `CONFIG_RESOURCES_PRIORITY`. Note: the file type is determined by the extension and defaults to "properties".
 1. if the system property `config.file` or the environment variable `CONFIG_FILE` is present, and it points to an existing file, it is used - priority 200 or determined by the system property `config.file.priority` or the environment variable `CONFIG_FILE_PRIORITY`. Note: the file type is determined by the extension and defaults to "properties".
 1. if the system property `config.url` or the environment variable `CONFIG_URL` is present, and it points to an existing URL, it is used - priority 200 or determined by the system property `config.url.priority` or the environment variable `CONFIG_URL_PRIORITY`. Note: the file type is determined by the extension and defaults to "properties".
-1. a JSON file called `private-application.json` - this is mainly to have an easy way to override settings - priority 195.
-1. a properties file called `private-application.properties` - this is mainly to have an easy way to override settings - priority 190.
+1. all JSON files called `private-application.json` that are in the classpath - this is mainly to have an easy way to override settings - priority 195.
+1. all properties files called `private-application.properties` that are in the classpath - this is mainly to have an easy way to override settings - priority 190.
 1. all JSON files called `application.json` that are in the classpath - priority 185.
 1. all properties files called `application.properties` that are in the classpath - priority 180.
 1. all properties files called `reference.properties` that are in the classpath - priority 1.
