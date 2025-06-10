@@ -32,6 +32,8 @@
         * Added new class `CacheBuilder`
     * Incompatible changes
         * Extended the `JsonReader` builder to include all the settings directly
+* v11.2.6 - 2025-06-10
+    * Updated to BouncyCastle 1.81
 * v11.2.5 - 2025-05-19
     * Fixed a bug in `ConfigWithFallback.getAsCharArrayOrFallback` so that fallbacks were performed in the wrong scenario
 * v11.2.4 - 2025-05-14
