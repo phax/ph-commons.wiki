@@ -10,6 +10,7 @@
 v12.0.0 - work in progress
 * The baseline is now Java 17 - older Java versions are no longer supported
 * Added new submodule `ph-annotations` including the contents of JSR305
+    * Only `Nonnull` and `Nullable` are taken from the `jakarta.annotation` package instead
 * Added new constant `CMimeType.APPLICATION_EDIFACT`
 * Movings
     * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
