@@ -7,186 +7,216 @@
 
 # Releases
 
-* v12.0.0 - work in progress
-    * The baseline is now Java 17 - older Java versions are no longer supported
-    * Added new submodule `ph-annotations` including the contents of JSR305
-    * Added new constant `CMimeType.APPLICATION_EDIFACT`
-    * Movings
-        * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
-    * Removals
-        * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
-        * Removed deprecated package `com.helger.jaxb.builder`
-        * Removed all methods marked as deprecated for removal
-        * Removed class `IJsonParserCustomizeCallback`
-    * Renamings
-        * Renamed class `SingleError.AbstractBuilder` to `AbstractSingleErrorBuilder`
-        * Renamed class `SingleError.Builder` to `SingleErrorBuilder`
-        * Renamed class `Option.Builder` to `OptionBuilder`
-        * Renamed class `KeyStoreAndKeyDescriptor.KeyStoreAndKeyDescriptorBuilder` to `KeyStoreAndKeyDescriptorBuilder`
-        * Renamed class `KeyStoreDescriptor.KeyStoreDescriptorBuilder` to `KeyStoreDescriptorBuilder`
-        * Renamed class `TrustStoreDescriptor.TrustStoreDescriptorBuilder` to `TrustStoreDescriptorBuilder`
-        * Renamed class `BasicThreadFactory.Builder` to `BasicThreadFactoryBuilder`
-        * Renamed class `JsonReader.Builder` to `JsonReader.JsonBuilder`
-        * Renamed methods `IMicroNode.append*` to `add*`
-    * Additions
-        * Added classes `(I)JsonParserSettings`
-        * Added new class `CacheBuilder`
-    * Incompatible changes
-        * Extended the `JsonReader` builder to include all the settings directly
-* v11.2.6 - 2025-06-10
-    * Updated to BouncyCastle 1.81
-* v11.2.5 - 2025-05-19
-    * Fixed a bug in `ConfigWithFallback.getAsCharArrayOrFallback` so that fallbacks were performed in the wrong scenario
-* v11.2.4 - 2025-05-14
-    * Increased maximum string length for IDs created by `GlobalIDFactory`. See [#45](https://github.com/phax/ph-commons/issues/45) - thx @andreasa-winenet
-    * Added new class `StringIDFromUUIDFactory` using random UUIDs as String IDs
-* v11.2.3 - 2025-05-13
-    * Added support for Java 24
-    * The default XML entity expansion limit for Java 24+ is now correctly identified as `2500`
-    * All tests are now also running on Java 24
-* v11.2.2 - 2025-05-13
-    * Using the correct locale in `LoadedKey.getLoadError` and `LoadedKeyStore.getLoadError`
-* v11.2.1 - 2025-04-11
-    * Added method `AbstractMemoryReadableResource.setPath` to define a path different from the empty string
-    * Added new enum `ECertificateCheckResult` as an enumeration contain X.509 certification validation results
-    * Added new method `CertificateHelper.checkCertificate` to verify if an X.509 certificate is valid in several aspects 
-    * Added new class `TrustedCAChecker` to check if a certificate is based on one of certain CAs
-    * Added new methods to `CertificateHelper` to easily access the `CN` and the `O` part of a certificate principal
-* v11.2.0 - 2025-02-03
-    * Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
-    * Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode characters
-    * Added `HasInputStream.create` overload with `byte[]` parameter
-    * Added method `IExpirable.isExpiredIn`
-    * Added interface `IURLDownloader` to ph-commons
-    * Added class `ExpiringObject` to ph-datetime
-    * Added classes `TrustedCACertificates`, `CRLCache`, `CRLDownloader`, `CRLHelper`, `AbstractRevocationCheckBuilder`, `CertificateRevocationCheckerDefaults`, `ERevocationCheckMode`, `ERevoked`, `IRevokedIndicator` and `RevocationCheckResultCache` to ph-security
-    * Added method `KeyStoreHelper.getAllTrustedCertificates`
-* v11.1.12 - 2025-01-21
-    * Updated to BouncyCastle 1.80
-    * Made sure, that the XML "Secure processing" flag is set anyway in `XMLFactory.createDefaultDocumentBuilderFactory` in case an external XML parser is in the classpath
-    * Extracted the methods `XMLFactory.defaultCustomize(DocumentBuilder|SAXParser|Transformer)Factory` to allow external factories to be secured as well
-* v11.1.11 - 2024-12-05
-    * Removed `bcprov-ext-jdk18on` from the parent pom, as seems to be included in `bcprov-jdk18on` instead
-    * Added support for configuration variable default values when used in the form `${property:default}`
-    * Added additional `IMicroNode.appendText` overloads for `boolean`, `int` and `long`
-    * Deprecated `EXMLSerializeIndent.INDENT_ONLY` as well as `.getWithIndent()` and `.getWithoutAlign()`
-* v11.1.10 - 2024-11-08
-    * Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
-    * Added new interfaces `IKeyStoreDescriptor`, `IKeyStoreAndKeyDescriptor` and `ITrustStoreDescriptor` in ph-security
-    * Added new classes `KeyStoreDescriptor`, `KeyStoreAndKeyDescriptor` and `TrustStoreDescriptor` in ph-security
-    * Added new method `KeyStoreHelper.iterateKeyStore`
-* v11.1.9 - 2024-10-30
-    * Updated to BouncyCastle 1.79.0
-    * Added new annotation `ChangeNextMajorRelease`
-    * Deprecated `KeyStoreHelper.loadKeyStoreDirect` methods with `String` password in favour of versions with `char[]` password
-    * Added `KeyStoreHelper.loadKeyStore` methods with `char[]` as password type
-    * Deprecated `KeyStoreHelper.loadKeyStore` methods with `String` password in favour of versions with `char[]` password
-    * Added support for JDK 22 and JDK 23 in `EJavaVersion`
-* v11.1.8 - 2024-09-10
-    * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all whitespaces into a single space
-* v11.1.7 - 2024-09-10
-    * Updated to BouncyCastle 1.78.1
-    * Added method `CertificateHelper.isCA`
-    * Added additional `Commons...Map` constructor overloads
-    * Added method `EqualsHelper.identityDifferent`
-    * Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all `\r`, `\n` and `\t` into a single space
-    * The method `EnvVarHelper.getUnifiedSysEnvName` can now also remove invalid characters on demand 
-* v11.1.6 - 2024-04-09
-    * Updated to BouncyCastle 1.78. This fixes CVE-2024-29857, CVE-2024-30171, CVE-2024-30172 and CVE-2024-301XX. See [PR #43](https://github.com/phax/ph-commons/pull/43) - thx @problemzebra2
-* v11.1.5 - 2024-03-27
-    * Added new interface `IHasSizeLong`
-    * Added new interface methods `IHasInputStream.withInputStreamDo` and `IHasInputStream.withBufferedInputStreamDo`
-    * Added new interface method `IHasByteArray.isPartialArray`
-    * Added build compatibility with Java 21
-    * Deprecated method `ICommonsList.getFirst()` in favour of `ICommonsList.getFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-    * Deprecated method `ICommonsList.getLast()` in favour of `ICommonsList.getLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-    * Deprecated method `ICommonsList.removeFirst()` in favour of `ICommonsList.removeFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-    * Deprecated method `ICommonsList.removeLast()` in favour of `ICommonsList.removeLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-* v11.1.4 - 2024-02-15
-    * Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
-    * Added "LTS" flag on the `EJavaVersion` enum entries
-    * The default `ErrorTextProvider` was slightly changed to put the error field in brackets as well
-    * Class `ErrorTextProvider.FormattableItem` is no longer `final`
-    * Added new interface method `IError.getAsStringLocaleIndepdent ()`
-    * Added new interface `IConditionalLogger`
-* v11.1.3 - 2023-11-15
-    * Updated to parent POM 2.0.5
-    * Updated to SLF4J 2.0.9
-    * Updated to BouncyCastle 1.77. See [PR #38](https://github.com/phax/ph-commons/pull/38) - thx @problemzebra2
-    * Fixed spelling error in `EXMLParserProperty.JAXP_SCHEMA_SORUCE`
-    * Removed `final` from class `Version`
-    * Added new method `IJsonArray.addIfNotEmpty`
-    * Added new method `IJsonObject.addIfNotEmpty`
-* v11.1.2 - 2023-08-16
-    * Added new keystore type `BKS` to support the BouncyCastle internal keystore format
-* v11.1.1 - 2023-08-10
-    * Updated to BouncyCastle 1.76
-    * Extended `KeyStoreHelper` APIs to be able to provide custom security `Provider` in it.
-    * Renamed `CertificateHelper.getWithPEMHeader` to `getCertificateWithPEMHeader`
-    * Added overload of `CertificateHelper.convertStringToCertficate`
-* v11.1.0 - 2023-07-31
-    * Removed the explicit `SuppressFBWarnings` class in favour of an optional include of `spotbugs-annotations`. See [issue #36](https://github.com/phax/ph-commons/issues/36)
-    * Changed the constructor parameter of `CollectingSAXErrorHandler` from `Supplier <ErrorList>` to `Supplier <? extends ErrorList>` 
-    * Added new interface `IObjectPoolFactory` to extend the functionality of the `ObjectPool` class  
-* v11.0.6 - 2023-07-10
-    * Updated to BouncyCastle 1.75
-    * Extended ObjectPool API
-    * Improved DAO debug logging
-* v11.0.5 - 2023-06-18
-    * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
-    * Logging warnings when a configuration value contains a trailing whitespace character
-    * Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35)
-    * Added support to detect Java 20
-* v11.0.4 - 2023-04-29
-    * Extended the class `JAXBContextCacheKey` to support multiple packages as well
-    * Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
-    * Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate`
-    * Added support for writing Surrogate pairs in the XML writer
-    * `XMLFactory.createDefaultTransformerFactory` no longer emits warnings of unsupported features
-    * Added classes `ConditionalLogger` and `IHasConditionalLogger`
-* v11.0.3 - 2023-04-16
-    * Updated to BouncyCastle 1.73
-    * Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
-    * Classes `LoggingJAXBReadExceptionHandler` and `LoggingJAXBWriteExceptionHandler` received a singleton accessor field
-    * Extended `IKeyStoreType` interface with method `isKeyStorePathRequired`
-    * Added new enum entry `EKeyStoreType.PKCS11` for support of PKCS11 - see [PR #34](https://github.com/phax/ph-commons/pull/34) - thx @sopgreg
-    * Deprecated classes `JAXBDocumentType` and `IJAXBDocumentType`
-    * The `GenericJAXBMarshaller` now has an API to disable the usage of XML Schema that applies for reading, writing and validation
-    * Added an optional progress callback to the `StreamHelper.copy(Byte|Char)Stream` builders
-* v11.0.2 - 2023-02-24
-    * Updated to parent POM 2.0.1
-    * Updated to JAXB 4.0.2
-    * Updated to JAX-WS 4.0.1
-    * Updated to SLF4J 2.0.6
-    * Added missing MicroType converter for the `XMLOffset(Date|Time)` data types and others
-    * Added additional `MathHelper.getDividedBigDecimal` overload
-    * Added additional method `IJAXBWriter.getAsElement`
-    * Added additional `ArrayHelper.forEach` overload
-    * Using BouncyCastle dependency `org.bouncycastle:bcjmail-jdk18on` for Jakarta usage
-    * Fixed an `ArrayIndexOutOfBoundsException` when a single `$` character is contained in a configuration property with variable resolution enabled - see [issue SMP #234](https://github.com/phax/phoss-smp/issues/234)
-    * Variable resolution in configuration files is now enabled by default
-* v11.0.1 - 2023-01-08
-    * Updated to BouncyCastle 1.72
-    * Improved the Java Version number parser to not throw exceptions on unsupported versions 
-    * Added support to detect Java 18 and 19 
-    * Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31)
-    * Catching `Throwable` in classes `ConcurrentCollectorSingle` and `ConcurrentCollectorMultiple` to avoid unnoticed errors 
-* v11.0.0 - 2022-09-11
-    * Requires Java 11 as the baseline
-    * Updated to BouncyCastle 1.71.1
-    * Updated to JAXB 4.0.0
-    * Updated to JAX-WS 4.0.0
-    * Updated to SLF4J 2.0.0
-    * Removed all classes and methods marked as deprecated
-    * By default all XML processing disables DTD processing and disallows all external entities
-    * Renamed `IConfigurationValueProviderWithPriorityCallback` method `onConfigurationSource` to `onConfigurationValueProvider`
-    * Added additional overloads of `XMLOffset(Date|Time|DateTime).of` without `ZoneOffset`
-    * Renamed `JAXBMarshallerHelper.(is|get|set)Sun` to `(is|get|set)Jakarta` - this is an backwards incompatible change, even though that part should not be used externally anyway
-    * Added new interface `IIterableConfigurationSource` to enumerate all available configuration items
-    * The default `TransformerFactory` created in `XMLTransformerFactory` uses now the secure reading
-    * Made silent mode in class `SystemProperties` customizable
-    * Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
-    * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+v12.0.0 - work in progress
+* The baseline is now Java 17 - older Java versions are no longer supported
+* Added new submodule `ph-annotations` including the contents of JSR305
+* Added new constant `CMimeType.APPLICATION_EDIFACT`
+* Movings
+    * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
+* Removals
+    * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
+    * Removed deprecated package `com.helger.jaxb.builder`
+    * Removed all methods marked as deprecated for removal
+    * Removed class `IJsonParserCustomizeCallback`
+    * Removed method `ABNF.isHexDigitCaseInsensitive` in favour of `isHexDigit` (was misreading the RFC)
+* Renamings
+    * Renamed class `SingleError.AbstractBuilder` to `AbstractSingleErrorBuilder`
+    * Renamed class `SingleError.Builder` to `SingleErrorBuilder`
+    * Renamed class `Option.Builder` to `OptionBuilder`
+    * Renamed class `KeyStoreAndKeyDescriptor.KeyStoreAndKeyDescriptorBuilder` to `KeyStoreAndKeyDescriptorBuilder`
+    * Renamed class `KeyStoreDescriptor.KeyStoreDescriptorBuilder` to `KeyStoreDescriptorBuilder`
+    * Renamed class `TrustStoreDescriptor.TrustStoreDescriptorBuilder` to `TrustStoreDescriptorBuilder`
+    * Renamed class `BasicThreadFactory.Builder` to `BasicThreadFactoryBuilder`
+    * Renamed class `JsonReader.Builder` to `JsonReader.JsonBuilder`
+    * Renamed methods `IMicroNode.append*` to `add*`
+    * Renamed class `ABNF` to `RFC5234Helper`
+* Additions
+    * Added classes `(I)JsonParserSettings`
+    * Added new class `CacheBuilder`
+* Incompatible changes
+    * Extended the `JsonReader` builder to include all the settings directly
+
+v11.2.6 - 2025-06-10
+* Updated to BouncyCastle 1.81
+
+v11.2.5 - 2025-05-19
+* Fixed a bug in `ConfigWithFallback.getAsCharArrayOrFallback` so that fallbacks were performed in the wrong scenario
+
+v11.2.4 - 2025-05-14
+* Increased maximum string length for IDs created by `GlobalIDFactory`. See [#45](https://github.com/phax/ph-commons/issues/45) - thx @andreasa-winenet
+* Added new class `StringIDFromUUIDFactory` using random UUIDs as String IDs
+
+v11.2.3 - 2025-05-13
+* Added support for Java 24
+* The default XML entity expansion limit for Java 24+ is now correctly identified as `2500`
+* All tests are now also running on Java 24
+
+v11.2.2 - 2025-05-13
+* Using the correct locale in `LoadedKey.getLoadError` and `LoadedKeyStore.getLoadError`
+
+v11.2.1 - 2025-04-11
+* Added method `AbstractMemoryReadableResource.setPath` to define a path different from the empty string
+* Added new enum `ECertificateCheckResult` as an enumeration contain X.509 certification validation results
+* Added new method `CertificateHelper.checkCertificate` to verify if an X.509 certificate is valid in several aspects 
+* Added new class `TrustedCAChecker` to check if a certificate is based on one of certain CAs
+* Added new methods to `CertificateHelper` to easily access the `CN` and the `O` part of a certificate principal
+
+v11.2.0 - 2025-02-03
+* Extended `ISAXReaderSettings` to include the possibility to provide a custom `SAXParserFactory`
+* Extended the class `EmailAddressHelper` with a method `isValidForSimplePattern` to test for email addresses that eventually contain Unicode characters
+* Added `HasInputStream.create` overload with `byte[]` parameter
+* Added method `IExpirable.isExpiredIn`
+* Added interface `IURLDownloader` to ph-commons
+* Added class `ExpiringObject` to ph-datetime
+* Added classes `TrustedCACertificates`, `CRLCache`, `CRLDownloader`, `CRLHelper`, `AbstractRevocationCheckBuilder`, `CertificateRevocationCheckerDefaults`, `ERevocationCheckMode`, `ERevoked`, `IRevokedIndicator` and `RevocationCheckResultCache` to ph-security
+* Added method `KeyStoreHelper.getAllTrustedCertificates`
+
+v11.1.12 - 2025-01-21
+* Updated to BouncyCastle 1.80
+* Made sure, that the XML "Secure processing" flag is set anyway in `XMLFactory.createDefaultDocumentBuilderFactory` in case an external XML parser is in the classpath
+* Extracted the methods `XMLFactory.defaultCustomize(DocumentBuilder|SAXParser|Transformer)Factory` to allow external factories to be secured as well
+
+v11.1.11 - 2024-12-05
+* Removed `bcprov-ext-jdk18on` from the parent pom, as seems to be included in `bcprov-jdk18on` instead
+* Added support for configuration variable default values when used in the form `${property:default}`
+* Added additional `IMicroNode.appendText` overloads for `boolean`, `int` and `long`
+* Deprecated `EXMLSerializeIndent.INDENT_ONLY` as well as `.getWithIndent()` and `.getWithoutAlign()`
+
+v11.1.10 - 2024-11-08
+* Added new method `IConfigWithFallback.getAsCharArrayOrFallback`
+* Added new interfaces `IKeyStoreDescriptor`, `IKeyStoreAndKeyDescriptor` and `ITrustStoreDescriptor` in ph-security
+* Added new classes `KeyStoreDescriptor`, `KeyStoreAndKeyDescriptor` and `TrustStoreDescriptor` in ph-security
+* Added new method `KeyStoreHelper.iterateKeyStore`
+
+v11.1.9 - 2024-10-30
+* Updated to BouncyCastle 1.79.0
+* Added new annotation `ChangeNextMajorRelease`
+* Deprecated `KeyStoreHelper.loadKeyStoreDirect` methods with `String` password in favour of versions with `char[]` password
+* Added `KeyStoreHelper.loadKeyStore` methods with `char[]` as password type
+* Deprecated `KeyStoreHelper.loadKeyStore` methods with `String` password in favour of versions with `char[]` password
+* Added support for JDK 22 and JDK 23 in `EJavaVersion`
+
+v11.1.8 - 2024-09-10
+* Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all whitespaces into a single space
+
+v11.1.7 - 2024-09-10
+* Updated to BouncyCastle 1.78.1
+* Added method `CertificateHelper.isCA`
+* Added additional `Commons...Map` constructor overloads
+* Added method `EqualsHelper.identityDifferent`
+* Made sure that `HttpHeaderMap.getUnifiedValue` unified values combine all `\r`, `\n` and `\t` into a single space
+* The method `EnvVarHelper.getUnifiedSysEnvName` can now also remove invalid characters on demand 
+
+v11.1.6 - 2024-04-09
+* Updated to BouncyCastle 1.78. This fixes CVE-2024-29857, CVE-2024-30171, CVE-2024-30172 and CVE-2024-301XX. See [PR #43](https://github.com/phax/ph-commons/pull/43) - thx @problemzebra2
+
+v11.1.5 - 2024-03-27
+* Added new interface `IHasSizeLong`
+* Added new interface methods `IHasInputStream.withInputStreamDo` and `IHasInputStream.withBufferedInputStreamDo`
+* Added new interface method `IHasByteArray.isPartialArray`
+* Added build compatibility with Java 21
+* Deprecated method `ICommonsList.getFirst()` in favour of `ICommonsList.getFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.getLast()` in favour of `ICommonsList.getLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.removeFirst()` in favour of `ICommonsList.removeFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.removeLast()` in favour of `ICommonsList.removeLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
+
+v11.1.4 - 2024-02-15
+* Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
+* Added "LTS" flag on the `EJavaVersion` enum entries
+* The default `ErrorTextProvider` was slightly changed to put the error field in brackets as well
+* Class `ErrorTextProvider.FormattableItem` is no longer `final`
+* Added new interface method `IError.getAsStringLocaleIndepdent ()`
+* Added new interface `IConditionalLogger`
+
+v11.1.3 - 2023-11-15
+* Updated to parent POM 2.0.5
+* Updated to SLF4J 2.0.9
+* Updated to BouncyCastle 1.77. See [PR #38](https://github.com/phax/ph-commons/pull/38) - thx @problemzebra2
+* Fixed spelling error in `EXMLParserProperty.JAXP_SCHEMA_SORUCE`
+* Removed `final` from class `Version`
+* Added new method `IJsonArray.addIfNotEmpty`
+* Added new method `IJsonObject.addIfNotEmpty`
+
+v11.1.2 - 2023-08-16
+* Added new keystore type `BKS` to support the BouncyCastle internal keystore format
+
+v11.1.1 - 2023-08-10
+* Updated to BouncyCastle 1.76
+* Extended `KeyStoreHelper` APIs to be able to provide custom security `Provider` in it.
+* Renamed `CertificateHelper.getWithPEMHeader` to `getCertificateWithPEMHeader`
+* Added overload of `CertificateHelper.convertStringToCertficate`
+
+v11.1.0 - 2023-07-31
+* Removed the explicit `SuppressFBWarnings` class in favour of an optional include of `spotbugs-annotations`. See [issue #36](https://github.com/phax/ph-commons/issues/36)
+* Changed the constructor parameter of `CollectingSAXErrorHandler` from `Supplier <ErrorList>` to `Supplier <? extends ErrorList>` 
+* Added new interface `IObjectPoolFactory` to extend the functionality of the `ObjectPool` class  
+
+v11.0.6 - 2023-07-10
+* Updated to BouncyCastle 1.75
+* Extended ObjectPool API
+* Improved DAO debug logging
+
+v11.0.5 - 2023-06-18
+* Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
+* Logging warnings when a configuration value contains a trailing whitespace character
+* Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35)
+* Added support to detect Java 20
+
+v11.0.4 - 2023-04-29
+* Extended the class `JAXBContextCacheKey` to support multiple packages as well
+* Deprecated a lot of methods from `JAXBContextCache` in favour of the `JAXBContextCacheKey` factory method
+* Fixed an error in `Codepoint.isLowSurrogate` and `Codepoint.isHighSurrogate`
+* Added support for writing Surrogate pairs in the XML writer
+* `XMLFactory.createDefaultTransformerFactory` no longer emits warnings of unsupported features
+* Added classes `ConditionalLogger` and `IHasConditionalLogger`
+
+v11.0.3 - 2023-04-16
+* Updated to BouncyCastle 1.73
+* Deprecated classes `AbstractJAXBBuilder` and `AbstractWritingJAXBBuilder` for removal
+* Classes `LoggingJAXBReadExceptionHandler` and `LoggingJAXBWriteExceptionHandler` received a singleton accessor field
+* Extended `IKeyStoreType` interface with method `isKeyStorePathRequired`
+* Added new enum entry `EKeyStoreType.PKCS11` for support of PKCS11 - see [PR #34](https://github.com/phax/ph-commons/pull/34) - thx @sopgreg
+* Deprecated classes `JAXBDocumentType` and `IJAXBDocumentType`
+* The `GenericJAXBMarshaller` now has an API to disable the usage of XML Schema that applies for reading, writing and validation
+* Added an optional progress callback to the `StreamHelper.copy(Byte|Char)Stream` builders
+
+v11.0.2 - 2023-02-24
+* Updated to parent POM 2.0.1
+* Updated to JAXB 4.0.2
+* Updated to JAX-WS 4.0.1
+* Updated to SLF4J 2.0.6
+* Added missing MicroType converter for the `XMLOffset(Date|Time)` data types and others
+* Added additional `MathHelper.getDividedBigDecimal` overload
+* Added additional method `IJAXBWriter.getAsElement`
+* Added additional `ArrayHelper.forEach` overload
+* Using BouncyCastle dependency `org.bouncycastle:bcjmail-jdk18on` for Jakarta usage
+* Fixed an `ArrayIndexOutOfBoundsException` when a single `$` character is contained in a configuration property with variable resolution enabled - see [issue SMP #234](https://github.com/phax/phoss-smp/issues/234)
+* Variable resolution in configuration files is now enabled by default
+
+v11.0.1 - 2023-01-08
+* Updated to BouncyCastle 1.72
+* Improved the Java Version number parser to not throw exceptions on unsupported versions 
+* Added support to detect Java 18 and 19 
+* Added new class `PathToNodeBuilder` to be used to customize the building of a path from a DOM node - see [issue #31](https://github.com/phax/ph-commons/issues/31)
+* Catching `Throwable` in classes `ConcurrentCollectorSingle` and `ConcurrentCollectorMultiple` to avoid unnoticed errors 
+
+v11.0.0 - 2022-09-11
+* Requires Java 11 as the baseline
+* Updated to BouncyCastle 1.71.1
+* Updated to JAXB 4.0.0
+* Updated to JAX-WS 4.0.0
+* Updated to SLF4J 2.0.0
+* Removed all classes and methods marked as deprecated
+* By default all XML processing disables DTD processing and disallows all external entities
+* Renamed `IConfigurationValueProviderWithPriorityCallback` method `onConfigurationSource` to `onConfigurationValueProvider`
+* Added additional overloads of `XMLOffset(Date|Time|DateTime).of` without `ZoneOffset`
+* Renamed `JAXBMarshallerHelper.(is|get|set)Sun` to `(is|get|set)Jakarta` - this is an backwards incompatible change, even though that part should not be used externally anyway
+* Added new interface `IIterableConfigurationSource` to enumerate all available configuration items
+* The default `TransformerFactory` created in `XMLTransformerFactory` uses now the secure reading
+* Made silent mode in class `SystemProperties` customizable
+* Class `GenericJAXBMarshaller` now works on `ValidationEventHandler` directly instead of the factory
+* Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
+
 * v10.2.5 - 2023-06-18
     * Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35) (backport from 11.0.5)
     * Added support to detect Java 20 (backport from 11.0.5)
