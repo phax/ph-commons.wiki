@@ -36,6 +36,7 @@ v12.0.0 - work in progress
     * Added new class `CacheBuilder`
 * Incompatible changes
     * Extended the `JsonReader` builder to include all the settings directly
+    * Moved class `ValueEnforcer` to sub-package `valueenforcer`
 
 v11.2.6 - 2025-06-10
 * Updated to BouncyCastle 1.81
