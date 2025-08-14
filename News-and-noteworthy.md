@@ -11,9 +11,14 @@ v12.0.0 - work in progress
 * The baseline is now Java 17 - older Java versions are no longer supported
 * Added new submodule `ph-annotations` including the contents of JSR305
     * Only `Nonnull` and `Nullable` are taken from the `jakarta.annotation` package instead
-* Added new constant `CMimeType.APPLICATION_EDIFACT`
+* Extracted new submodule `ph-base` with even more generic API things from `ph-commons`. The base package is `com.helger.base`
+* Added new constants
+    * `CMimeType.APPLICATION_EDIFACT`
+    * `CMimeType.APPLICATION_EDI_X12`
 * Movings
     * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
+    * Moved class `ValueEnforcer` to sub-package `valueenforcer`
+    * Moved classes `ChangeWithValue` and `SuccessWithValue` to `ext` sub-package
 * Removals
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
@@ -31,12 +36,15 @@ v12.0.0 - work in progress
     * Renamed class `JsonReader.Builder` to `JsonReader.JsonBuilder`
     * Renamed methods `IMicroNode.append*` to `add*`
     * Renamed class `ABNF` to `RFC5234Helper`
+    * Renamed class `ByteBuffersInputStream` to `MultiByteBufferInputStream`
 * Additions
     * Added classes `(I)JsonParserSettings`
     * Added new class `CacheBuilder`
 * Incompatible changes
     * Extended the `JsonReader` builder to include all the settings directly
-    * Moved class `ValueEnforcer` to sub-package `valueenforcer`
+    * Extracted all collection related methods from `EqualsHelper` to `CollectionEqualsHelper`
+    * Extracted all functionality String hex encoding into class `StringHex`
+    * Some classes moved from `ph-commons` to `ph-base` needed to remain with limited funcationlity in `ph-commons` with an `Ext` suffix. Example: `ClassHelper` in `ph-base` and `ClassHelperExt` in `ph-commons`.   
 
 v11.2.6 - 2025-06-10
 * Updated to BouncyCastle 1.81
