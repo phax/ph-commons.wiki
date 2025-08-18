@@ -21,6 +21,7 @@ v12.0.0 - work in progress
 * Movings
     * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
     * Moved basically all classes back and forth between the modules - just re-organize your imports
+    * The `ArrayHelper.EMPTY_*` constants were moved to `CGlobal`
 * Removals
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
@@ -43,6 +44,7 @@ v12.0.0 - work in progress
     * Added classes `(I)JsonParserSettings`
     * Added new class `CacheBuilder`
 * Incompatible changes
+    * By default the global debug mode (`GlobalDebug`) is disabled
     * Extended the `JsonReader` builder to include all the settings directly
     * Extracted all collection related methods from `EqualsHelper` to `CollectionEqualsHelper`
     * Extracted functionality from `StringHelper` into new classes: `StringHex`, `StringImplode`, `StringRemove`, `StringReplace`
