@@ -14,14 +14,11 @@ v12.0.0 - work in progress
         * Only `Nonnull` and `Nullable` are taken from the `jakarta.annotation` package instead
     * Extracted new submodules `ph-base`, `ph-unittest-support`, `ph-typeconvert`, `ph-statistics`, `ph-cache`, `ph-io`, `ph-unittest-support-ext`, `ph-text`, `ph-diagnostics`, `ph-config-json`, `ph-mime` and `ph-http`
     * Removed submodules `ph-less-commons`
-    * Integrated `ph-web/ph-http` module content into here
-* Added new constants
-    * `CMimeType.APPLICATION_EDIFACT`
-    * `CMimeType.APPLICATION_EDI_X12`
+    * Integrated `ph-web/ph-http` module content into this repository
 * Movings
     * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
     * Moved basically all classes back and forth between the modules - just re-organize your imports
-    * The `ArrayHelper.EMPTY_*` constants were moved to `CGlobal`
+    * The `ArrayHelper.EMPTY_*` constants were moved to class `CGlobal`
 * Removals
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
@@ -43,11 +40,16 @@ v12.0.0 - work in progress
 * Additions
     * Added classes `(I)JsonParserSettings`
     * Added new class `CacheBuilder`
+    * Added new constants
+        * `CMimeType.APPLICATION_EDIFACT`
+        * `CMimeType.APPLICATION_EDI_X12`
 * Incompatible changes
+    * `EqualsHelper` and `HashCodeGenerator` no longer work based on the SPI based registration. Instead the non-default cases need to be handled manually
     * By default the global debug mode (`GlobalDebug`) is disabled
     * Extended the `JsonReader` builder to include all the settings directly
     * Extracted all collection related methods from `EqualsHelper` to `CollectionEqualsHelper`
     * Extracted functionality from `StringHelper` into new classes: `StringHex`, `StringImplode`, `StringRemove`, `StringReplace`
+    * Extracted the `BigDecimal` and `BigInteger` functionality from `MathHelper` to `BigHelper`
 
 v11.2.6 - 2025-06-10
 * Updated to BouncyCastle 1.81
