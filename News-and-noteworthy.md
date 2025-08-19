@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.0.0 - work in progress
+v12.0.0 - 2025-08-19
 * The baseline is now Java 17 - older Java versions are no longer supported
 * Completely restructured the libraries, so that smaller, functional JARs are created instead of one big ph-commons
     * Added new submodule `ph-annotations` including the contents of JSR305
