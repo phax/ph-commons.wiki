@@ -13,7 +13,7 @@ v12.0.0 - 2025-08-19
     * Added new submodule `ph-annotations` including the contents of JSR305
         * Only `Nonnull` and `Nullable` are taken from the `jakarta.annotation` package instead
     * Extracted new submodules `ph-base`, `ph-unittest-support`, `ph-typeconvert`, `ph-statistics`, `ph-cache`, `ph-io`, `ph-unittest-support-ext`, `ph-text`, `ph-diagnostics`, `ph-config-json`, `ph-mime` and `ph-http`
-    * Removed submodules `ph-less-commons`
+    * Removed submodule `ph-less-commons`
     * Integrated `ph-web/ph-http` module content into this repository
 * Movings
     * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
