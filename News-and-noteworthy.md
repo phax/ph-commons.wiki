@@ -59,6 +59,8 @@ v12.0.0-rc1 - 2025-08-20
     * Extracted functionality from `StringHelper` into new classes: `StringHex`, `StringImplode`, `StringRemove`, `StringReplace`
     * Extracted the `BigDecimal` and `BigInteger` functionality from `MathHelper` to `BigHelper`
     * Extracted functionality from `CollectionHelper` into new classes: `CollectionFind`, `CollectionSort`
+    * The following SPI interfaces were changed:
+        * `com.helger.commons.thirdparty.IThirdPartyModuleProviderSPI` -> `com.helger.base.thirdparty.IThirdPartyModuleProviderSPI`
 * Deprecations
     * `StringHelper.hasText` was deprecated in favour of `StringHelper.isNotEmpty`
     * `StringHelper.hasNoText` was deprecated in favour of `StringHelper.isEmpty`
