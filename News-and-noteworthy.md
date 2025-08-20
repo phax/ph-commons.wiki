@@ -9,16 +9,19 @@
 
 v12.0.0 - 2025-08-19
 * The baseline is now Java 17 - older Java versions are no longer supported
-* Completely restructured the libraries, so that smaller, functional JARs are created instead of one big ph-commons
+* Uses parent-pom v3.0.0
+* Completely restructured the libraries, so that smaller, functional JARs are created instead of one big `ph-commons` JAR
     * Added new submodule `ph-annotations` including the contents of JSR305
         * Only `Nonnull` and `Nullable` are taken from the `jakarta.annotation` package instead
     * Extracted new submodules `ph-base`, `ph-unittest-support`, `ph-typeconvert`, `ph-statistics`, `ph-cache`, `ph-io`, `ph-unittest-support-ext`, `ph-text`, `ph-diagnostics`, `ph-config-json`, `ph-mime` and `ph-http`
-    * Removed submodule `ph-less-commons`
+    * Removed submodule `ph-less-commons` - the remainders ended up in `ph-commons`
     * Integrated `ph-web/ph-http` module content into this repository
+    * If you are using JSON for configuration, make sure to include the new submodule `ph-config-json` as well
 * Movings
     * Moved all annotations from package `com.helger.commons.annotation` to submodule `ph-annotations`
-    * Moved basically all classes back and forth between the modules - just re-organize your imports
+    * Moved basically all classes back and forth between the modules - re-organizing your imports should do 95% of the work
     * The `ArrayHelper.EMPTY_*` constants were moved to class `CGlobal`
+    * Moved constant `INITIAL_HASHCODE` from `HashCodeGenerator` to `HashCodeCalculator`
 * Removals
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
@@ -43,6 +46,9 @@ v12.0.0 - 2025-08-19
     * Added new constants
         * `CMimeType.APPLICATION_EDIFACT`
         * `CMimeType.APPLICATION_EDI_X12`
+    * Via `FileHelper.setWarnOnIssues` the warnings can be enabled or disabled
+    * Added new interface `IWriteToWriter`
+    * Extended `IAppendable` and `HashCodeCalculator` with overloads that take arrays with offset and length
 * Incompatible changes
     * `EqualsHelper` and `HashCodeGenerator` no longer work based on the SPI based registration. Instead the non-default cases need to be handled manually
     * By default the global debug mode (`GlobalDebug`) is disabled
@@ -50,6 +56,9 @@ v12.0.0 - 2025-08-19
     * Extracted all collection related methods from `EqualsHelper` to `CollectionEqualsHelper`
     * Extracted functionality from `StringHelper` into new classes: `StringHex`, `StringImplode`, `StringRemove`, `StringReplace`
     * Extracted the `BigDecimal` and `BigInteger` functionality from `MathHelper` to `BigHelper`
+* Deprecations
+    * `StringHelper.hasText` was deprecated in favour of `StringHelper.isNotEmpty`
+    * `StringHelper.hasNoText` was deprecated in favour of `StringHelper.isEmpty`
 
 v11.2.6 - 2025-06-10
 * Updated to BouncyCastle 1.81
