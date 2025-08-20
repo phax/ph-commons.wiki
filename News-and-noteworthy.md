@@ -22,6 +22,7 @@ v12.0.0-rc1 - 2025-08-20
     * Moved basically all classes back and forth between the modules - re-organizing your imports should do 95% of the work
     * The `ArrayHelper.EMPTY_*` constants were moved to class `CGlobal`
     * Moved constant `INITIAL_HASHCODE` from `HashCodeGenerator` to `HashCodeCalculator`
+    * Moved methods `CollectionHelper.new*` to `CollectionHelperExt.create*`
 * Removals
     * Removed classes `SecurityManagerHelper`, `ReflectionSecurityManager`, `IPrivilegedAction` and `AccessControllerHelper` because the Java SecurityManager is deprecated for removal
     * Removed deprecated package `com.helger.jaxb.builder`
@@ -40,6 +41,7 @@ v12.0.0-rc1 - 2025-08-20
     * Renamed methods `IMicroNode.append*` to `add*`
     * Renamed class `ABNF` to `RFC5234Helper`
     * Renamed class `ByteBuffersInputStream` to `MultiByteBufferInputStream`
+    * Renamed class `CommonsTestHelper` to `TestHelper`
 * Additions
     * Added classes `(I)JsonParserSettings`
     * Added new class `CacheBuilder`
@@ -56,6 +58,7 @@ v12.0.0-rc1 - 2025-08-20
     * Extracted all collection related methods from `EqualsHelper` to `CollectionEqualsHelper`
     * Extracted functionality from `StringHelper` into new classes: `StringHex`, `StringImplode`, `StringRemove`, `StringReplace`
     * Extracted the `BigDecimal` and `BigInteger` functionality from `MathHelper` to `BigHelper`
+    * Extracted functionality from `CollectionHelper` into new classes: `CollectionFind`, `CollectionSort`
 * Deprecations
     * `StringHelper.hasText` was deprecated in favour of `StringHelper.isNotEmpty`
     * `StringHelper.hasNoText` was deprecated in favour of `StringHelper.isEmpty`
