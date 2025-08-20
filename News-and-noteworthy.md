@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.0.0 - 2025-08-19
+v12.0.0-rc1 - 2025-08-20
 * The baseline is now Java 17 - older Java versions are no longer supported
 * Uses parent-pom v3.0.0
 * Completely restructured the libraries, so that smaller, functional JARs are created instead of one big `ph-commons` JAR
