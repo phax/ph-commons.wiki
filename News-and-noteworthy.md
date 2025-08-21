@@ -1,8 +1,8 @@
 # Maintenance
 
 * v12.x [Java 17] - is in development
-* v11.x [Java 11] - is actively maintained
-* v10.x [Java 1.8] - critical fixes are backported
+* v11.x [Java 11] - critical fixes are backported
+* v10.x [Java 1.8] - not maintained anymore
 * v9.x and older [Java 1.8] - not maintained anymore
 
 # Releases
@@ -11,6 +11,11 @@ v12.0.0-rc2 - work in progress
 * Added new annotation `UsedInGeneratedCode`
 * Added new methods to `JAXBHelper` to handle JAXB `xs:any` mappings
 * Renamed all methods in class `TestHelper` so that it uses an uppercase `C` in `hashCode` or `HashCode`
+* Renamed class `URLCodec` to `RFC3986Codec`
+* Renamed interface `IPrimitiveConverterTo` to `ITypeConverterTo`
+* Renamed interface `IHasPrimitiveConverter` to `IHasTypeConverterTo` and renamed method to `getTypeConverterTo()`
+* Added new trait interfaces `IGenericMapAdderTrait`, `ITypedAdderTrait` and `ITypedMapAdderTrait`
+* Renamed `ICommonsMap.addAll` to `putAllIfNotNull`
 
 v12.0.0-rc1 - 2025-08-20
 * The baseline is now Java 17 - older Java versions are no longer supported
