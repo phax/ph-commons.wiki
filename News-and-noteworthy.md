@@ -10,6 +10,7 @@
 v12.0.0-rc2 - work in progress
 * Added new annotation `UsedInGeneratedCode`
 * Added method `JAXBHelper.equalsJAXBElementLists`
+* Renamed all methods in class `TestHelper` so that it uses an uppercase `C` in `hashCode` or `HashCode`
 
 v12.0.0-rc1 - 2025-08-20
 * The baseline is now Java 17 - older Java versions are no longer supported
