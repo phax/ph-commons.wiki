@@ -9,7 +9,7 @@
 
 v12.0.0-rc2 - work in progress
 * Added new annotation `UsedInGeneratedCode`
-* Added method `JAXBHelper.equalsJAXBElementLists`
+* Added new methods to `JAXBHelper` to handle JAXB `xs:any` mappings
 * Renamed all methods in class `TestHelper` so that it uses an uppercase `C` in `hashCode` or `HashCode`
 
 v12.0.0-rc1 - 2025-08-20
