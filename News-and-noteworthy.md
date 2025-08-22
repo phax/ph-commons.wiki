@@ -16,6 +16,8 @@ v12.0.0-rc2 - work in progress
 * Renamed interface `IHasPrimitiveConverter` to `IHasTypeConverterTo` and renamed method to `getTypeConverterTo()`
 * Added new trait interfaces `IGenericMapAdderTrait`, `ITypedAdderTrait` and `ITypedMapAdderTrait`
 * Renamed `ICommonsMap.addAll` to `putAllIfNotNull`
+* Added new class `TypeConverterToAny`
+* Renamed class `PrimitiveConvererToIJson` to `TypeConverterToIJson`
 
 v12.0.0-rc1 - 2025-08-20
 * The baseline is now Java 17 - older Java versions are no longer supported
@@ -71,6 +73,7 @@ v12.0.0-rc1 - 2025-08-20
     * Extracted functionality from `CollectionHelper` into new classes: `CollectionFind`, `CollectionSort`
     * The following SPI interfaces were changed:
         * `com.helger.commons.thirdparty.IThirdPartyModuleProviderSPI` -> `com.helger.base.thirdparty.IThirdPartyModuleProviderSPI`
+    * The methods `IJsonObject.addJson` where renamed to `add` only
 * Deprecations
     * `StringHelper.hasText` was deprecated in favour of `StringHelper.isNotEmpty`
     * `StringHelper.hasNoText` was deprecated in favour of `StringHelper.isEmpty`
