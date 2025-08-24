@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.0.0-rc2 - work in progress
+v12.0.0 - 2025-08-24
 * Extracted new submodule `ph-url`
 * Added new annotation `UsedInGeneratedCode`
 * Added new methods to `JAXBHelper` to handle JAXB `xs:any` mappings

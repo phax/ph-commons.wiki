@@ -37,7 +37,7 @@ This project has the following modules:
 * [[ph-unittest-support-ext]] - contains unittest support functionality (since 12.0.0-rc1)
 * [[ph-wsclient]] - a small library with an easy to use WebService client based on JAX-WS
 * [[ph-tree]] - generic tree structures and tree singleton base classes
-* [[ph-url]] - URL related classes (since 12.0.0-rc2)
+* [[ph-url]] - URL related classes (since 12.0.0)
 * [[ph-xml]] - everything to read and write XML, including "MicroDOM" my personal minimum XML representation shipping with its own serializer.
 
 Previously present modules:
