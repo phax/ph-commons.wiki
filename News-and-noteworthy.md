@@ -9,6 +9,7 @@
 
 v12.0.1 - work in progress
 * Added overloads `SimpleUrl.add (String, int|long)`
+* Added possibility to customize `GenericJAXBMarshaller.xmlWriterSettings`
 
 v12.0.0 - 2025-08-24
 * Extracted new submodule `ph-url`
