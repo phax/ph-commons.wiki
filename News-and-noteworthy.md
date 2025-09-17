@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.0.1 - work in progress
+* Added overloads `SimpleUrl.add (String, int|long)`
+
 v12.0.0 - 2025-08-24
 * Extracted new submodule `ph-url`
 * Added new annotation `UsedInGeneratedCode`
