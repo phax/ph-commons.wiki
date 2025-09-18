@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.0.1 - work in progress
+v12.0.1 - 2025-09-19
 * Added overloads `SimpleUrl.add (String, int|long)`
 * Added possibility to customize `GenericJAXBMarshaller.xmlWriterSettings`
 
