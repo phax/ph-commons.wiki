@@ -10,6 +10,7 @@
 v12.0.2 - work in progress
 * Updated to BouncyCastle 1.82
 * Made method `BigHelper.equalValues` `null`-safe
+* Added overloads of `GenericReflection.newInstance` with a custom Exception consumer
 
 v12.0.1 - 2025-09-19
 * Added overloads `SimpleUrl.add (String, int|long)`
