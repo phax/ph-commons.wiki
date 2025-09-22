@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.0.2 - work in progress
+v12.0.2 - 2025-09-22
 * Updated to BouncyCastle 1.82
 * Made method `BigHelper.equalValues` `null`-safe
 * Added overloads of `GenericReflection.newInstance` with a custom Exception consumer
