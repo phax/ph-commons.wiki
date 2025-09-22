@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.0.3 - work in progress
+* Added `JDK_25` to enum `EJavaVersion`
+
 v12.0.2 - 2025-09-22
 * Updated to BouncyCastle 1.82
 * Made method `BigHelper.equalValues` `null`-safe
