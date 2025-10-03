@@ -7,7 +7,8 @@
 
 # Releases
 
-v12.0.3 - work in progress
+v12.0.3 - 2025-10-03
+* Updated to JAXB 4.0.6
 * Added `JDK_25` to enum `EJavaVersion`
 * Fixed bug in `PDTDisplayHelper.getPeriodText` in case where same day but earlier time is used. See https://github.com/phax/phoss-smp/issues/383
 
