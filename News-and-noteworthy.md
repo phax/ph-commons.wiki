@@ -9,6 +9,7 @@
 
 v12.0.3 - work in progress
 * Added `JDK_25` to enum `EJavaVersion`
+* Fixed bug in `PDTDisplayHelper.getPeriodText` in case where same day but earlier time is used. See https://github.com/phax/phoss-smp/issues/383
 
 v12.0.2 - 2025-09-22
 * Updated to BouncyCastle 1.82
