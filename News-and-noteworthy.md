@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.0.4 - 2025-10-19
+* Reverted back from `Map.entry` to `new MapEntry<>` due to `null`-issues
+
 v12.0.3 - 2025-10-03
 * Updated to JAXB 4.0.6
 * Added `JDK_25` to enum `EJavaVersion`
