@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.0.5 - work in progress
+* `SafeXMLStreamWriter` now correctly honours `XMLWriterSettings.SerializeXMLDeclaration` setting
+
 v12.0.4 - 2025-10-19
 * Reverted back from `Map.entry` to `new MapEntry<>` due to `null`-issues
 
