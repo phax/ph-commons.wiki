@@ -16,6 +16,7 @@ This project has the following modules:
 * [[ph-commons]] - commons components that didn't it properly in another submodule. Prior to v12 this was the most basic library
 * [[ph-config]] - a generic configuration solution supporting different sources of configuration (since 9.4.0)
 * [[ph-config-json]] - an extension to the ph-config library that also supports the usage of the JSON format (since 12.0.0-rc1)
+* [[ph-csv]] - helper library to read and write CSV files (since 12.1.0)
 * [[ph-dao]] - file based DAO library with WAL support
 * [[ph-datetime]] - extension library for handling Java date and time special cases
 * [[ph-diagnostics]] - library containing everything around error levels, errors and logging support (since 12.0.0-rc1)
