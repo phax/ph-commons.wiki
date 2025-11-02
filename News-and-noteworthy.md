@@ -7,7 +7,8 @@
 
 # Releases
 
-v12.0.5 - work in progress
+v12.1.0 - work in progress
+* Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi
 * `SafeXMLStreamWriter` now correctly honours `XMLWriterSettings.SerializeXMLDeclaration` setting
 
 v12.0.4 - 2025-10-19
