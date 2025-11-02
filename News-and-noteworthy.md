@@ -8,7 +8,8 @@
 # Releases
 
 v12.1.0 - work in progress
-* Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi
+* Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi. Backward incompatible change.
+* Extracted submodule `ph-csv` containing the CSV handling. This also changed the package of the classes from `com.helger.commons.csv` to `com.helger.csv`. Backward incompatible change.
 * `SafeXMLStreamWriter` now correctly honours `XMLWriterSettings.SerializeXMLDeclaration` setting
 
 v12.0.4 - 2025-10-19
