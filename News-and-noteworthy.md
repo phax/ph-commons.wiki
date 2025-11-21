@@ -9,6 +9,7 @@
 
 v12.1.1 - work in progress
 * Added method `CertificateHelper.getPrincipalTypeValueOrNull`
+* Added methods `StringHex.getHexEncodedByteArray`
 
 v12.1.0 - 2025-11-02
 * Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi. Backward incompatible change.
