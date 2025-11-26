@@ -8,6 +8,7 @@
 # Releases
 
 v12.1.1 - work in progress
+* Updated to BouncyCastle 1.83
 * Added method `CertificateHelper.getPrincipalTypeValueOrNull`
 * Added methods `StringHex.getHexEncodedByteArray`
 
