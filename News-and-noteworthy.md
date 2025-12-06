@@ -9,9 +9,10 @@
 
 v12.1.1 - work in progress
 * Updated to BouncyCastle 1.83
-* Added method `CertificateHelper.getPrincipalTypeValueOrNull`
-* Added methods `StringHex.getHexEncodedByteArray`
+* Added methods `CertificateHelper.getPrincipalTypeValueOrNull`
+* Added additional `CertificateHelper.getPrincipalTypeValue` overload
 * Added method `CertificateHelper.convertByteArrayToCertficateDirectOrNull`
+* Added methods `StringHex.getHexEncodedByteArray`
 * Deprecated the usage of XML 1.1 in `EXMLVersion` and `EXMLSerializeVersion` - see https://github.com/w3ctag/obsoletion/issues/6 for details
 * Added `IMissingLocaleHandler.NULL_INSTANCE` as a constant
 
