@@ -12,6 +12,8 @@ v12.1.1 - work in progress
 * Added method `CertificateHelper.getPrincipalTypeValueOrNull`
 * Added methods `StringHex.getHexEncodedByteArray`
 * Added method `CertificateHelper.convertByteArrayToCertficateDirectOrNull`
+* Deprecated the usage of XML 1.1 in `EXMLVersion` and `EXMLSerializeVersion` - see https://github.com/w3ctag/obsoletion/issues/6 for details
+* Added `IMissingLocaleHandler.NULL_INSTANCE` as a constant
 
 v12.1.0 - 2025-11-02
 * Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi. Backward incompatible change.
