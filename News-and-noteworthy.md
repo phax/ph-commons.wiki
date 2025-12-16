@@ -1,20 +1,20 @@
 # Maintenance
 
-* v12.x [Java 17] - is in development
-* v11.x [Java 11] - critical fixes are backported
-* v10.x [Java 1.8] - not maintained anymore
-* v9.x and older [Java 1.8] - not maintained anymore
+* v12.x (Java 17) - is in development
+* v11.x (Java 11) - critical fixes are backported
+* v10.x (Java 1.8) - not maintained anymore
+* v9.x and older (Java 1.8) - not maintained anymore
 
 # Releases
 
-v12.1.1 - work in progress
+v12.1.1 - 2025-12-16
 * Updated to BouncyCastle 1.83
 * Added methods `CertificateHelper.getPrincipalTypeValueOrNull`
 * Added additional `CertificateHelper.getPrincipalTypeValue` overload
-* Added method `CertificateHelper.convertByteArrayToCertficateDirectOrNull`
 * Added methods `StringHex.getHexEncodedByteArray`
 * Deprecated the usage of XML 1.1 in `EXMLVersion` and `EXMLSerializeVersion` - see https://github.com/w3ctag/obsoletion/issues/6 for details
 * Added `IMissingLocaleHandler.NULL_INSTANCE` as a constant
+* Added new class `CertificateDecodeHelper` to help decode certificates more safely.
 
 v12.1.0 - 2025-11-02
 * Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi. Backward incompatible change.
