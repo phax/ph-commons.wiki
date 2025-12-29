@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.1.2 - work in progress
+* Added static `Wrapper` helper methods `empty` and `of`
+
 v12.1.1 - 2025-12-16
 * Updated to BouncyCastle 1.83
 * Added methods `CertificateHelper.getPrincipalTypeValueOrNull`
