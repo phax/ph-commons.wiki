@@ -9,6 +9,7 @@
 
 v12.1.2 - work in progress
 * Added static `Wrapper` helper methods `empty` and `of`
+* The `PDTWebDateHelper` XSD based formatting methods, can not print up to nanoseconds (fraction digits) precision
 
 v12.1.1 - 2025-12-16
 * Updated to BouncyCastle 1.83
