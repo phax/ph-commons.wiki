@@ -60,7 +60,8 @@ v12.0.0 - 2025-08-24
 * Interface `ICommonsIterable` already implements `IHasSize`
 * Extracted class `URLCleanser` and moved `URLHelper` to `ph-base`
 * Moved class `URNHelper` to `ph-base`
-* Added new class `URLBuilder`
+* Added new class `URLBuilder` to build `ISimpleURL` objects
+* Added new interface `IMutableURLData` to capture mutable URL data
 * Added new class `ReadOnlyURL` as a read-only implementation of `ISimpleURL`
 
 v12.0.0-rc1 - 2025-08-20
