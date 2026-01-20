@@ -63,6 +63,7 @@ v12.0.0 - 2025-08-24
 * Added new class `URLBuilder` to build `ISimpleURL` objects
 * Added new interface `IMutableURLData` to capture mutable URL data
 * Added new class `ReadOnlyURL` as a read-only implementation of `ISimpleURL`
+* Deleted classes `IMutableURLParameterList`, `IURLParameterList` and `URLParameterList` in favour of `ICommonsList <URLParameter>`
 
 v12.0.0-rc1 - 2025-08-20
 * The baseline is now Java 17 - older Java versions are no longer supported
