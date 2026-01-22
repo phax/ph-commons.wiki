@@ -11,6 +11,7 @@ v12.1.2 - work in progress
 * Added static `Wrapper` helper methods `empty` and `of`
 * The `PDTWebDateHelper` XSD based formatting methods, can not print up to nanoseconds (fraction digits) precision
 * Extended class `Wrapper` with simple `get` methods to access data of the wrapped object
+* If the `CRLCache` is re-fetching a CRL which is invalid, but the previous value is valid, the previous CRL is kept for some more time
 
 v12.1.1 - 2025-12-16
 * Updated to BouncyCastle 1.83
