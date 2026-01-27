@@ -7,11 +7,12 @@
 
 # Releases
 
-v12.1.2 - work in progress
+v12.1.2 - 2026-01-27
 * Added static `Wrapper` helper methods `empty` and `of`
-* The `PDTWebDateHelper` XSD based formatting methods, can not print up to nanoseconds (fraction digits) precision
+* The `PDTWebDateHelper` XSD based formatting methods, can now print up to nanoseconds (fraction digits) precision
 * Extended class `Wrapper` with simple `get` methods to access data of the wrapped object
 * If the `CRLCache` is re-fetching a CRL which is invalid, but the previous value is valid, the previous CRL is kept for some more time
+* Changed the default `CertificateRevocationCheckerDefaults.DEFAULT_REVOCATION_CHECK_MODE` to use `CRL_BEFORE_OCSP` instead of only `CRL`
 
 v12.1.1 - 2025-12-16
 * Updated to BouncyCastle 1.83
