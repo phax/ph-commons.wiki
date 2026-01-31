@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.1.3 - work in progress
+* Added new class `UUID5Helper` to created UUID v5 objects
+
 v12.1.2 - 2026-01-27
 * Added static `Wrapper` helper methods `empty` and `of`
 * The `PDTWebDateHelper` XSD based formatting methods, can now print up to nanoseconds (fraction digits) precision
