@@ -9,6 +9,8 @@
 
 v12.1.3 - work in progress
 * Added new class `UUID5Helper` to create UUID v5 objects
+* Classes `AbstractPersisting(Int|Long)IDFactory` got the possibility to modify the reserve count
+* Classes `File(Int|Long)IDFactory` will now try to resolve inconsistencies automatically on init
 
 v12.1.2 - 2026-01-27
 * Added static `Wrapper` helper methods `empty` and `of`
