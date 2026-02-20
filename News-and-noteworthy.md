@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.1.3 - work in progress
+v12.1.3 - 2026-02-20
 * Added new class `UUID5Helper` to create UUID v5 objects
 * Classes `AbstractPersisting(Int|Long)IDFactory` got the possibility to modify the reserve count
 * Classes `File(Int|Long)IDFactory` will now try to resolve inconsistencies automatically on init
