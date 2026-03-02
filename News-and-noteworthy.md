@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.1.4 - work in progress
+* Added constant `CHttp.HTTP_UNPROCESSABLE_CONTENT` and deprecated `CHttp.HTTP_UNPROCESSABLE_ENTITY`
+
 v12.1.3 - 2026-02-20
 * Added new class `UUID5Helper` to create UUID v5 objects
 * Classes `AbstractPersisting(Int|Long)IDFactory` got the possibility to modify the reserve count
