@@ -12,6 +12,8 @@ v12.1.4 - work in progress
 * Deprecated old CSP HTTP headers starting with `X-`
 * Added interface method `IConfig.getConfigurationValueProvider ()`
 * Added enum `EConfigSourceTypeName` and `EConfigSourceType` now has a `getDisplayText()` method
+* `TrustedCAChecker.checkCertificate` now always uses the revocation cache if instructed to do so - there is no dependency on the check date
+* `TrustedCAChecker` got a new constructor that provides more configuration flexibility
 
 v12.1.3 - 2026-02-20
 * Added new class `UUID5Helper` to create UUID v5 objects
