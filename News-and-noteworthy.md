@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.1.5 - work in progress
+* Deprecated `IToBooleanFunction` in favour of `Predicate`
+
 v12.1.4 - 2026-03-10
 * Added constant `CHttp.HTTP_UNPROCESSABLE_CONTENT` and deprecated `CHttp.HTTP_UNPROCESSABLE_ENTITY`
 * Deprecated old CSP HTTP headers starting with `X-`
