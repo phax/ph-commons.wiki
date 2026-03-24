@@ -6,15 +6,16 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 1. if the system property `config.resources` (note the trailing "s") or the environment variable `CONFIG_RESOURCES` is present, and it points to an existing classpath resource, **all matching** ones are used - priority 200 or determined by the system property `config.resources.priority` (also note the trailing "s") or the environment variable `CONFIG_RESOURCES_PRIORITY`. Note: the file type is determined by the extension and defaults to "properties".
 1. if the system property `config.file` or the environment variable `CONFIG_FILE` is present, and it points to an existing file, it is used - priority 200 or determined by the system property `config.file.priority` or the environment variable `CONFIG_FILE_PRIORITY`. Note: the file type is determined by the extension and defaults to "properties".
 1. if the system property `config.url` or the environment variable `CONFIG_URL` is present, and it points to an existing URL, it is used - priority 200 or determined by the system property `config.url.priority` or the environment variable `CONFIG_URL_PRIORITY`. Note: the file type is determined by the extension and defaults to "properties".
-1. all JSON files called `private-application.json` that are in the classpath - this is mainly to have an easy way to override settings - priority 195.
-1. all properties files called `private-application.properties` that are in the classpath - this is mainly to have an easy way to override settings - priority 190.
-1. all JSON files called `application.json` that are in the classpath - priority 185.
-1. all properties files called `application.properties` that are in the classpath - priority 180.
-1. all properties files called `reference.properties` that are in the classpath - priority 1.
+1. all JSON files called `private-application.json` on classpath and file system - priority 195. **Requires `ph-config-json` module** (since v12.0.0).
+1. all properties files called `private-application.properties` on classpath and file system - this is mainly to have an easy way to override settings - priority 190.
+1. all JSON files called `application.json` on classpath and file system - priority 185. **Requires `ph-config-json` module** (since v12.0.0).
+1. all properties files called `application.properties` on classpath and file system - priority 180.
+1. all properties files called `reference.properties` on classpath and file system - priority 1.
 
 * Note: the default configuration does NOT contain any custom configuration files. It is solely based on system properties and environment variables.
 * Note: The usage of variables (as in `${xyz}`) to reference to other properties is available since v10.2.0 (see below)
 * Note: The usage of variable default values (as in `${xyz:default}`) is available since v11.1.11 (See below)
+* Note: The JSON configuration sources (priorities 195 and 185) are only available if the `ph-config-json` module is on the classpath. Without it, the default configuration only loads `.properties` files.
 
 ## Environment Variables
 
@@ -44,7 +45,7 @@ Resolving `key3` will lead to the string `Also a value but more value`.
 Note: To represent the dollar sign (`$`) in a configuration value mask it with a backslash (`\`) as in `\$`. Also characters `{` and `}` can be masked with the backslash.
 
 Note: In case a variable is referenced, a default value can be configured (see below for the details).
-  In case a variable is referenced and not default value is provided, the handling can be customized.
+  In case a variable is referenced and not default value is provided, the handling can be customized via `setUnresolvedVariableProvider (...)` on the `Config` object. By default, unresolved variables are replaced with `unresolved-var(name)`.
 
 ### Variable default values
 
@@ -70,6 +71,86 @@ key2: Example ${key1:${key3:default}}
 
 First the property `key1` is resolved. If it is not found, `key3` is resolved and only if this one is not found either, the value `default` is returned.
 
+## Profile-specific properties
+
+Since ph-config 12.1.5, Spring-like profile-specific configuration files are supported via `ConfigFactory.addProfilePropertiesSources (...)`. For each profile name, the file `application-<profile>.properties` is searched on the classpath and file system.
+
+Profile-specific properties use priority 185, which means they override `application.properties` (priority 180) but not `private-application.properties` (priority 190).
+
+Example usage:
+```java
+MultiConfigurationValueProvider aMCSVP = ConfigFactory.createDefaultValueProvider ();
+ConfigFactory.addProfilePropertiesSources (aMCSVP, "dev", "prod");
+IConfig aConfig = Config.create (aMCSVP);
+```
+
+Note: Profile sources are NOT included in `ConfigFactory.getDefaultConfig ()` - they must be added explicitly.
+
+## Fallback / deprecated key migration
+
+Since ph-config 10.2.0, `ConfigWithFallback` supports resolving configuration values from a primary key with fallback to one or more alternative (old/deprecated) keys. When a fallback key is used, a deprecation warning is logged by default.
+
+Example usage:
+```java
+ConfigWithFallback aConfig = new ConfigWithFallback (ConfigFactory.createDefaultValueProvider ());
+// Try "new.key" first, then "old.key", then "legacy.key"
+String sValue = aConfig.getAsStringOrFallback ("new.key", "old.key", "legacy.key");
+```
+
+Fallback methods are available for `String`, `char[]`, `BigDecimal`, `int`, and `long` types.
+
+The deprecation notification can be customized:
+```java
+aConfig.setOutdatedNotifier ((sOld, sNew) -> LOGGER.warn ("Please rename '" + sOld + "' to '" + sNew + "'"));
+```
+
+## Callbacks
+
+The `Config` class supports optional callbacks for monitoring configuration access (since v9.4.5):
+
+* `setFoundKeyConsumer (BiConsumer<String, ConfiguredValue>)` - invoked when a configuration value is successfully resolved. Parameters are the key and the resolved `ConfiguredValue`.
+* `setKeyNotFoundConsumer (Consumer<String>)` - invoked when a configuration key cannot be resolved. Parameter is the requested key.
+
+Example:
+```java
+Config aConfig = Config.create (ConfigFactory.createDefaultValueProvider ());
+aConfig.setKeyNotFoundConsumer (sKey -> LOGGER.warn ("Missing configuration key: " + sKey));
+```
+
+## Reloading
+
+File-based configuration sources (those implementing `IConfigurationSourceResource`) can be reloaded at runtime:
+```java
+IConfig aConfig = ConfigFactory.getDefaultConfig ();
+ESuccess eSuccess = aConfig.reloadAllResourceBasedConfigurationValues ();
+```
+
+This reloads all resource-based sources (e.g. `application.properties`, `private-application.properties`) from disk without restarting the application.
+
+## Custom configuration sources
+
+### Application-defined sources
+
+Use `ConfigurationSourceFunction` to add custom key-value sources:
+```java
+MultiConfigurationValueProvider aMCSVP = ConfigFactory.createDefaultValueProvider ();
+aMCSVP.addConfigurationSource (new ConfigurationSourceFunction (sKey -> myLookup (sKey)));
+IConfig aConfig = Config.create (aMCSVP);
+```
+
+The default priority for application sources is 100 (`EConfigSourceType.APPLICATION`).
+
+### SPI for custom file formats
+
+Additional file formats (beyond `.properties`) can be registered via the SPI interface `IConfigurationSourceResourceTypeRegistrarSPI`. Implementations are discovered via Java's `ServiceLoader`.
+
+Example: The `ph-config-json` module uses this mechanism to register `.json` support.
+
+To register a custom file type:
+1. Implement `IConfigurationSourceResourceTypeRegistrarSPI`
+2. Register the file extension with a factory function in the provided `ConfigurationSourceResourceTypeRegistry`
+3. Add the SPI declaration in `META-INF/services/com.helger.config.source.resource.type.IConfigurationSourceResourceTypeRegistrarSPI`
+
 ## Properties format
 
 The Properties configuration file is ready according to the default Java [`Properties`](https://docs.oracle.com/javase/8/docs/api/java/util/Properties.html#load-java.io.Reader-) format.
@@ -78,20 +159,22 @@ Note: the `#` can be used to provide comments, but only if it is on the beginnin
 
 Note: multiline values are possible when the first line ends with a backslash (`\`)
 
-Note: Properties files must be encoded in UTF-8 
+Note: Properties files must be encoded in UTF-8
 
 ## JSON format
+
+**Requires the `ph-config-json` module** (since v12.0.0).
 
 The JSON configuration file must be a single large object so it must start with "{" and end with "}".
 The JSON syntax is a bit relaxed and allows for unquoted names (as in `key: "value"`) but other than that it is regular JSON.
 
-Note: JSON files must be encoded in UTF-8 
+Note: JSON files must be encoded in UTF-8
 
 ## Configuration property resolution
 
 Each configuration property is trying to be resolved in all configured sources.
 Each configured source is iterated in descending priority.
-In the default setup stated above system properties would be searched first, 
+In the default setup stated above system properties would be searched first,
   then environment variables and then the optionally available configuration files.
 
 ## Maven usage
@@ -102,6 +185,16 @@ Add the following to your pom.xml to use this artifact:
 <dependency>
   <groupId>com.helger.commons</groupId>
   <artifactId>ph-config</artifactId>
+  <version>x.y.z</version>
+</dependency>
+```
+
+For JSON configuration file support, also add:
+
+```xml
+<dependency>
+  <groupId>com.helger.commons</groupId>
+  <artifactId>ph-config-json</artifactId>
   <version>x.y.z</version>
 </dependency>
 ```
