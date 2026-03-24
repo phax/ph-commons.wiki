@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.1.6 - work in progress
+* Added support for Java 26 in `EJavaVersion`
+
 v12.1.5 - 2026-03-16
 * Deprecated `IToBooleanFunction` in favour of `Predicate`
 * Added new method `ConfigFactory.addProfilePropertiesSources` which enables the loading of properties using the Spring profile pattern. See [#40](https://github.com/phax/ph-commons/issues/40)
