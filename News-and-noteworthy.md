@@ -9,6 +9,11 @@
 
 v12.1.6 - work in progress
 * Added support for Java 26 in `EJavaVersion`
+* Added SHA-256 and SHA-256-sess algorithm support to `HttpDigestAuth` per RFC 7616
+    * New constants `ALGORITHM_SHA_256` and `ALGORITHM_SHA_256_SESS`
+    * New method `isSupportedAlgorithm(String)` to check for supported algorithms
+    * `DigestAuthClientCredentials` now accepts both 32-char (MD5) and 64-char (SHA-256) response hashes
+    * MD5 remains the default algorithm for backwards compatibility
 
 v12.1.5 - 2026-03-16
 * Deprecated `IToBooleanFunction` in favour of `Predicate`
