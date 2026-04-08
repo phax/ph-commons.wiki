@@ -1,4 +1,10 @@
-Contains all the global scope handling as well as the scoped singleton base classes.
+Scope management library providing global, request and session scopes, plus scoped singleton base classes.
+
+Highlights:
+* `ScopeManager` - central scope lifecycle management
+* `GlobalScope` / `RequestScope` / `SessionScope` - scope implementations with attribute storage
+* `AbstractGlobalSingleton` / `AbstractRequestSingleton` / `AbstractSessionSingleton` - base classes for scoped singletons
+* `ScopeTestRule` - JUnit 4 rule for scope-aware testing
 
 ## Maven usage
 

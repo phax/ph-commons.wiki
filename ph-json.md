@@ -1,4 +1,12 @@
-Another simple library to read and write JSON documents and streams using a custom parser.
+Simple library to read, write and manipulate JSON documents using a custom parser. No external dependencies beyond ph-io.
+
+Highlights:
+* `JsonReader` - read JSON from strings, streams or resources
+* `JsonWriter` - write JSON with configurable formatting
+* `JsonObject` / `JsonArray` / `JsonValue` - mutable JSON data model
+* `IJson` / `IJsonObject` / `IJsonArray` - read-only JSON interfaces
+* `JsonConverter` - type conversion for JSON values
+* `JsonVisitor` - visitor pattern for tree traversal
 
 ## Maven usage
 

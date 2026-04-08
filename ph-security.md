@@ -1,7 +1,17 @@
-A Java library with shared security aspects.
-It contains elements for authentication, encryption, certificates, keystores, MACs, message digests, OCSP and passwords.
+A Java library with shared security aspects: authentication, certificates, keystores, CRL/OCSP, message digests, MACs and password hashing.
 
 This library is independent of BouncyCastle - see [[ph-bc]] for BouncyCastle specifics.
+
+Highlights:
+* `KeyStoreHelper` / `KeyStoreDescriptorBuilder` / `TrustStoreDescriptorBuilder` - keystore and truststore handling
+* `CertificateHelper` / `CertificateDecodeHelper` - certificate utilities
+* `TrustedCAChecker` - CA certificate validation
+* `CRLHelper` / `CRLCache` / `CRLDownloader` - CRL handling and caching
+* `RevocationCheckBuilder` - fluent builder for OCSP/CRL revocation checks
+* `BCrypt` / `PasswordHashCreatorBCrypt` / `PasswordHashCreatorPBKDF2_SHA256_1000_48` - password hashing
+* `VerySecureRandom` - cryptographically secure random number generation
+* `AuthToken` / `AuthTokenRegistry` / `AuthIdentificationManager` - token-based authentication
+* `EMessageDigestAlgorithm` / `EMacAlgorithm` - algorithm enums
 
 ## Maven usage
 

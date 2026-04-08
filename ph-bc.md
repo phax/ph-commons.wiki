@@ -1,4 +1,6 @@
-Unified BouncyCastle Provider manager.
+Unified BouncyCastle Provider manager. Ensures the BouncyCastle security provider is registered exactly once and provides a single access point via `PBCProvider`.
+
+Currently using BouncyCastle 1.83 (JDK 1.8+ variant).
 
 ## Maven usage
 

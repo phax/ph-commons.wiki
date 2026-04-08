@@ -1,7 +1,12 @@
-Fork of Apache commons-cli 1.4 with cleansing.
-* Remove deprecated stuff
-* Adopted naming of variables
-* Adopted class names
+Command-line argument parsing library, loosely based on Apache commons-cli with cleanup and naming improvements.
+
+Highlights:
+* `Options` - define available command-line options
+* `Option` / `OptionBuilder` - individual option definition with fluent API
+* `OptionGroup` - mutually exclusive option groups
+* `CmdLineParser` - parse command-line arguments against defined options
+* `ParsedCmdLine` - result of parsing with typed access to values
+* `HelpFormatter` - generate usage/help text
 
 ## Maven usage
 

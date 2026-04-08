@@ -1,4 +1,12 @@
-Another library to handle all kind of graphs in a generic way.
+Generic graph library with directed and undirected graphs, including classic graph algorithms.
+
+Highlights:
+* `Graph` / `DirectedGraph` - undirected and directed graph implementations
+* `GraphNode` / `DirectedGraphNode` - node implementations
+* `GraphRelation` / `DirectedGraphRelation` - edge implementations
+* `Dijkstra` - shortest path algorithm
+* `Kruskal` - minimum spanning tree algorithm
+* Graph traversal iterators (forward and backward)
 
 ## Maven usage
 

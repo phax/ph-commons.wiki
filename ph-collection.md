@@ -1,4 +1,14 @@
-Some special collections not used everywhere (like multi maps etc.)
+Extended collection classes with fluent APIs, multi maps, and specialized data structures.
+
+Highlights:
+* `CommonsArrayList`, `CommonsHashMap`, `CommonsHashSet`, `CommonsLinkedHashMap`, etc. - collection implementations with additional convenience methods (`findAll`, `findFirst`, `findFirstMapped`, etc.)
+* `ICommonsList`, `ICommonsMap`, `ICommonsSet` - fluent collection interfaces
+* `CollectionHelper` - null-safe collection creation and manipulation
+* Multi maps: `MultiHashMapArrayListBased`, `MultiHashMapHashSetBased`, `MultiTreeMapArrayListBased`, etc.
+* `LRUMap` - Least Recently Used cache map
+* `SoftHashMap` / `SoftLinkedHashMap` - soft reference maps for memory-sensitive caching
+* `RingBufferFifo` / `RingBufferLifo` - ring buffer implementations
+* `IHasChildren` / `IChildrenProvider` - hierarchy support interfaces
 
 ## Maven usage
 

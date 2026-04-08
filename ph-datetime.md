@@ -1,4 +1,15 @@
-Another library that improves the JDK 8 date time handling with some useful extensions.
+Extension library for Java date and time handling with formatting, parsing, display and XML conversion utilities.
+
+Highlights:
+* `PDTFactory` - create date/time objects conveniently
+* `PDTFormatter` / `PDTFromString` / `PDTToString` - formatting and parsing with pattern support
+* `PDTDisplayHelper` - user-friendly date/time display (e.g. "2 hours ago")
+* `PDTWebDateHelper` - web-specific date/time handling (RFC 822, XSD, etc.)
+* `PDTXMLConverter` - XML conversion for date/time types
+* `DateTimeFormatterCache` - cached `DateTimeFormatter` instances
+* `OffsetDate` / `XMLOffsetDate` / `XMLOffsetDateTime` - timezone-aware date/time types
+* `LocalDatePeriod` / `LocalDateTimePeriod` - date range handling
+* `Expirable` / `ExpiringObject` - objects with expiration tracking
 
 ## Maven usage
 

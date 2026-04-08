@@ -1,4 +1,9 @@
-Another library to handle matrixes in an easy way including some operations on them.
+Simple library for matrix data structures and operations, including standard matrix decompositions.
+
+Highlights:
+* `Matrix` - double-precision matrix with arithmetic operations
+* `MatrixInt` - integer matrix
+* Decompositions: `CholeskyDecomposition`, `EigenvalueDecomposition`, `LUDecomposition`, `QRDecomposition`, `SingularValueDecomposition`
 
 ## Maven usage
 

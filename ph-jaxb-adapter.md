@@ -1,5 +1,10 @@
-This is a separate module that contains the JAXB Adapters that may be used for special Date/Time/DateTime.
-This only depends on [[ph-commons]].
+JAXB type adapters for Java date/time types. Use these in JAXB bindings files to map `xs:date`, `xs:dateTime` and `xs:time` to `java.time` types instead of `XMLGregorianCalendar`.
+
+Available adapters:
+* `AdapterLocalDate` / `AdapterLocalDateTime` / `AdapterLocalTime`
+* `AdapterOffsetDateTime` / `AdapterOffsetTime` / `AdapterOffsetDate`
+* `AdapterZonedDateTime` / `AdapterDuration`
+* `AdapterXMLOffsetDate` / `AdapterXMLOffsetDateTime` / `AdapterXMLOffsetTime`
 
 ## Maven usage
 
