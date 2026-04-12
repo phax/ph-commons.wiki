@@ -14,6 +14,7 @@ v12.1.6 - work in progress
     * New method `isSupportedAlgorithm(String)` to check for supported algorithms
     * `DigestAuthClientCredentials` now accepts both 32-char (MD5) and 64-char (SHA-256) response hashes
     * MD5 remains the default algorithm for backwards compatibility
+* Added new method `Config.getValue (ConfiguredValue)`
 
 v12.1.5 - 2026-03-16
 * Deprecated `IToBooleanFunction` in favour of `Predicate`
