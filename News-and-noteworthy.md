@@ -15,6 +15,9 @@ v12.1.6 - work in progress
     * `DigestAuthClientCredentials` now accepts both 32-char (MD5) and 64-char (SHA-256) response hashes
     * MD5 remains the default algorithm for backwards compatibility
 * Added new method `Config.getValue (ConfiguredValue)`
+* Added new method `IConfig.containsConfiguredValue (String)` and `IConfigurationValueProvider.containsConfigurationValue (String)` to check for configuration property existence without retrieving the value.
+* Added new method `IConfigWithFallback.getAsBooleanOrFallback (String, boolean, String...)` for boolean fallback resolution
+* Added new classes `ConfigSubset` and `ConfigSubsetWithFallback` to pass on only a limited subset of configuration properties
 
 v12.1.5 - 2026-03-16
 * Deprecated `IToBooleanFunction` in favour of `Predicate`
