@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.1.6 - work in progress
+v12.2.0 - work in progress
 * Added support for Java 26 in `EJavaVersion`
 * Added SHA-256 and SHA-256-sess algorithm support to `HttpDigestAuth` per RFC 7616
     * New constants `ALGORITHM_SHA_256` and `ALGORITHM_SHA_256_SESS`
@@ -18,6 +18,9 @@ v12.1.6 - work in progress
 * Added new method `IConfig.containsConfiguredValue (String)` and `IConfigurationValueProvider.containsConfigurationValue (String)` to check for configuration property existence without retrieving the value.
 * Added new method `IConfigWithFallback.getAsBooleanOrFallback (String, boolean, String...)` for boolean fallback resolution
 * Added new classes `ConfigSubset` and `ConfigSubsetWithFallback` to pass on only a limited subset of configuration properties
+* Changed `IConfigKeyOutdatedNotifier.onOutdatedConfigurationKey` to also receive the `IConfigurationSource` that matched the outdated key
+* Simplified `IConfigWithFallback.getAsIntOrFallback` and `getAsLongOrFallback` — removed the bogus sentinel parameter; now only takes primary key, default value, and fallback keys
+* Refactored `ConfigWithFallback` fallback methods (`getAsStringOrFallback`, `getAsBigDecimalOrFallback`, `getAsCharArrayOrFallback`) to delegate through `getConfiguredValueOrFallback` for consistent behavior
 
 v12.1.5 - 2026-03-16
 * Deprecated `IToBooleanFunction` in favour of `Predicate`
