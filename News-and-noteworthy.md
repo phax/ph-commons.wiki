@@ -8,6 +8,7 @@
 # Releases
 
 v12.2.0 - work in progress
+* Updated to BouncyCastle 1.84
 * Added support for Java 26 in `EJavaVersion`
 * Added SHA-256 and SHA-256-sess algorithm support to `HttpDigestAuth` per RFC 7616
     * New constants `ALGORITHM_SHA_256` and `ALGORITHM_SHA_256_SESS`
