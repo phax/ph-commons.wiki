@@ -9,6 +9,14 @@
 
 v12.2.1 - work in progress
 * `ERevocationCheckMode` now implements `IHasID<String>` and provides static lookup methods
+* Fixed XXE vulnerability in `XMLSchemaCache.createXSDSchemaFactory()` - now sets `ACCESS_EXTERNAL_DTD` to empty and `ACCESS_EXTERNAL_SCHEMA` to "file" only
+* Fixed potential denial-of-service in `StreamHelper.readSafeUTF()` by adding a maximum allocation size check (`MAX_SAFE_UTF_BYTES` = 64 MB)
+* Added new class `PasswordHashCreatorPBKDF2_SHA256_600000_48` with 600000 iterations (OWASP 2023 recommendation)
+* Deprecated `PasswordHashCreatorPBKDF2_SHA256_1000_48` - use `PasswordHashCreatorPBKDF2_SHA256_600000_48` for new password hashing
+* Added new overload `SerializationHelper.getDeserializedObject(byte[], ObjectInputFilter)` accepting an `ObjectInputFilter`
+* Deprecated `SerializationHelper.getDeserializedObject(byte[])` without a filter
+* Extended `AbstractConfigurationSource.isSecretKey()` to also detect keys containing "secret", "token", "apikey", "api_key", "api-key" and "credential"
+* Fixed potential resource leak in `AbstractSimpleDAO` and `AbstractWALDAO` when `getXMLWriterSettings()` throws before `MicroWriter.writeToStream` is called
 
 v12.2.0 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
