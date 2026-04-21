@@ -17,6 +17,7 @@ v12.2.1 - 2026-04-21
 * Deprecated `SerializationHelper.getDeserializedObject(byte[])` without a filter
 * Extended `AbstractConfigurationSource.isSecretKey()` to also detect keys containing "secret", "token", "apikey", "api_key", "api-key" and "credential"
 * Fixed potential resource leak in `AbstractSimpleDAO` and `AbstractWALDAO` when `getXMLWriterSettings()` throws before `MicroWriter.writeToStream` is called
+* Improved XML comment formatting
 
 v12.2.0 - 2026-04-19
 * Updated to BouncyCastle 1.84 (fixing CVE-2026-5588, CVE-2025-14813 and CVE-2026-5598)
