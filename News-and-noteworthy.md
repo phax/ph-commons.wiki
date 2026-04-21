@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.2.1 - work in progress
+v12.2.1 - 2026-04-21
 * `ERevocationCheckMode` now implements `IHasID<String>` and provides static lookup methods
 * Fixed XXE vulnerability in `XMLSchemaCache.createXSDSchemaFactory()` - now sets `ACCESS_EXTERNAL_DTD` to empty and `ACCESS_EXTERNAL_SCHEMA` to "file" only
 * Fixed potential denial-of-service in `StreamHelper.readSafeUTF()` by adding a maximum allocation size check (`MAX_SAFE_UTF_BYTES` = 64 MB)
