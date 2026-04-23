@@ -7,6 +7,11 @@
 
 # Releases
 
+v12.2.2 - work in progress
+* Added new setting `XMLWriterSettings.setUseExistingNamespaceDeclarations(boolean)` to preserve existing `xmlns:` attributes from the DOM as-is during serialization instead of filtering and rebuilding them via the namespace stack. This is important for documents like XSLT where namespace prefixes are referenced inside attribute values (e.g. `xs:boolean`, `u:gln`) and would otherwise be silently dropped. Default is `false` (backwards compatible). Supported by both `XMLWriter` (W3C DOM) and `MicroWriter` (Micro DOM).
+* Added new `IMicroReaderSettings` accepting `boolean bSaveNamespaceDeclarations` to preserve `xmlns:` attributes as regular attributes on `IMicroElement` during SAX parsing. Use in combination with `XMLWriterSettings.setUseExistingNamespaceDeclarations(true)` for round-trip fidelity of namespace declarations.
+* Added new method `MicroSAXHandler.setSaveNamespaceDeclarations(boolean)` to control whether namespace declarations are stored as attributes during SAX parsing.
+
 v12.2.1 - 2026-04-21
 * `ERevocationCheckMode` now implements `IHasID<String>` and provides static lookup methods
 * Fixed XXE vulnerability in `XMLSchemaCache.createXSDSchemaFactory()` - now sets `ACCESS_EXTERNAL_DTD` to empty and `ACCESS_EXTERNAL_SCHEMA` to "file" only
