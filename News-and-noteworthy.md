@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.2.3 - 2026-04-27
+* Fixed a regression from 12.2.0 that configuration properties resolved via `IConfigWithFallback.getAs...OrFallback` did not get their variables replaced.
+
 v12.2.2 - 2026-04-26
 * Added new setting `XMLWriterSettings.setUseExistingNamespaceDeclarations(boolean)` to preserve existing `xmlns:` attributes from the DOM as-is during serialization instead of filtering and rebuilding them via the namespace stack. This is important for documents like XSLT where namespace prefixes are referenced inside attribute values (e.g. `xs:boolean`, `u:gln`) and would otherwise be silently dropped. Default is `false` (backwards compatible). Supported by both `XMLWriter` (W3C DOM) and `MicroWriter` (Micro DOM).
 * Added new `IMicroReaderSettings` accepting `boolean bSaveNamespaceDeclarations` to preserve `xmlns:` attributes as regular attributes on `IMicroElement` during SAX parsing. Use in combination with `XMLWriterSettings.setUseExistingNamespaceDeclarations(true)` for round-trip fidelity of namespace declarations.
