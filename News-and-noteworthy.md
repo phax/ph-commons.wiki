@@ -7,6 +7,13 @@
 
 # Releases
 
+v12.2.4 - work in progress
+* Hardened the CRL download path used by `AbstractRevocationCheckBuilder`:
+    * `IURLDownloader.createDefault()` now sets a connect timeout of 10 seconds and a read timeout of 60 seconds. Previously no timeouts were configured, so a slow or unreachable CRL distribution point could block revocation checks indefinitely.
+    * Added `IURLDownloader.createDefault(int nConnectTimeoutMS, int nReadTimeoutMS)` to override the defaults, plus the new constants `DEFAULT_CONNECT_TIMEOUT_MS` and `DEFAULT_READ_TIMEOUT_MS`.
+    * Added new class `CRLAllowList` with case-insensitive prefix matching to restrict which CRL distribution point URLs may be downloaded. Mitigates SSRF and unbounded-download risk against attacker-controlled certificates. An empty allow list keeps the legacy behavior of allowing every HTTP(S) URL.
+    * `CRLDownloader` now exposes `allowList()` and consults it before each download. Refused URLs are logged with a warning. Non-HTTP/HTTPS URLs are now also logged with a warning instead of being dropped silently.
+
 v12.2.3 - 2026-04-27
 * Fixed a regression from 12.2.0 that configuration properties resolved via `IConfigWithFallback.getAs...OrFallback` did not get their variables replaced. See [phoss-smp#478](https://github.com/phax/phoss-smp/issues/478) - thx @RohiNof
 
