@@ -8,6 +8,7 @@
 # Releases
 
 v12.2.4 - work in progress
+* Added new entries to `EMessageDigestAlgorithm` for the message digest algorithms guaranteed to be available on every Java 17+ runtime via the SUN provider: `SHA_512_224` (`SHA-512/224`), `SHA_512_256` (`SHA-512/256`), `SHA3_224` (`SHA3-224`), `SHA3_256` (`SHA3-256`), `SHA3_384` (`SHA3-384`) and `SHA3_512` (`SHA3-512`).
 * Hardened the CRL download path used by `AbstractRevocationCheckBuilder`:
     * `IURLDownloader.createDefault()` now sets a connect timeout of 10 seconds and a read timeout of 60 seconds. Previously no timeouts were configured, so a slow or unreachable CRL distribution point could block revocation checks indefinitely.
     * Added `IURLDownloader.createDefault(int nConnectTimeoutMS, int nReadTimeoutMS)` to override the defaults, plus the new constants `DEFAULT_CONNECT_TIMEOUT_MS` and `DEFAULT_READ_TIMEOUT_MS`.
