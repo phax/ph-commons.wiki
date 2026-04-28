@@ -16,6 +16,10 @@ v12.2.4 - work in progress
 * `AbstractRevocationCheckBuilder.build()` no longer returns `ERevoked.REVOKED` when CRL retrieval fails. Previously a missing CRL (e.g. unreachable distribution point) was indistinguishable from a real revocation, which could wrongly block valid certificates during a CRL endpoint outage. The check now returns the new `ERevoked.UNKNOWN` value instead. The detection covers both directly observable CRL download failures (every distribution point of the certificate returned `null`) and the JDK-level `CertPathValidatorException` with reason `UNDETERMINED_REVOCATION_STATUS`.
 * Added new enum value `ERevoked.UNKNOWN` with `isRevoked()` returning `false` (so existing callers do not start treating unverified certificates as revoked) and a new `isUnknown()` accessor.
 * Added default methods `IRevokedIndicator.isUnknown()` and `IRevokedIndicator.isKnown()` so callers can distinguish "verified not revoked" from "could not be verified".
+* Propagated the `UNKNOWN` revocation state through the higher-level certificate check API. Previously a CRL download failure would silently surface as `ECertificateCheckResult.VALID` when revocation caching was enabled, because the cache only exposed a `boolean isRevoked` view.
+    * Added new enum value `ECertificateCheckResult.REVOCATION_STATUS_UNKNOWN` with `isValid()` returning `false`.
+    * Added new method `RevocationCheckResultCache.getRevocationStatus(X509Certificate)` returning the full `ERevoked` status. The existing `isRevoked(X509Certificate)` is preserved and now delegates to it.
+    * `CertificateHelper.checkCertificate` and `TrustedCAChecker.checkCertificate` now return `REVOCATION_STATUS_UNKNOWN` whenever the underlying revocation check could not determine the certificate status.
 
 v12.2.3 - 2026-04-27
 * Fixed a regression from 12.2.0 that configuration properties resolved via `IConfigWithFallback.getAs...OrFallback` did not get their variables replaced. See [phoss-smp#478](https://github.com/phax/phoss-smp/issues/478) - thx @RohiNof
