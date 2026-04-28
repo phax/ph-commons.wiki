@@ -13,6 +13,9 @@ v12.2.4 - work in progress
     * Added `IURLDownloader.createDefault(int nConnectTimeoutMS, int nReadTimeoutMS)` to override the defaults, plus the new constants `DEFAULT_CONNECT_TIMEOUT_MS` and `DEFAULT_READ_TIMEOUT_MS`.
     * Added new class `CRLAllowList` with case-insensitive prefix matching to restrict which CRL distribution point URLs may be downloaded. Mitigates SSRF and unbounded-download risk against attacker-controlled certificates. An empty allow list keeps the legacy behavior of allowing every HTTP(S) URL.
     * `CRLDownloader` now exposes `allowList()` and consults it before each download. Refused URLs are logged with a warning. Non-HTTP/HTTPS URLs are now also logged with a warning instead of being dropped silently.
+* `AbstractRevocationCheckBuilder.build()` no longer returns `ERevoked.REVOKED` when CRL retrieval fails. Previously a missing CRL (e.g. unreachable distribution point) was indistinguishable from a real revocation, which could wrongly block valid certificates during a CRL endpoint outage. The check now returns the new `ERevoked.UNKNOWN` value instead. The detection covers both directly observable CRL download failures (every distribution point of the certificate returned `null`) and the JDK-level `CertPathValidatorException` with reason `UNDETERMINED_REVOCATION_STATUS`.
+* Added new enum value `ERevoked.UNKNOWN` with `isRevoked()` returning `false` (so existing callers do not start treating unverified certificates as revoked) and a new `isUnknown()` accessor.
+* Added default methods `IRevokedIndicator.isUnknown()` and `IRevokedIndicator.isKnown()` so callers can distinguish "verified not revoked" from "could not be verified".
 
 v12.2.3 - 2026-04-27
 * Fixed a regression from 12.2.0 that configuration properties resolved via `IConfigWithFallback.getAs...OrFallback` did not get their variables replaced. See [phoss-smp#478](https://github.com/phax/phoss-smp/issues/478) - thx @RohiNof
