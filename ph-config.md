@@ -104,6 +104,69 @@ The deprecation notification can be customized:
 aConfig.setOutdatedNotifier ((sOld, sNew) -> LOGGER.warn ("Please rename '" + sOld + "' to '" + sNew + "'"));
 ```
 
+## Duration values
+
+Since ph-config 12.2.5, configuration values can be parsed directly into a `java.time.Duration` via two default methods on `IConfig`:
+
+```java
+@Nullable Duration getAsConfigDuration (@Nullable String sKey);
+@Nullable Duration getAsConfigDuration (@Nullable String sKey, @Nullable Consumer<String> aParseErrorHdl);
+```
+
+The optional `aParseErrorHdl` is invoked once with a descriptive message if the configured value is present but cannot be parsed (so it can e.g. be logged). It is **not** invoked when the key is missing or the value is blank — those cases simply return `null`. Variable replacement is applied before parsing.
+
+Example:
+```java
+IConfig aConfig = ConfigFactory.getDefaultConfig ();
+Duration aTimeout = aConfig.getAsConfigDuration ("http.timeout",
+                                                 sErr -> LOGGER.warn ("Invalid http.timeout: " + sErr));
+```
+
+### Format
+
+The string format is:
+* One or more `[sign]<number><unit>` segments, summed together.
+* Each segment may carry an optional sign (`+` or `-`) that applies only to that segment.
+* Whitespace between segments, between sign and number, and between number and unit is permitted but not required.
+* Unit suffixes are matched case-insensitively.
+* The same unit may appear more than once (the values are added with their respective signs).
+* Decimal values are **not** accepted — write `1h 30m` instead of `1.5h`.
+* The input is capped at `ConfigDurationParser.MAX_VALUE_LENGTH` (100) characters. Longer inputs are rejected without further processing — the cap is in place to bound the parser's work and to mitigate denial-of-service / overflow attacks via overly long configuration values. A legitimate duration string covering every supported unit at the maximum `long` magnitude fits comfortably below the limit.
+
+Supported units:
+
+| Suffix | Meaning |
+|--------|---------|
+| `ns`   | nanoseconds |
+| `us`   | microseconds |
+| `ms`   | milliseconds |
+| `s`    | seconds |
+| `m`    | minutes |
+| `h`    | hours |
+| `d`    | days |
+
+Examples:
+
+| Input            | Result |
+|------------------|--------|
+| `5ms`            | 5 milliseconds |
+| `2d5m23ms`       | 2 days + 5 minutes + 23 milliseconds |
+| `3d 4h 22m 5s`   | 3 days + 4 hours + 22 minutes + 5 seconds |
+| `5h -10m`        | 5 hours − 10 minutes (= 4h 50m) |
+| `-5m -10s`       | minus (5 minutes + 10 seconds) |
+
+### Reusable parser
+
+The underlying parser, `com.helger.config.value.parser.ConfigDurationParser`, is also exposed as a static utility for use outside of `IConfig`:
+
+```java
+Duration aDur = ConfigDurationParser.parseDuration ("3d 4h");
+Duration aDur2 = ConfigDurationParser.parseDuration (sValue,
+                                                     sErr -> LOGGER.warn ("Bad duration: " + sErr));
+```
+
+A `null` or blank input returns `null` without invoking the error handler. Any other parse failure invokes the error handler (if non-`null`) with a descriptive message and also returns `null` — the parser never throws.
+
 ## Callbacks
 
 The `Config` class supports optional callbacks for monitoring configuration access (since v9.4.5):
