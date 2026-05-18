@@ -7,6 +7,15 @@
 
 # Releases
 
+v12.2.6 - 2026-05-18
+* Updated JAXB to 4.0.8
+* Deprecated `EErrorLevel.SUCCESS` (and `SingleError.builderSuccess()`) - success is not really an error level. Use `INFORMATION` instead. Marked as `forRemoval = true, since = "12.2.6"`.
+* Added new submodule `ph-telemetry` providing a vendor-neutral tracing abstraction. 
+  Exposes `Telemetry` (static facade), `ITelemetrySpan`, `ITelemetryTracerSPI` and `ETelemetrySpanKind` under `com.helger.telemetry`.
+  Resolves the registered `ITelemetryTracerSPI` via `ServiceLoader` on first use and falls back to a built-in no-op tracer if none is on the classpath, so callers can write tracing code unconditionally.
+  Span kinds mirror OpenTelemetry's `SpanKind` so an OTel-backed implementation can translate one-to-one.
+  Convenience helpers `Telemetry.withSpan (name, kind, Function)` and `Telemetry.withSpanVoid (name, kind, Consumer)` start a span, record exceptions on it, and end it in a `finally` block.
+
 v12.2.5 - 2026-04-30
 * Added `IConfig.getAsConfigDuration (String)` and `IConfig.getAsConfigDuration (String, Consumer<String>)` for reading configuration values directly as `java.time.Duration`. The optional `Consumer<String>` is invoked once with a descriptive message on parse failure (so it can e.g. be logged); missing or blank values return `null` without invoking it.
 * Added the reusable parser `com.helger.config.value.parser.ConfigDurationParser` accepting human-friendly compound expressions like `5ms`, `2d5m23ms`, or `3d 4h 22m 5s`. Supported units are `ns`, `us`, `ms`, `s`, `m`, `h`, `d`. Each segment may carry its own optional sign (e.g. `5h -10m` = 4h 50m). Whitespace between segments, between sign and number, and between number and unit is permitted but not required. Unit suffixes are matched case-insensitively. Decimal values are not accepted. Inputs longer than `ConfigDurationParser.MAX_VALUE_LENGTH` (100) characters are rejected without further processing to bound the parser's work and mitigate denial-of-service / overflow attacks via overly long configuration values. The parser never throws — failures are reported via the error handler and a `null` return value.

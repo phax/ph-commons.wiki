@@ -24,6 +24,7 @@
     * [[ph-security]]
     * [[ph-settings]]
     * [[ph-statistics]]
+    * [[ph-telemetry]]
     * [[ph-text]]
     * [[ph-tree]]
     * [[ph-typeconvert]]
