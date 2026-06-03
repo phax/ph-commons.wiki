@@ -7,6 +7,10 @@
 
 # Releases
 
+v12.2.7 - work in progress
+* Extended `IJsonObject` with a new `replaceKey (String, IJson)` method (and an `Object` overload) that replaces the value of an existing key while preserving the original insertion order of the keys. Returns `EChange.CHANGED` when an existing key was replaced and `EChange.UNCHANGED` when the key was not present (no implicit insert). Useful e.g. to replace a nested `IJsonObject` with a plain `IJsonValue` without losing the key's position in the surrounding object.
+* Added a `replaceKey (String, Function<IJson, IJson>)` overload to `IJsonObject` for modifying mappings based on the existing value. The function receives the current value (or `null` if the key is not present) and returns the new value. Returning `null` from the function is a no-op (so it can opt out). When the key already existed, the original insertion position is preserved; when it did not exist, the new mapping is appended at the end.
+
 v12.2.6 - 2026-05-18
 * Updated JAXB to 4.0.8
 * Deprecated `EErrorLevel.SUCCESS` (and `SingleError.builderSuccess()`) - success is not really an error level. Use `INFORMATION` instead. Marked as `forRemoval = true, since = "12.2.6"`.
