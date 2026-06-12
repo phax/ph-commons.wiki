@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.3.1 - work in progress
+* Removed `ph-telemetry` again - will be a separate top-level project
+
 v12.3.0 - 2026-06-10
 * Extended `IJsonObject` with a new `replaceKey (String, IJson)` method (and an `Object` overload) that replaces the value of an existing key while preserving the original insertion order of the keys.
   Returns `EChange.CHANGED` when an existing key was replaced and `EChange.UNCHANGED` when the key was not present (no implicit insert).
