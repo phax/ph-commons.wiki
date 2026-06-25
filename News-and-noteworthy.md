@@ -8,6 +8,7 @@
 # Releases
 
 v12.3.1 - work in progress
+* Added a builder for `TrustedCAChecker` with a new `synchronizedRevocationCheck` option and deprecated the existing constructors for removal
 * Removed `ph-telemetry` again - resides now in a separate top-level project https://github.com/phax/ph-telemetry/
 
 v12.3.0 - 2026-06-10
