@@ -8,7 +8,17 @@
 # Releases
 
 v12.3.2 - 2026-07-05
-* Synchronized Soft maps to avoid weird effects in cache eviction
+* Made the soft maps `AbstractSoftMap`, `SoftHashMap` and `SoftLinkedHashMap` thread-safe to avoid weird effects in cache eviction.
+  Previously the maps were completely unsynchronized, although none of their operations is truly read-only: `get()` removes garbage collected entries, `size()` drains the internal `ReferenceQueue`, and `SoftLinkedHashMap` uses access order, so every read reorders the internal linked list.
+  Concurrent `get()` calls (e.g. by multiple threads holding only a shared read lock, as in the `ph-cache` module) could therefore corrupt the internal map - for `SoftLinkedHashMap` typically by creating a cycle in the internal doubly linked list, so that a later iteration (like `evictExpired()`) never terminated while holding the cache write lock, blocking all other cache access.
+    * All map operations are now internally synchronized. Note that even seemingly read-only operations like `get()` and `size()` acquire the internal write lock, for the reasons outlined above.
+    * Iterators and the collection views (`entrySet()`, `keySet()`, `values()`) remain unsynchronized - as with `Collections.synchronizedMap()` the caller must ensure that the map is not modified concurrently while iterating.
+    * `containsKey()` is now O(1) and consistent with `get()`: entries whose value was garbage collected count as "not contained". The same applies to the new `containsValue()` implementation.
+    * Fixed `entrySet().contains()` and `entrySet().remove()` which always returned `false` because they compared the internal `SoftValue` wrappers by identity. Additionally each such call registered a temporary `SoftValue` with the internal `ReferenceQueue`, which could silently remove a live map entry once the probe value was garbage collected.
+    * `entrySet().add()` and `addAll()` now throw an explicit `UnsupportedOperationException`, in line with the `Map.entrySet()` contract. They never worked before either - the JDK entry set already rejected the addition.
+    * The callbacks `AbstractSoftMap.onEntryRemoved()` and `SoftLinkedHashMap.onRemoveEldestEntry()` are now invoked while the internal write lock is held.
+* `AbstractMapBasedCache.evictExpired()` no longer throws a `NullPointerException` when a cached value was garbage collected from the internal soft map but the stale entry was not yet cleaned up. Such stale entries are now dropped during the sweep, but are deliberately not counted as expired (neither in the return value nor in the `$expired` statistics counter).
+* The map returned by `AbstractMapBasedCache.createCache()` MUST be thread-safe, because it may be accessed by multiple threads concurrently holding only the cache's read lock. The default soft maps fulfill this requirement; custom overrides need to be checked.
 
 v12.3.1 - 2026-07-01
 * Added a builder for `TrustedCAChecker` with a new `synchronizedRevocationCheck` option and deprecated the existing constructors for removal
