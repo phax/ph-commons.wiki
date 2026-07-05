@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.3.2 - 2026-07-05
+* Synchronized Soft maps to avoid weird effects in cache eviction
+
 v12.3.1 - 2026-07-01
 * Added a builder for `TrustedCAChecker` with a new `synchronizedRevocationCheck` option and deprecated the existing constructors for removal
 * Removed `ph-telemetry` again - resides now in a separate top-level project https://github.com/phax/ph-telemetry/
