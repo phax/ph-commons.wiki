@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.3.3 - work in progress
+* Updated to BouncyCastle 1.85
+
 v12.3.2 - 2026-07-05
 * Made the soft maps `AbstractSoftMap`, `SoftHashMap` and `SoftLinkedHashMap` thread-safe to avoid weird effects in cache eviction.
   Previously the maps were completely unsynchronized, although none of their operations is truly read-only: `get()` removes garbage collected entries, `size()` drains the internal `ReferenceQueue`, and `SoftLinkedHashMap` uses access order, so every read reorders the internal linked list.
