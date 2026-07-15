@@ -8,7 +8,7 @@
 # Releases
 
 v12.3.3 - 2026-07-15
-* Updated to BouncyCastle 1.85
+* Updated to BouncyCastle 1.85 (fixing a myriad of CVEs)
 * JSON writing now escapes all control characters (`U+0000`-`U+001F`) as `\u00XX` per RFC 8259. Previously control characters like `0x01` were written raw, producing output that strict JSON parsers reject.
 * parsing a JSON number with a huge positive exponent like `1e999999999` no longer lets an `ArithmeticException` escape the parser; it is now a regular, recoverable parse error.
 * added the new parser setting `maxExponent` (default `100000`, aligned with Jackson's `MAX_BIGINT_SCALE_MAGNITUDE`) that limits the absolute value of a numeric exponent, to bound the memory a single number token can force to be allocated. Configurable via `JsonReader.builder ().maxExponent (int)`.
