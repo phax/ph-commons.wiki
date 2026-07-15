@@ -7,8 +7,14 @@
 
 # Releases
 
-v12.3.3 - work in progress
+v12.3.3 - 2026-07-15
 * Updated to BouncyCastle 1.85
+* JSON writing now escapes all control characters (`U+0000`-`U+001F`) as `\u00XX` per RFC 8259. Previously control characters like `0x01` were written raw, producing output that strict JSON parsers reject.
+* parsing a JSON number with a huge positive exponent like `1e999999999` no longer lets an `ArithmeticException` escape the parser; it is now a regular, recoverable parse error.
+* added the new parser setting `maxExponent` (default `100000`, aligned with Jackson's `MAX_BIGINT_SCALE_MAGNITUDE`) that limits the absolute value of a numeric exponent, to bound the memory a single number token can force to be allocated. Configurable via `JsonReader.builder ().maxExponent (int)`.
+* `JsonEscapeHelper.jsonUnescape` now throws a documented `IllegalArgumentException` for malformed input (a trailing escape char or an incomplete `\uXXXX` sequence) instead of an `ArrayIndexOutOfBoundsException` or `StringIndexOutOfBoundsException`.
+* reading a JSON object with a duplicate key now logs a warning (the last value still wins, as before).
+* fixed `JsonStringBuilder.backup (int)` to invalidate the cached String, so `getAsString ()` no longer returns a stale value after a backup.
 
 v12.3.2 - 2026-07-05
 * Made the soft maps `AbstractSoftMap`, `SoftHashMap` and `SoftLinkedHashMap` thread-safe to avoid weird effects in cache eviction.
