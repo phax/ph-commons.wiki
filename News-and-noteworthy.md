@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.3.4 - work in progress
+* Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008. `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
+
 v12.3.3 - 2026-07-15
 * Updated to BouncyCastle 1.85 (fixing a myriad of CVEs)
 * JSON writing now escapes all control characters (`U+0000`-`U+001F`) as `\u00XX` per RFC 8259. Previously control characters like `0x01` were written raw, producing output that strict JSON parsers reject.
