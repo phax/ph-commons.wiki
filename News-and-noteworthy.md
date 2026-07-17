@@ -287,6 +287,10 @@ v12.0.0-rc1 - 2025-08-20
     * `StringHelper.hasText` was deprecated in favour of `StringHelper.isNotEmpty`
     * `StringHelper.hasNoText` was deprecated in favour of `StringHelper.isEmpty`
 
+v11.2.7 - 2026-07-17 [backport]
+* Updated to BouncyCastle 1.85
+* Updated to JAXB 4.0.9
+
 v11.2.6 - 2025-06-10
 * Updated to BouncyCastle 1.81
 
