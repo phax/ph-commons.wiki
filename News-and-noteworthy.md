@@ -9,6 +9,7 @@
 
 v12.3.4 - work in progress
 * Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008. `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
+* Added new constants in `CHttpHeader` for `X-Forwarded-*`
 
 v12.3.3 - 2026-07-15
 * Updated to BouncyCastle 1.85 (fixing a myriad of CVEs)
