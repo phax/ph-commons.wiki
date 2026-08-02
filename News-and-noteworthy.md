@@ -10,6 +10,7 @@
 v12.3.4 - work in progress
 * Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008. `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
 * Added new constants in `CHttpHeader` for `X-Forwarded-*`
+* `ConfigWithFallback` no longer logs a "please rename" warning for outdated configuration keys that were resolved from a system property or an environment variable, as these sources usually cannot be renamed as easily as e.g. a configuration file.
 
 v12.3.3 - 2026-07-15
 * Updated to BouncyCastle 1.85 (fixing a myriad of CVEs)
