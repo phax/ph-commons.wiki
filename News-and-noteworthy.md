@@ -7,10 +7,18 @@
 
 # Releases
 
-v12.3.4 - work in progress
-* Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008. `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
+v12.3.4 - 2026-08-04
+* Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008.
+  `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
 * Added new constants in `CHttpHeader` for `X-Forwarded-*`
 * `ConfigWithFallback` no longer logs a "please rename" warning for outdated configuration keys that were resolved from a system property or an environment variable, as these sources usually cannot be renamed as easily as e.g. a configuration file.
+* Added iteration to the cache API. The new method `ICache.iterateCacheKey (Consumer)` invokes the provided consumer for each non-expired cache key, and `ICache.iterateCache (BiConsumer)` does the same for each non-expired key and value combination.
+  Both are implemented in `AbstractMapBasedCache` (and therefore in `ManualCache`) as well as in `ProviderCache` and `Cache`.
+  Cache implementations that map the cache key to a different storage key (`MappedKeyManualCache`, `MappedKeyProviderCache` and `MappedCache`) throw an `UnsupportedOperationException`, because they don't retain the original keys - `MappedKeyManualCache.iterateStorageCacheKey (Consumer)` and `MappedKeyManualCache.iterateStorageCache (BiConsumer)` were added to iterate the storage keys instead.
+  Note: this is a breaking change for classes implementing `ICache` outside of ph-commons.
+* Added the two convenience methods `getAllCacheKeys ()` (returning a copy of all non-expired cache keys) and `removeFromCacheIf (Predicate)` (removing all entries with a matching key in one go) to `AbstractMapBasedCache`.
+  All key iteration happens under the write lock, because the iterators of the underlying soft maps are not thread-safe.
+  Therefore the provided consumer or predicate must not modify the cache.
 
 v12.3.3 - 2026-07-15
 * Updated to BouncyCastle 1.85 (fixing a myriad of CVEs)
