@@ -7,6 +7,13 @@
 
 # Releases
 
+v12.3.5 - work in progress
+* Added the strict version layout `major[.minor[.micro]][-qualifier]` to `Version`, consisting of the new methods `Version.parseStrictOrNull (String)` and `Version.getAsStringStrict ()` plus the new constants `Version.STRICT_QUALIFIER_SEPARATOR` and `Version.NUMERIC_PART_SEPARATOR`.
+  Contrary to `Version.parse (String)` the qualifier is always introduced by the first `-` character, so that a purely numeric qualifier is retained as such.
+  `Version.parse ("1.4-03")` returns the version `1.4.3`, because the `-` is treated like a `.` and `03` ends up as the micro version number, whereas `Version.parseStrictOrNull ("1.4-03")` returns `1.4.0` with the qualifier `03`.
+  This inconsistency of `Version.parse (String)` only shows up for numeric qualifiers - `1.4-SNAPSHOT` and `1.4-RC1` are parsed as expected - and it was left unchanged for backwards compatibility.
+  `getAsStringStrict ()` is the exact inverse of `parseStrictOrNull (String)`, so every emitted string can be read back again.
+
 v12.3.4 - 2026-08-04
 * Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008.
   `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
