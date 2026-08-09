@@ -13,6 +13,7 @@ v12.3.5 - work in progress
   `Version.parse ("1.4-03")` returns the version `1.4.3`, because the `-` is treated like a `.` and `03` ends up as the micro version number, whereas `Version.parseStrictOrNull ("1.4-03")` returns `1.4.0` with the qualifier `03`.
   This inconsistency of `Version.parse (String)` only shows up for numeric qualifiers - `1.4-SNAPSHOT` and `1.4-RC1` are parsed as expected - and it was left unchanged for backwards compatibility.
   `getAsStringStrict ()` is the exact inverse of `parseStrictOrNull (String)`, so every emitted string can be read back again.
+* Added the new overload `HasInputStream.create (byte [], int, int)` to create a multi-read `IHasInputStream` on a part of a byte array, without having to copy it first.
 
 v12.3.4 - 2026-08-04
 * Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008.
