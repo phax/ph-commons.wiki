@@ -14,6 +14,17 @@ v12.3.5 - work in progress
   This inconsistency of `Version.parse (String)` only shows up for numeric qualifiers - `1.4-SNAPSHOT` and `1.4-RC1` are parsed as expected - and it was left unchanged for backwards compatibility.
   `getAsStringStrict ()` is the exact inverse of `parseStrictOrNull (String)`, so every emitted string can be read back again.
 * Added the new overload `HasInputStream.create (byte [], int, int)` to create a multi-read `IHasInputStream` on a part of a byte array, without having to copy it first.
+* Fixed XML writing to no longer lose the namespace of an attribute whose namespace URI is identical to the default namespace URI that is currently in scope.
+  Such an attribute was written without a namespace prefix and therefore silently ended up in no namespace at all, because the default namespace never applies to attribute names (see https://www.w3.org/TR/xml-names/#defaulting).
+  A namespaced attribute now always gets a non-empty namespace prefix. This affects `XMLWriter`/`XMLSerializer` as well as `MicroWriter`/`MicroSerializer`.
+* Fixed XML writing of elements without a namespace that are nested inside a default namespace.
+  Previously the invalid namespace declaration `xmlns:ns0=""` was created - a namespace prefix can never be bound to the empty namespace URI - so that the created XML could not be parsed again.
+  The default namespace is now correctly undeclared using `xmlns=""` instead.
+* `XMLWriterSettings.setUseExistingNamespaceDeclarations (true)` now creates the namespace declarations that are missing in the source node, instead of emitting undeclared namespace prefixes.
+  That is relevant for DOM and MicroDOM trees that were created programmatically, because those usually don't carry any `xmlns` attributes at all.
+  For that purpose the new method `AbstractXMLSerializer.NamespaceStack.ensureNamespaceDeclaration (String, String, Map)` was added.
+  Together with the fixes above, `XMLWriter` can now be used instead of the JAXP identity transformer to serialize XML signed documents (e.g. AS4/SOAP messages), as long as `setUseExistingNamespaceDeclarations (true)` is enabled - the namespace prefixes are part of the canonicalized form and must therefore be retained as-is.
+* `AbstractXMLSerializer.NamespaceStack.addNamespaceMapping (String, String)` no longer requires a non-empty namespace URI, because the empty namespace URI is needed to undeclare a default namespace.
 
 v12.3.4 - 2026-08-04
 * Extended `EHttpMethod` with the new `QUERY` method according to RFC 10008.
