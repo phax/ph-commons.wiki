@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.3.5 - work in progress
+v12.3.5 - 2026-08-12
 * Added the strict version layout `major[.minor[.micro]][-qualifier]` to `Version`, consisting of the new methods `Version.parseStrictOrNull (String)` and `Version.getAsStringStrict ()` plus the new constants `Version.STRICT_QUALIFIER_SEPARATOR` and `Version.NUMERIC_PART_SEPARATOR`.
   Contrary to `Version.parse (String)` the qualifier is always introduced by the first `-` character, so that a purely numeric qualifier is retained as such.
   `Version.parse ("1.4-03")` returns the version `1.4.3`, because the `-` is treated like a `.` and `03` ends up as the micro version number, whereas `Version.parseStrictOrNull ("1.4-03")` returns `1.4.0` with the qualifier `03`.
