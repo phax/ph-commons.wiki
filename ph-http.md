@@ -9,6 +9,7 @@ Highlights:
 * `HttpBasicAuth` / `BasicAuthClientCredentials` - HTTP Basic Authentication
 * `HttpDigestAuth` / `DigestAuthClientCredentials` / `DigestAuthServerBuilder` - HTTP Digest Authentication (MD5 and SHA-256 per RFC 7616)
 * `CSPPolicy` / `CSPSourceList` / `CSPDirective` - Content Security Policy builder
+* `PermissionsPolicy` / `PermissionsPolicyAllowList` / `PermissionsPolicyDirective` - Permissions Policy builder
 * `CacheControlBuilder` - Cache-Control header builder
 * `AcceptCharsetList` / `AcceptEncodingList` / `AcceptMimeTypeList` - Accept header parsing
 * `ETLSVersion` / `TLSConfigurationMode` - TLS version management

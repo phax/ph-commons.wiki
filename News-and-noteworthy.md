@@ -7,6 +7,13 @@
 
 # Releases
 
+v12.3.6 - work in progress
+* Added a builder for the `Permissions-Policy` HTTP response header in the new package `com.helger.http.permissionspolicy`, modelled after the existing CSP builder.
+  `PermissionsPolicy` collects an arbitrary number of `PermissionsPolicyDirective` objects and `PermissionsPolicy.getAsString ()` emits them comma separated, ready to be used as the value of `CHttpHeader.PERMISSIONS_POLICY`.
+  `PermissionsPolicyAllowList` builds the allow list of a single directive - the wildcard `*` via `setAll ()`, the empty list `()` that disables a feature everywhere, `self`, `src` and quoted origins via `addOrigin (String)`; the shorthands `createNone ()`, `createAll ()` and `createSelf ()` cover the most common cases.
+  `PermissionsPolicyDirective` offers a static factory method for each of the 50 directives currently listed on https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy (e.g. `createGeolocation (...)` or `createPictureInPicture (...)`), and additionally supports the optional per-directive reporting endpoint via `getWithReportTo (String)`.
+  Note that - contrary to CSP - an empty allow list is meaningful and is therefore emitted as `geolocation=()`, whereas a directive without any value at all is silently skipped.
+
 v12.3.5 - 2026-08-12
 * Added the strict version layout `major[.minor[.micro]][-qualifier]` to `Version`, consisting of the new methods `Version.parseStrictOrNull (String)` and `Version.getAsStringStrict ()` plus the new constants `Version.STRICT_QUALIFIER_SEPARATOR` and `Version.NUMERIC_PART_SEPARATOR`.
   Contrary to `Version.parse (String)` the qualifier is always introduced by the first `-` character, so that a purely numeric qualifier is retained as such.
