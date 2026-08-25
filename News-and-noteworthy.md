@@ -7,7 +7,15 @@
 
 # Releases
 
-v12.3.6 - work in progress
+v12.4.0 - work in progress
+* `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
+  The two remaining linkages were replaced: the "CRL Distribution Points" certificate extension is now decoded by the new package private `CRLDistributionPointParser`, a deliberately strict DER parser for exactly that extension (RFC 5280, section 4.2.1.13), and `EOCSPResponseStatus` uses the numerical values of RFC 6960, section 4.2.1 directly instead of importing them from BouncyCastle.
+  The public API, the returned CRL URLs, the CRL caching and the revocation check implementation are all unchanged, and applications are of course still free to register the BouncyCastle provider via `ph-bc`.
+* **Incompatible change**: `CRLHelper.getAllDistributionPoints (X509Certificate)` now throws an `UncheckedIOException` for a "CRL Distribution Points" extension that is not valid DER.
+  BouncyCastle additionally accepted a few BER encodings - e.g. the indefinite length form or trailing data after the extension - and reported structural problems as `IllegalArgumentException`.
+  RFC 5280 requires certificate extensions to be DER encoded, so such certificates are now rejected instead of guessed.
+* The revocation check no longer lets a failure to decode the "CRL Distribution Points" extension escape from `RevocationCheckBuilder.build ()`.
+  It is now handled like a failed CRL download, so the result is `ERevoked.UNKNOWN` ("the revocation status cannot be determined") instead of an exception.
 * Added a builder for the `Permissions-Policy` HTTP response header in the new package `com.helger.http.permissionspolicy`, modelled after the existing CSP builder.
   `PermissionsPolicy` collects an arbitrary number of `PermissionsPolicyDirective` objects and `PermissionsPolicy.getAsString ()` emits them comma separated, ready to be used as the value of `CHttpHeader.PERMISSIONS_POLICY`.
   `PermissionsPolicyAllowList` builds the allow list of a single directive - the wildcard `*` via `setAll ()`, the empty list `()` that disables a feature everywhere, `self`, `src` and quoted origins via `addOrigin (String)`; the shorthands `createNone ()`, `createAll ()` and `createSelf ()` cover the most common cases.
