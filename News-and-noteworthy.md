@@ -22,6 +22,11 @@ v12.4.0 - 2026-08-28
   `PermissionsPolicyAllowList` builds the allow list of a single directive - the wildcard `*` via `setAll ()`, the empty list `()` that disables a feature everywhere, `self`, `src` and quoted origins via `addOrigin (String)`; the shorthands `createNone ()`, `createAll ()` and `createSelf ()` cover the most common cases.
   `PermissionsPolicyDirective` offers a static factory method for each of the 50 directives currently listed on https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy (e.g. `createGeolocation (...)` or `createPictureInPicture (...)`), and additionally supports the optional per-directive reporting endpoint via `getWithReportTo (String)`.
   Note that - contrary to CSP - an empty allow list is meaningful and is therefore emitted as `geolocation=()`, whereas a directive without any value at all is silently skipped.
+* Added the new package `com.helger.collection.paging` in `ph-collection`, containing a data store independent parameter object for paged and sorted queries.
+  `SortField` is a single logical field name plus an `ESortOrder`, `IPagingSpec`/`PagingSpec` combine a 0-based start index, a maximum count (both of type `long`; all count values &lt; 0 mean "no limit") and an ordered list of `SortField` objects.
+  The intention is that a query API takes a single `IPagingSpec` parameter, so that it does not need to be extended whenever another paging or sorting aspect is needed.
+  Deliberately no assumption is made about the underlying data store - the mapping of a field name onto a database column, a document field or a `Comparator` is up to the caller.
+  `PagingHelper.getPage (...)` applies a specification onto an in-memory collection, as the fallback for all data stores that cannot do it natively. It never modifies the source collection.
 
 v12.3.5 - 2026-08-12
 * Added the strict version layout `major[.minor[.micro]][-qualifier]` to `Version`, consisting of the new methods `Version.parseStrictOrNull (String)` and `Version.getAsStringStrict ()` plus the new constants `Version.STRICT_QUALIFIER_SEPARATOR` and `Version.NUMERIC_PART_SEPARATOR`.
