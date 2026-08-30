@@ -27,7 +27,7 @@ v12.4.0 - 2026-08-30
   The intention is that a query API takes a single `IPagingSpec` parameter, so that it does not need to be extended whenever another paging or sorting aspect is needed.
   Deliberately no assumption is made about the underlying data store - the mapping of a field name onto a database column, a document field or a `Comparator` is up to the caller.
   `PagingHelper.getPage (...)` applies a specification onto an in-memory collection, as the fallback for all data stores that cannot do it natively. It never modifies the source collection.
-* Added the new method `AbstractMapBasedWALDAO.getAllPaged (Predicate, IPagingSpec, Comparator)` that applies a paging specification onto the contained items, as the in-memory implementation of a paged query.
+* Added the new method `AbstractMapBasedWALDAO.getAllPaged (Predicate, boolean, IPagingSpec, Comparator)` that applies a paging specification onto the contained items, as the in-memory implementation of a paged query.
 
 v12.3.5 - 2026-08-12
 * Added the strict version layout `major[.minor[.micro]][-qualifier]` to `Version`, consisting of the new methods `Version.parseStrictOrNull (String)` and `Version.getAsStringStrict ()` plus the new constants `Version.STRICT_QUALIFIER_SEPARATOR` and `Version.NUMERIC_PART_SEPARATOR`.
