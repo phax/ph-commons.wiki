@@ -7,6 +7,8 @@
 
 # Releases
 
+v12.4.1 - work in progress
+
 v12.4.0 - 2026-08-30
 * `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
   The two remaining linkages were replaced: the "CRL Distribution Points" certificate extension is now decoded by the new package private `CRLDistributionPointParser`, a deliberately strict DER parser for exactly that extension (RFC 5280, section 4.2.1.13), and `EOCSPResponseStatus` uses the numerical values of RFC 6960, section 4.2.1 directly instead of importing them from BouncyCastle.
