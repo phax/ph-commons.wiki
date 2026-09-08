@@ -8,6 +8,8 @@
 # Releases
 
 v12.4.1 - work in progress
+* Added `StringHelper.is(Not)Blank` in favour of `is(Not)EmptyAfterTrim` using `String.isBlank` internally
+* Deprecated `StringHelper.is(Not)EmptyAfterTrim`
 
 v12.4.0 - 2026-08-30
 * `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
