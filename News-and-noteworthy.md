@@ -7,9 +7,27 @@
 
 # Releases
 
-v12.4.1 - work in progress
+v12.5.0 - work in progress
+* Updated to BouncyCastle 1.86
 * Added `StringHelper.is(Not)Blank` in favour of `is(Not)EmptyAfterTrim` using `String.isBlank` internally
 * Deprecated `StringHelper.is(Not)EmptyAfterTrim`
+* Continued the "security by default" work of v12.3.2 in `ph-xml`, after comparing it against the security measures of [Apache Commons Secure XML](https://github.com/apache/commons-secure-xml).
+  The central insight taken over from that project is that a resource resolver returning `null` is **not** a block: every JAXP implementation treats `null` as "not handled" and then opens the URI itself.
+  A blocked resource is therefore now resolved to an empty document instead, which cannot be bypassed.
+    * **Security fix**: `XMLTransformerFactory.createTransformerFactory (ErrorListener, URIResolver)` now applies `makeTransformerFactorySecure()` to the returned factory.
+      Previously only the internal `getDefaultTransformerFactory()` instance was secured, so a factory created through the public method combined with a `URIResolver` that blocked a remote scheme still let XSLTC fetch that URL itself - the remote content ended up in the transformation result (SSRF via `document()`, `xsl:import` and `xsl:include`).
+    * **Incompatible change**: `XMLFactory.defaultCustomizeTransformerFactory (TransformerFactory)` now enables `FEATURE_SECURE_PROCESSING`, which was prepared but disabled in the code before. It is the only setting that stops the fetch described above, and it therefore also affects `XMLFactory.createDefaultTransformerFactory ()`.
+      An `xsl:import`/`xsl:include` that is resolved by a `URIResolver` - as `DefaultTransformURIResolver` does for all class path and `file` based resources - keeps working unchanged.
+      A stylesheet that relies on the XSLT processor resolving an include on its own now fails; either install a resolver, or call `XMLTransformerFactory.makeTransformerFactorySecure (aFactory, "file")` to allow that scheme explicitly.
+    * `DefaultTransformURIResolver` returns an empty `DOMSource` instead of `null` for a resource whose URL scheme is not allowed, so that `document()` evaluates to an empty node set and the wrapped `URIResolver` is not consulted for a blocked resource either.
+    * `SimpleLSResourceResolver` returns an `LSInput` with an empty byte stream instead of `null` for a blocked resource. Note that an `LSInput` carrying only an empty *string data* is not sufficient - Xerces treats it like "no content at all" and opens the system ID anyway.
+    * `DefaultEntityResolver` now performs the same URL scheme check as the other two resolvers, using the new methods `setAllowedRemoteSchemes(String...)` and `getAllAllowedRemoteSchemes()`. A blocked entity resolves to an empty document. Previously this resolver resolved every system ID without restriction, which was documented as a security warning only.
+    * Added `XMLSchemaValidationHelper.makeValidatorSecure (Validator, String...)` that denies the external DTD and schema access of a single `Validator`.
+      This is needed because the JAXP contract of `SchemaFactory.setResourceResolver()` explicitly states that neither the resolver nor the properties of a `SchemaFactory` are inherited by the `Schema`, `Validator` and `ValidatorHandler` objects it creates - so a `Validator` obtained from an unsecured `SchemaFactory` read the external DTD of the instance document.
+      It is now applied by `XMLSchemaValidationHelper.validate (...)` and by `SchemaCache.getValidatorFromSchema (Schema)`, the latter additionally propagating the `LSResourceResolver` of its `SchemaFactory` onto the `Validator`.
+      Note that `XMLSchemaValidationHelper.validate (...)` reports a blocked external entity as an `IllegalArgumentException` and not in the error list, because that is how it handles all fatal parsing errors.
+    * Added a secure StAX factory, which `ph-xml` was missing completely: `XMLFactory.createDefaultXMLInputFactory ()` and `XMLFactory.defaultCustomizeXMLInputFactory (XMLInputFactory)` disable `supportDTD` and `isSupportingExternalEntities` and install the new `com.helger.xml.stax.EmptyXMLResolver` as a non-bypassable floor, for implementations that ignore `supportDTD`.
+      Contrary to all other XML APIs, StAX defines no `FEATURE_SECURE_PROCESSING` counterpart, so the limits on the internal entity expansion remain the ones of the implementation (see `XMLSystemProperties` for the JDK ones).
 
 v12.4.0 - 2026-08-30
 * `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
