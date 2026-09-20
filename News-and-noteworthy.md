@@ -28,6 +28,7 @@ v12.5.0 - work in progress
       Note that `XMLSchemaValidationHelper.validate (...)` reports a blocked external entity as an `IllegalArgumentException` and not in the error list, because that is how it handles all fatal parsing errors.
     * Added a secure StAX factory, which `ph-xml` was missing completely: `XMLFactory.createDefaultXMLInputFactory ()` and `XMLFactory.defaultCustomizeXMLInputFactory (XMLInputFactory)` disable `supportDTD` and `isSupportingExternalEntities` and install the new `com.helger.xml.stax.EmptyXMLResolver` as a non-bypassable floor, for implementations that ignore `supportDTD`.
       Contrary to all other XML APIs, StAX defines no `FEATURE_SECURE_PROCESSING` counterpart, so the limits on the internal entity expansion remain the ones of the implementation (see `XMLSystemProperties` for the JDK ones).
+* Added `IPagingSpec.get(StartIndex|MaxCount)AsInt` overloads for all consumers bound to int range.    
 
 v12.4.0 - 2026-08-30
 * `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
