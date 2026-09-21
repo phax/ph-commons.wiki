@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.5.0 - work in progress
+v12.5.0 - 2026-09-21
 * Updated to BouncyCastle 1.86
 * Added `StringHelper.is(Not)Blank` in favour of `is(Not)EmptyAfterTrim` using `String.isBlank` internally
 * Deprecated `StringHelper.is(Not)EmptyAfterTrim`
@@ -43,6 +43,10 @@ v12.5.0 - work in progress
 * The `coverage` profile now enforces a minimum JaCoCo instruction coverage per module via `jacoco:check` - 80% for all modules, 90% for `ph-base` (configurable via the `jacoco.check.minimum` property)
 * Extended the unit tests of `ph-base`, `ph-bc`, `ph-collection`, `ph-commons`, `ph-config`, `ph-dao`, `ph-datetime`, `ph-diagnostics`, `ph-graph`, `ph-http`, `ph-io`, `ph-jaxb`, `ph-jaxb-adapter`, `ph-json`, `ph-scopes`, `ph-security`, `ph-settings`, `ph-text`, `ph-tree`, `ph-typeconvert`, `ph-url`, `ph-wsclient` and `ph-xml` to reach the new minimum code coverage.
 * All field names passed to the `ToStringGenerator` `append*` methods now start with an uppercase character, so that the `toString ()` output is consistent across all classes. This only changes the text of the `toString ()` results, which is not part of the API contract.
+* Extended the `ValueEnforcer` based parameter validation of the public API of `ph-config`, `ph-config-json`, `ph-json` and `ph-xml`. Methods that so far relied on an incidental `NullPointerException`, an `ArrayIndexOutOfBoundsException` or on no check at all now fail fast with a named message. Parser and serializer callbacks that are only invoked by a parser (e.g. the `IJsonParserHandler` implementations, `MicroSAXHandler` and the per-character helpers of `XMLCharHelper`) were deliberately left unchecked.
+  * **Incompatible change**: `XMLHelper.getPathToNode (Node[, String])` and `getPathToNode2 (Node[, String])` now throw a `NullPointerException` instead of an `IllegalStateException` for a `null` node or a `null` separator.
+  * **Incompatible change**: `AbstractMicroNode.internalSetParentNode (AbstractMicroNodeWithChildren)` now throws a `NullPointerException` instead of a `MicroException` for a `null` parent node.
+  * `XPathHelper.createNewXPathExpression (XPath, String)` now enforces the documented `@Nonempty` contract of the XPath expression instead of only checking for `null`.
 
 v12.4.0 - 2026-08-30
 * `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
