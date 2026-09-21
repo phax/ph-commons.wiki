@@ -29,7 +29,6 @@ v12.5.0 - work in progress
     * Added a secure StAX factory, which `ph-xml` was missing completely: `XMLFactory.createDefaultXMLInputFactory ()` and `XMLFactory.defaultCustomizeXMLInputFactory (XMLInputFactory)` disable `supportDTD` and `isSupportingExternalEntities` and install the new `com.helger.xml.stax.EmptyXMLResolver` as a non-bypassable floor, for implementations that ignore `supportDTD`.
       Contrary to all other XML APIs, StAX defines no `FEATURE_SECURE_PROCESSING` counterpart, so the limits on the internal entity expansion remain the ones of the implementation (see `XMLSystemProperties` for the JDK ones).
 * Added `IPagingSpec.get(StartIndex|MaxCount)AsInt` overloads for all consumers bound to int range.    
-* The build now uses `<release>17</release>` instead of `<source>17</source>`/`<target>17</target>`, so that compilation runs against the Java 17 class library. With `source`/`target` the class library of the *running* JDK is used, which let APIs newer than the baseline compile silently - that is how the `SequencedCollection` problem below went unnoticed.
 * **Incompatible change**: `CompareHelper.compareTrueBeforeFalse (boolean, boolean)` and `compareFalseBeforeTrue (boolean, boolean)` did the exact opposite of what their names say - `compareTrueBeforeFalse` sorted `false` first and vice versa. Both now match their names (the Javadoc of `compareFalseBeforeTrue` was wrong as well and now reads "false before true").
   The only affected caller inside ph-commons is `MutableBoolean.compareTo (MutableBoolean)`, which now sorts `false` before `true`, consistent with `Boolean.compareTo`. Code that sorted booleans with either method gets the reverse order than before.
 * **Bugfix**: `ThreadDescriptorList.getAsString ()` and `getAsMicroNode ()` threw a `NullPointerException` for every `Thread.State` that had no thread, because the internal state map only contained the states that actually occurred. Both methods are now safe, and a thread that died in the meantime (and therefore has no state anymore) no longer causes a `NullPointerException` either.
@@ -41,9 +40,9 @@ v12.5.0 - work in progress
 * **Bugfix**: `ICommonsSortedMap.copyOfEntrySet ()` always threw a `ClassCastException`, if the map used the natural ordering of the keys, because `Map.Entry` is not `Comparable`. The returned set is now sorted by key in all cases - using the comparator of the map, if present, and the natural ordering of the keys otherwise. Additionally an entry with a `null` value no longer throws a `NullPointerException`, because the entries are copied with `MapEntry` instead of `Map.Entry.copyOf`.
 * **Incompatible change**: `ICommonsSortedMap.copyOfKeySet ()` and `copyOfKeySet (Predicate)` now use the comparator of the map, so that the copy has the same ordering as the map. Previously the copy always used the natural ordering of the keys, and a map with non-`Comparable` keys and a custom comparator could not be copied at all.
 * **Incompatible change**: `equals` of `WrappedCollection`, `WrappedList` and `WrappedSet` now unwraps the passed object, if it is one of these facades, so that two facades around equal collections are equal. Previously the wrapped collection was compared with the *facade*, so e.g. two `WrappedCollection` objects around equal `ArrayList`s were never equal, because `AbstractList.equals` rejects a non-`List` argument. A facade is still equal to the collection it wraps.
-* Documented that `WrappedList.getClone ()` and `WrappedSet.getClone ()` only create a new facade around the **same** wrapped collection - modifications of the clone are therefore visible in the original and vice versa.
 * The `coverage` profile now enforces a minimum JaCoCo instruction coverage per module via `jacoco:check` - 80% for all modules, 90% for `ph-base` (configurable via the `jacoco.check.minimum` property)
-* Extended the unit tests of `ph-base`, `ph-bc`, `ph-collection`, `ph-commons`, `ph-config`, `ph-dao`, `ph-datetime`, `ph-diagnostics`, `ph-graph`, `ph-http`, `ph-io`, `ph-jaxb`, `ph-jaxb-adapter`, `ph-json`, `ph-scopes`, `ph-security`, `ph-settings`, `ph-text`, `ph-tree`, `ph-typeconvert`, `ph-url`, `ph-wsclient` and `ph-xml` to reach the new minimum code coverage. The `com.helger.base.codec` packages went from 84% to 95% instruction coverage on that occasion
+* Extended the unit tests of `ph-base`, `ph-bc`, `ph-collection`, `ph-commons`, `ph-config`, `ph-dao`, `ph-datetime`, `ph-diagnostics`, `ph-graph`, `ph-http`, `ph-io`, `ph-jaxb`, `ph-jaxb-adapter`, `ph-json`, `ph-scopes`, `ph-security`, `ph-settings`, `ph-text`, `ph-tree`, `ph-typeconvert`, `ph-url`, `ph-wsclient` and `ph-xml` to reach the new minimum code coverage.
+* All field names passed to the `ToStringGenerator` `append*` methods now start with an uppercase character, so that the `toString ()` output is consistent across all classes. This only changes the text of the `toString ()` results, which is not part of the API contract.
 
 v12.4.0 - 2026-08-30
 * `ph-security` no longer requires BouncyCastle at runtime - the `ph-bc` dependency was changed from `optional` to `test` scope (thanks to @gregjotau for https://github.com/phax/ph-commons/pull/57).
@@ -376,7 +375,7 @@ v12.0.0-rc1 - 2025-08-20
     * `StringHelper.hasText` was deprecated in favour of `StringHelper.isNotEmpty`
     * `StringHelper.hasNoText` was deprecated in favour of `StringHelper.isEmpty`
 
-v11.2.7 - 2026-07-17 [backport]
+v11.2.7 - 2026-07-17 (backport)
 * Updated to BouncyCastle 1.85
 * Updated to JAXB 4.0.9
 
