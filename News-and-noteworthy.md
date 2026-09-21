@@ -7,6 +7,12 @@
 
 # Releases
 
+v12.5.1 - work in progress
+* **Security fix**: `XMLTransformerFactory.makeTransformerFactorySecure (TransformerFactory, String...)` denied nothing at all on Saxon, if no allowed scheme was passed in (which is the default and what `createTransformerFactory (ErrorListener, URIResolver)` does).
+  It applied the empty String to `XMLConstants.ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET`, which is what the JAXP specification prescribes for "deny all external access" - and what the JDK implementation does.
+  Saxon however maps `ACCESS_EXTERNAL_STYLESHEET` onto its own `Feature.ALLOWED_PROTOCOLS`, where the empty String is explicitly documented to be ignored and to fall back to the default `all`, so the call silently allowed every protocol.
+  The new constant `XMLTransformerFactory.ACCESS_EXTERNAL_DENY_ALL` (`#none`) is now used instead when no scheme is allowed. It is not a valid URL scheme, so it matches nothing and denies all access on the JDK implementation as well.
+
 v12.5.0 - 2026-09-21
 * Updated to BouncyCastle 1.86
 * Added `StringHelper.is(Not)Blank` in favour of `is(Not)EmptyAfterTrim` using `String.isBlank` internally
