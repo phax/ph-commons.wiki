@@ -8,10 +8,11 @@
 # Releases
 
 v12.5.1 - work in progress
-* **Security fix**: `XMLTransformerFactory.makeTransformerFactorySecure (TransformerFactory, String...)` denied nothing at all on Saxon, if no allowed scheme was passed in (which is the default and what `createTransformerFactory (ErrorListener, URIResolver)` does).
-  It applied the empty String to `XMLConstants.ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET`, which is what the JAXP specification prescribes for "deny all external access" - and what the JDK implementation does.
+* **Security fix**: `XMLTransformerFactory.makeTransformerFactorySecure (TransformerFactory, String...)` denied nothing at all on Saxon, if no allowed scheme was passed in (which is the default, and what `createTransformerFactory (ErrorListener, URIResolver)` does).
+  It applied the empty String to `XMLConstants.ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET`, which is what the JAXP specification defines for "deny all access to external references" - and what the JDK implementation does.
   Saxon however maps `ACCESS_EXTERNAL_STYLESHEET` onto its own `Feature.ALLOWED_PROTOCOLS`, where the empty String is explicitly documented to be ignored and to fall back to the default `all`, so the call silently allowed every protocol.
-  The new constant `XMLTransformerFactory.ACCESS_EXTERNAL_DENY_ALL` (`#none`) is now used instead when no scheme is allowed. It is not a valid URL scheme, so it matches nothing and denies all access on the JDK implementation as well.
+  The two JAXP properties keep their specified value, and the Saxon feature `http://saxon.sf.net/feature/allowedProtocols` is now additionally set to the Saxon keyword `#none` when no scheme is allowed at all.
+  It is applied as a separate, implementation specific attribute on purpose: `#none` is not a valid value according to the JAXP grammar for these properties (a scheme is `alpha *( alpha | digit | "+" | "-" | "." )`), so using it as the value of the standard properties would leave an implementation that validates the value completely unrestricted. An implementation that does not know the Saxon attribute ignores it - that is logged on debug level only.
 
 v12.5.0 - 2026-09-21
 * Updated to BouncyCastle 1.86
