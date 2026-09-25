@@ -16,6 +16,11 @@ v12.5.1 - work in progress
 * `AbstractStatisticsHandlerNumeric` and `AbstractStatisticsHandlerKeyedNumeric` now keep the sum in a `long` and only switch to `BigInteger` if that overflows.
   Previously every single recorded value allocated a new `BigInteger`, which is noticeable in the hot path of the timer and size handlers - and for the keyed handlers it additionally meant one permanently retained `BigInteger` per key.
   The `getSum ()` methods keep returning `BigInteger` and are unchanged in behaviour.
+* **Incompatible change**: `AbstractWALDAO` and `AbstractSimpleDAO` now throw a `DAOException`, if the file to be read exists but cannot be parsed as XML.
+  Previously this was only logged as an error and the DAO silently continued with no content at all.
+  The next write then replaced the existing file and deleted the only copy of the data - for the ph-oton user, user group and role DAOs a single broken XML file therefore locked everybody out and discarded the file afterwards.
+  The registered read exception handlers of `AbstractDAO.exceptionHandlersRead ()` are now invoked for this case as well.
+  See [phax/ph-oton#11](https://github.com/phax/ph-oton/issues/11)
 
 v12.5.0 - 2026-09-21
 * Updated to BouncyCastle 1.86
