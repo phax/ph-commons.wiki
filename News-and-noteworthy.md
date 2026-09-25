@@ -13,6 +13,9 @@ v12.5.1 - work in progress
   Saxon however maps `ACCESS_EXTERNAL_STYLESHEET` onto its own `Feature.ALLOWED_PROTOCOLS`, where the empty String is explicitly documented to be ignored and to fall back to the default `all`, so the call silently allowed every protocol.
   The two JAXP properties keep their specified value, and the Saxon feature `http://saxon.sf.net/feature/allowedProtocols` is now additionally set to the Saxon keyword `#none` when no scheme is allowed at all.
   It is applied as a separate, implementation specific attribute on purpose: `#none` is not a valid value according to the JAXP grammar for these properties (a scheme is `alpha *( alpha | digit | "+" | "-" | "." )`), so using it as the value of the standard properties would leave an implementation that validates the value completely unrestricted. An implementation that does not know the Saxon attribute ignores it - that is logged on debug level only.
+* `AbstractStatisticsHandlerNumeric` and `AbstractStatisticsHandlerKeyedNumeric` now keep the sum in a `long` and only switch to `BigInteger` if that overflows.
+  Previously every single recorded value allocated a new `BigInteger`, which is noticeable in the hot path of the timer and size handlers - and for the keyed handlers it additionally meant one permanently retained `BigInteger` per key.
+  The `getSum ()` methods keep returning `BigInteger` and are unchanged in behaviour.
 
 v12.5.0 - 2026-09-21
 * Updated to BouncyCastle 1.86
