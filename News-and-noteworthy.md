@@ -8,6 +8,9 @@
 # Releases
 
 v12.5.1 - work in progress
+* Added `IJsonCollection.forEachJson (Consumer)` to iterate all contained JSON children - the elements of an `IJsonArray` and the values of an `IJsonObject`
+* Added `IJsonCollection.forEachMapped (Function, Consumer)` and `IJsonCollection.forEachMapped (Predicate, Function, Consumer)` to iterate, filter and map all contained JSON children
+* Added `IJsonCollection.getAllMapped (Function)` and `IJsonCollection.getAllMapped (Predicate, Function)` to map all contained JSON children into a new list, without the intermediate copy that `IJsonArray.getAll ()` and `IJsonObject.values ()` create
 * **Security fix**: `XMLTransformerFactory.makeTransformerFactorySecure (TransformerFactory, String...)` denied nothing at all on Saxon, if no allowed scheme was passed in (which is the default, and what `createTransformerFactory (ErrorListener, URIResolver)` does).
   It applied the empty String to `XMLConstants.ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET`, which is what the JAXP specification defines for "deny all access to external references" - and what the JDK implementation does.
   Saxon however maps `ACCESS_EXTERNAL_STYLESHEET` onto its own `Feature.ALLOWED_PROTOCOLS`, where the empty String is explicitly documented to be ignored and to fall back to the default `all`, so the call silently allowed every protocol.
