@@ -8,6 +8,8 @@
 # Releases
 
 v12.5.1 - work in progress
+* Added the new interface `IHttpClientCredentials` as the common base of all client side credentials for the HTTP `Authorization` header. `BasicAuthClientCredentials` implements it
+* Added `BearerAuthClientCredentials` and `HttpBearerAuth` in the new package `com.helger.http.bearerauth` to support HTTP Bearer Token authentication (RFC 6750). The scheme name is matched case-insensitively when parsing
 * Added `IJsonCollection.forEachJson (Consumer)` to iterate all contained JSON children - the elements of an `IJsonArray` and the values of an `IJsonObject`
 * Added `IJsonCollection.forEachMapped (Function, Consumer)` and `IJsonCollection.forEachMapped (Predicate, Function, Consumer)` to iterate, filter and map all contained JSON children
 * Added `IJsonCollection.getAllMapped (Function)` and `IJsonCollection.getAllMapped (Predicate, Function)` to map all contained JSON children into a new list, without the intermediate copy that `IJsonArray.getAll ()` and `IJsonObject.values ()` create
