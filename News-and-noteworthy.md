@@ -8,8 +8,10 @@
 # Releases
 
 v12.5.1 - work in progress
-* Added the new interface `IHttpClientCredentials` as the common base of all client side credentials for the HTTP `Authorization` header. `BasicAuthClientCredentials` implements it
-* Added `BearerAuthClientCredentials` and `HttpBearerAuth` in the new package `com.helger.http.bearerauth` to support HTTP Bearer Token authentication (RFC 6750). The scheme name is matched case-insensitively when parsing
+* Added the new interface `IHttpClientCredentials` as the common base of all client side credentials for the HTTP `Authorization` header.
+  `BasicAuthClientCredentials` implements it
+* Added `BearerAuthClientCredentials` and `HttpBearerAuth` in the new package `com.helger.http.bearerauth` to support HTTP Bearer Token authentication (RFC 6750).
+  The scheme name is matched case-insensitively when parsing
 * Added `IJsonCollection.forEachJson (Consumer)` to iterate all contained JSON children - the elements of an `IJsonArray` and the values of an `IJsonObject`
 * Added `IJsonCollection.forEachMapped (Function, Consumer)` and `IJsonCollection.forEachMapped (Predicate, Function, Consumer)` to iterate, filter and map all contained JSON children
 * Added `IJsonCollection.getAllMapped (Function)` and `IJsonCollection.getAllMapped (Predicate, Function)` to map all contained JSON children into a new list, without the intermediate copy that `IJsonArray.getAll ()` and `IJsonObject.values ()` create
@@ -17,7 +19,8 @@ v12.5.1 - work in progress
   It applied the empty String to `XMLConstants.ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET`, which is what the JAXP specification defines for "deny all access to external references" - and what the JDK implementation does.
   Saxon however maps `ACCESS_EXTERNAL_STYLESHEET` onto its own `Feature.ALLOWED_PROTOCOLS`, where the empty String is explicitly documented to be ignored and to fall back to the default `all`, so the call silently allowed every protocol.
   The two JAXP properties keep their specified value, and the Saxon feature `http://saxon.sf.net/feature/allowedProtocols` is now additionally set to the Saxon keyword `#none` when no scheme is allowed at all.
-  It is applied as a separate, implementation specific attribute on purpose: `#none` is not a valid value according to the JAXP grammar for these properties (a scheme is `alpha *( alpha | digit | "+" | "-" | "." )`), so using it as the value of the standard properties would leave an implementation that validates the value completely unrestricted. An implementation that does not know the Saxon attribute ignores it - that is logged on debug level only.
+  It is applied as a separate, implementation specific attribute on purpose: `#none` is not a valid value according to the JAXP grammar for these properties (a scheme is `alpha *( alpha | digit | "+" | "-" | "." )`), so using it as the value of the standard properties would leave an implementation that validates the value completely unrestricted.
+  An implementation that does not know the Saxon attribute ignores it - that is logged on debug level only.
 * `AbstractStatisticsHandlerNumeric` and `AbstractStatisticsHandlerKeyedNumeric` now keep the sum in a `long` and only switch to `BigInteger` if that overflows.
   Previously every single recorded value allocated a new `BigInteger`, which is noticeable in the hot path of the timer and size handlers - and for the keyed handlers it additionally meant one permanently retained `BigInteger` per key.
   The `getSum ()` methods keep returning `BigInteger` and are unchanged in behaviour.
