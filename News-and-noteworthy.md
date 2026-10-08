@@ -29,6 +29,7 @@ v12.5.1 - work in progress
   The next write then replaced the existing file and deleted the only copy of the data - for the ph-oton user, user group and role DAOs a single broken XML file therefore locked everybody out and discarded the file afterwards.
   The registered read exception handlers of `AbstractDAO.exceptionHandlersRead ()` are now invoked for this case as well.
   See [phax/ph-oton#11](https://github.com/phax/ph-oton/issues/11)
+* Deprecated `XMLMaskHelper.getXML11EntityReferenceString (char)` and `EXMLParserFeature.SAX_IS_XML11_PARSER` because XML 1.1 is deprecated - see [w3ctag/obsoletion#6](https://github.com/w3ctag/obsoletion/issues/6)
 
 v12.5.0 - 2026-09-21
 * Updated to BouncyCastle 1.86
