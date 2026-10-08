@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.5.1 - work in progress
+v12.5.1 - 2026-10-08
 * Added the new interface `IHttpClientCredentials` as the common base of all client side credentials for the HTTP `Authorization` header.
   `BasicAuthClientCredentials` implements it
 * Added `BearerAuthClientCredentials` and `HttpBearerAuth` in the new package `com.helger.http.bearerauth` to support HTTP Bearer Token authentication (RFC 6750).
