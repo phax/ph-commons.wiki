@@ -7,6 +7,15 @@
 
 # Releases
 
+v12.5.2 - 2026-10-20
+* Added the new interface `ILogHandler` to `ph-base` (package `com.helger.base.log`) as a redirectable message sink with the levels `trace`, `debug`, `info`, `warn` and `error`.
+  It is composed of the new per-level interfaces `ITraceLogger`, `IDebugLogger`, `IInfoLogger`, `IWarnLogger` and `IErrorLogger`. Each of them has the variants `(String)`, `(Supplier)`, `(String, Throwable)` and `(Supplier, Throwable)`, and only the `(String, Throwable)` variant must be implemented.
+  Ready-made implementations are `LoggerLogHandler` (SLF4J `Logger`, the `Supplier` variants are only evaluated if the level is enabled), `NoOpLogHandler` and `ConsumerLogHandler` (a single `Consumer <String>` or `BiConsumer <String, Throwable>`), created via `ILogHandler.createForLogger`, `createNoOp`, `createForConsumer` and `createForBiConsumer`
+* `ConditionalLogger` now implements `ILogHandler`, so it can be used wherever an `ILogHandler` is expected. It gained the `(String)` and `(String, Throwable)` variants for `trace` and `debug`
+* Deprecated `IConditionalLogger` - use `ILogHandler` instead. It now extends `ILogHandler` and only keeps the methods taking an `Exception` as deprecated default methods that delegate to the new `Throwable` variants, so this change is source and binary compatible.
+  Passing an `Exception` to a `ConditionalLogger` or `IConditionalLogger` now creates a deprecation warning - cast it to `Throwable` or switch to `ILogHandler` to get rid of it
+* Added `ErrorListLogHandler` to `ph-diagnostics` (package `com.helger.diagnostics.log`), which collects the messages of an `ILogHandler` in an `ErrorList`
+
 v12.5.1 - 2026-10-08
 * Added the new interface `IHttpClientCredentials` as the common base of all client side credentials for the HTTP `Authorization` header.
   `BasicAuthClientCredentials` implements it
