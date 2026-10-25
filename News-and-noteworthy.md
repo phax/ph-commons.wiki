@@ -7,6 +7,15 @@
 
 # Releases
 
+v12.5.3 - work in progress
+* **Bug fix**: `AbstractRevocationCheckBuilder.build ()` configured a `PKIXRevocationChecker` with the options of the `ERevocationCheckMode` and the soft fail setting, but never registered it with the PKIX parameters.
+  `CertPathBuilder` and `CertPathValidator` therefore used the JDK default revocation checker, which ignores `PREFER_CRLS`, `NO_FALLBACK`, `ONLY_END_ENTITY` and `SOFT_FAIL` and only looks at the `ocsp.enable` Security property.
+  In the default mode `CRL_BEFORE_OCSP` every check contacted the OCSP responder twice, although the CRL was already cached.
+  The modes now behave as their names say, and `allowSoftFail (true)` as well as the soft fail exception handler are now effective.
+  See [phax/ph-commons#62](https://github.com/phax/ph-commons/pull/62)
+* Behaviour change resulting from the above: if no CRL can be obtained via the `CRLCache`, the JDK revocation checker now downloads the CRL from the distribution point itself, bypassing the configured `CRLDownloader`.
+  The `ocsp.enable` Security property no longer has any effect on the revocation check
+
 v12.5.2 - 2026-10-20
 * Added the new interface `ILogHandler` to `ph-base` (package `com.helger.base.log`) as a redirectable message sink with the levels `trace`, `debug`, `info`, `warn` and `error`.
   It is composed of the new per-level interfaces `ITraceLogger`, `IDebugLogger`, `IInfoLogger`, `IWarnLogger` and `IErrorLogger`. Each of them has the variants `(String)`, `(Supplier)`, `(String, Throwable)` and `(Supplier, Throwable)`, and only the `(String, Throwable)` variant must be implemented.
