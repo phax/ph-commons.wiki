@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.5.4 - work in progress
+* Added the constant `CMimeType.IMAGE_SVG_XML` for `image/svg+xml`
+
 v12.5.3 - 2026-10-26
 * **Bug fix**: `AbstractRevocationCheckBuilder.build ()` configured a `PKIXRevocationChecker` with the options of the `ERevocationCheckMode` and the soft fail setting, but never registered it with the PKIX parameters.
   `CertPathBuilder` and `CertPathValidator` therefore used the JDK default revocation checker, which ignores `PREFER_CRLS`, `NO_FALLBACK`, `ONLY_END_ENTITY` and `SOFT_FAIL` and only looks at the `ocsp.enable` Security property.
