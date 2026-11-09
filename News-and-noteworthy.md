@@ -9,6 +9,7 @@
 
 v12.5.4 - work in progress
 * Added the constant `CMimeType.IMAGE_SVG_XML` for `image/svg+xml`
+* `AbstractSimpleDAO` and `AbstractWALDAO` now treat an existing 0 byte file like a non-existing file and run `onInit ()` instead of failing with a `DAOException`
 
 v12.5.3 - 2026-10-26
 * **Bug fix**: `AbstractRevocationCheckBuilder.build ()` configured a `PKIXRevocationChecker` with the options of the `ERevocationCheckMode` and the soft fail setting, but never registered it with the PKIX parameters.
