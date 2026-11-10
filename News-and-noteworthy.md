@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.6.0 - work in progress
+v12.6.0 - 2026-11-10
 * Added the constant `CMimeType.IMAGE_SVG_XML` for `image/svg+xml`
 * `AbstractSimpleDAO` and `AbstractWALDAO` now treat an existing 0 byte file like a non-existing file and run `onInit ()` instead of failing with a `DAOException`
 * Added `CompareHelper.compareByCodePoint` to compare Strings by Unicode code point without decoding surrogate pairs
