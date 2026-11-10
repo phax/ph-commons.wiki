@@ -7,9 +7,121 @@
 
 # Releases
 
-v12.5.4 - work in progress
+v12.6.0 - work in progress
 * Added the constant `CMimeType.IMAGE_SVG_XML` for `image/svg+xml`
 * `AbstractSimpleDAO` and `AbstractWALDAO` now treat an existing 0 byte file like a non-existing file and run `onInit ()` instead of failing with a `DAOException`
+* Added `CompareHelper.compareByCodePoint` to compare Strings by Unicode code point without decoding surrogate pairs
+* Added the new class `XmlWhitespace` with XML whitespace checks, trimming and the XML Schema "replace" and "collapse" processing, returning the original String if nothing changes
+* Added the new class `XmlNameChars` with the XML 1.0 (5th edition) `Name` and `NCName` character checks based on code points
+* Added `StringHelper.getCodePoints` and `StringHelper.getCodePointCount`
+* Added `StringHex.getHexEncodedUpperCase`, `StringHex.getHexDecodedOrNull` and `StringHex.appendHexStringLeadingZero`
+* `StringHex.getHexValue` now only accepts the ASCII characters 0-9, a-f and A-F (previously non-ASCII digits like fullwidth digits were accepted)
+* Fixed `StringHex.getHexStringLeadingZero` for `Integer.MIN_VALUE` and `Long.MIN_VALUE` (produced a double minus sign), and the error message of `StringHex.getHexDecoded (byte [])` to show the invalid characters instead of the decoded values
+* Improved the performance of `StringHex` encoding through lookup tables
+* `ValueEnforcer` methods with a `String` name no longer create a lambda when the check passes, and the enabled state is only queried once a cheap check fails
+* `ConditionalLogger.info`, `warn` and `error` now check the log level of the underlying logger, so message suppliers are no longer evaluated if the level is disabled
+* The `LZWCodec` encoder now runs in linear time while creating byte-identical output
+* Added `IntArrayList` and `IntHashSet` as primitive `int` collections without boxing
+* Added `CollectionSort.getSortedIndices (int, IntBinaryOperator)` and `CollectionSort.sortInlineStable (int [], int, int, IntBinaryOperator)` for stable sorting with a primitive comparator
+* Added the constructor `LRUMap (int, int)` to set the initial capacity independently of the maximum size
+* Added `ConcurrentBoundedCache` as a lock-free readable, size-bounded cache with approximate (non-LRU) eviction
+* Added `containsKey`, `clear`, `getAllKeys` and `getClone` to `IntIntMap`, `IntObjectMap`, `IntDoubleMap` and `IntFloatMap`
+* Added `CommonsArrayMap` as a small, insertion-ordered map based on arrays with linear lookup
+* Added `CommonsIdentityHashMap`, `CommonsIdentityHashSet` and `CommonsArrayDeque`
+* Added `CollectionHelper.getHashCapacity (int)` and used it so that hash based collections created from a known number of elements no longer rehash
+* `createFiltered (Iterable, ...)` of `CommonsArrayList`, `CommonsVector`, `CommonsHashSet` and `CommonsLinkedHashSet` no longer iterates the source twice to determine its size
+* `CommonsCopyOnWriteArrayList` and `CommonsCopyOnWriteArraySet` now copy the backing array only once when created from multiple elements
+* `LRUSet` now delegates `contains`, `remove`, `clear` and `isEmpty` to the backing map instead of iterating
+* `CollectionFind` and `CollectionHelper.getCount` no longer create an additional iterator per call
+* Fixed an integer overflow in `ValueEnforcer.isArrayOfsLen` with large offset and length values
+* Fixed `NonBlockingStringReader (char[], int, int)` and `NonBlockingStringReader (String, int, int)` ignoring the offset when determining the end of the data
+* Fixed `StringParser.parseBool (Object, boolean)` ignoring the default value for String objects
+* Fixed `MathHelper.hypot` returning a negative value if one argument is 0 and the other is negative
+* Fixed `StringHelper.getLastIndexOf` and `StringHelper.getLastIndexOfIgnoreCase` with a start index not finding matches near the end of the text
+* Fixed `CharsetHelper.getUTF8ByteCount` returning 0 for all characters from U+D800 to U+FFFF; surrogate pairs now count 4 bytes and U+E000 to U+FFFF count 3 bytes
+* Fixed `DCTCodec` returning the alpha, red and green channels instead of red, green and blue
+* Fixed an endless loop in `NonBlockingByteArrayOutputStream.readFrom` if the buffer has a size of 0
+* Fixed the parameter check of `NonBlockingByteArrayOutputStream.getAsString (int, int, Charset)` and `NonBlockingCharArrayWriter.getAsString (int, int)` not considering the offset
+* Fixed `Base64.safeDecodeAsString` throwing an `IllegalArgumentException` on invalid input instead of returning `null`
+* Fixed `EnumHelper.getFromIDOrDefault (Class, int, ENUMTYPE)` returning `null` instead of the default value for unused IDs within the cached range
+* Fixed the exception message of `GZIPCodec` on decoding errors
+* `CallbackList.iterator ()` now iterates over a copy of the callbacks
+* Fixed `CallbackList.set (CALLBACKTYPE)` returning the wrong `EChange` value and `CallbackList.set (CallbackList)` clearing the list when invoked with itself
+* Fixed `SystemProperties.setPropertyValue` returning `UNCHANGED` when setting a previously unset property, and `SystemProperties.JAVA_CLASS_VERSION` being initialised before the internal logger fields
+* Fixed `BasicThreadFactoryBuilder.reset ()` leading to a `NullPointerException` when creating threads afterwards
+* Fixed `ObjectPool.borrowObject ()` losing pool capacity if the factory throws an exception or returns `null`
+* Made the lazy initialisation in `CryptoPolicy.isUnlimitedStrengthCryptoAvailable ()` and the default uncaught exception handler of `BasicThreadFactory` thread-safe
+* Fixed `AbstractSoftMap` removing a key from the map when an already replaced value of that key was garbage collected
+* `AbstractSoftMap` iterators now work on a snapshot created under the internal lock, remove garbage collected entries and never return `null` values
+* `FilterIterator.remove ()` now throws `UnsupportedOperationException` instead of removing the wrong element
+* Fixed `CombinedIterator.next ()` failing without a preceding `hasNext ()` and `CombinedIterator.remove ()` acting on the wrong iterator
+* Fixed `CollectionFind.containsNone` and the `Iterable` overloads of `CollectionHelper.getAtIndex` and `getAtIndexMapped` throwing a `NullPointerException` for a `null` collection
+* Fixed `SingleElementList.retainAll` returning an inverted result, `SingleElementList.removeAll` not returning whether the list changed, `SingleElementList.listIterator (int)` rejecting the valid index `size ()` and `SingleElementList.set` not throwing `IndexOutOfBoundsException` for invalid indices
+* `SingleElementMap.keySet ()`, `values ()` and `entrySet ()` are now unmodifiable, and `removeIf`, `removeIfKey`, `removeIfValue` and `replaceAll` now work on the contained entry
+* Fixed `QueueHelper` methods throwing an `IllegalArgumentException` for empty input, and `QueueHelper.newQueue (0)` failing
+* Fixed `CommonsTreeSet.getAll (Predicate)` and `getAllInstanceOf` losing the comparator
+* Fixed `PagingHelper.getPage` sorting the caller's list in place when no copy was requested
+* `MapEntry.equals` and `MapEntry.hashCode` now follow the `Map.Entry` contract, so a `MapEntry` is equal to any other `Map.Entry` with the same key and value (and vice versa)
+* Fixed `LRUMap.hashCode` depending on the access order, which made equal maps return different hash codes
+* Fixed `CharsetHelper.getInputStreamAndCharsetFromBOM` detecting the wrong BOM if the underlying stream returned fewer bytes than requested in a single read
+* Fixed a `NullPointerException` in `JavaVersionHelper` if no Java runtime version is available
+* Fixed `LevenshteinDistance.getDistance` with custom costs using the insertion cost instead of the deletion cost for an empty first argument
+* Fixed `GraphVizHelper` not masking `<`, `>` and `&` in labels
+* `ObjectNameHelper.getCleanPropertyValue` now also quotes values containing `=`, `"`, `*`, `?` or a line feed, so that they can be used in an `ObjectName`
+* **Behaviour change**: `RunLengthCodec` now follows the PDF `RunLengthDecode` filter (ISO 32000-1, 7.4.5) and TIFF PackBits: a length byte `n` from 0 to 127 is followed by `n + 1` literal bytes. Previously only `n` bytes were copied, so data produced by PDF and PackBits encoders was decoded incorrectly
+* `RunLengthCodec` now also supports encoding and implements `IByteArrayCodec`
+* **Behaviour change**: `SerializationConverterRegistry` now only registers the passed class itself instead of the class and all its super classes and interfaces (including `Object`). Sub classes of a registered class still find its converter. Previously every class got a converter (e.g. the `BufferedImage` converter for a `Thread`), which led to a `ClassCastException` instead of the `TypeConverterException` for missing converters
+* Fixed `EJavaVersion.JDK_1_1` overlapping with `EJavaVersion.JDK_1_2`, and added `EJavaVersion.JDK_27`
+* `EJVMVendor` now detects the server VM of current Oracle and OpenJDK builds (`... Server VM`), and was extended by `ECLIPSE_ADOPTIUM`, `AMAZON`, `AZUL`, `BELLSOFT`, `IBM`, `MICROSOFT`, `RED_HAT` and `SAP` (determined from the `java.vm.vendor` system property)
+* Fixed `StringParser.isUnsignedLong` rejecting values greater than `Long.MAX_VALUE`
+* Fixed `StringHelper.getLeadingZero` and `StringCount.getCharacterCount` throwing an exception for `Integer.MIN_VALUE` and `Long.MIN_VALUE`
+* Fixed `ByteBufferOutputStream (byte [], int, int)` including the bytes before the offset in the output
+* Fixed the ignore case variants of `StringHelper.getIndexOf`, `getLastIndexOf` and `containsIgnoreCase`: the search character is now lower cased with the passed locale (e.g. Turkish), and the returned index now always refers to the original text, even if lower casing changed the length of the text
+* `ASCII85Codec` now throws a `DecodeException` instead of an `IllegalStateException` on unexpected end of input
+* `EnumHelper.getFromIDOrDefault` now caches by class instead of by class name, so that equally named enums from different class loaders no longer share a cache entry
+* Added `Base32Codec.setAddPadding` and deprecated `Base32Codec.setAddPaddding` (typo) for removal
+* Added `CollectionEqualsHelper.equalsEnumeration` and deprecated `CollectionEqualsHelper.equalsEumeration` (typo) for removal
+* `NonBlockingStringWriter.write (String, int, int)` and `append (CharSequence, int, int)` no longer create an intermediate String
+* `MathHelper.getIntDivided` and `getLongDivided` (and the `Ceil` and `Floor` variants) no longer use `BigDecimal` for the rounding modes `FLOOR`, `CEILING` and `DOWN`
+* Fixed an integer overflow in `CollectionHelperExt.getSubList` for large section lengths
+* `CleanUpRegistry.performCleanUp` now logs a failing cleanup action and continues with the remaining ones
+* `SizeInt`, `SizeLong`, `SizeFloat` and `SizeDouble`: `getScaledToWidth` and `getScaledToHeight` now throw an `IllegalStateException` if the current width or height is 0, instead of returning an invalid size
+* Fixed an integer overflow in `NonBlockingByteArrayInputStream.skip` for large values
+* `StreamHelper.writeSafeUTF` now throws an `IOException` for Strings that `readSafeUTF` would reject (more than `MAX_SAFE_UTF_BYTES` bytes)
+* Removed the incorrect `@ReturnsMutableCopy` annotation from the `ArrayHelper.getAllExcept*` methods that may return the passed array
+* Added the `@PresentForCodeCoverage` instance to all helper classes that did not have one yet
+* `Homoglyph.search` now ignores empty target words instead of failing with an `IllegalArgumentException`
+* Fixed `CombinationGeneratorFlexible` returning the empty combination for an empty element list even if empty results are not allowed, and failing if there are more slots than elements
+* `GraphVizHelper.getGraphAsImageWithGraphVizNeato` now reads the error output of the process in parallel (so that it cannot block) and throws an `IOException` containing the error output if neato returns an exit code other than 0
+* Fixed the `@throws` documentation of many `ValueEnforcer` methods
+* **Behaviour change**: the XML name character checks of `XMLCharHelper` (`isInvalidXMLNameStartChar`, `isInvalidXMLNameChar`, `containsInvalidXMLNameChar` and `getAllInvalidXMLNameChars`) for XML 1.0 and XML 1.1 now delegate to `XmlNameChars`. XML 1.0 names now follow the XML 1.0 5th edition rules instead of the more restrictive 4th edition rules, and supplementary characters are checked by code point instead of as surrogate halves
+* `CloneHelper.getClonedValue` now also uses a public `clone ()` method inherited from a super class, instead of only one declared in the class of the object itself
+* `SystemProperties.containsPropertyName` no longer copies all system properties, and returns `false` for a `null` name
+* Fixed the nullness annotations (`@NonNull` / `@Nullable`) and the Javadoc of many methods in all modules, so that they match the actual behaviour (e.g. `ValueEnforcer.noNullValue`, `ArrayHelper`, `CollectionHelper`, `PDTFactory`, `TypeConverterRegistry`). The behaviour of the methods is unchanged
+* Changed the nullness of some interface methods to match their implementations: the filter parameters of `ICommonsCollection.getAtIndexMapped` and `ICommonsIterable.containsOnly` are now `@Nullable`; `ISettingsPersistence.readSettings (String/File/IHasInputStream)` are now `@Nullable`; `ICommonsMap.getSwappedKeyValues` is now `@NonNull`; the parameters of `IAggregator.apply (SRCTYPE...)` and `IMutableWrapper.update` are now `@NonNull`
+* Fixed American spellings in comments, Javadoc and log messages of all modules (e.g. "initialise", "behaviour", "optimise", "licence")
+* `WrappedList.getAll` and `WrappedSet.getAll` now always return an independent copy, also if no filter is provided (previously the result shared the wrapped collection)
+* **Behaviour change**: `BigHelper.toBigDecimal (float)` now uses the shortest decimal representation of the float (e.g. `0.1f` becomes `0.1` instead of `0.100000001490116119384765625`)
+* Added `PagingHelper.getPage (List, IPagingSpec)` and `PagingHelper.getPage (List, IPagingSpec, Comparator)` and deprecated the overloads with the `bCopyList` parameter for removal, as the source list is never modified
+* **Behaviour change**: `StringParser.parseBoolObj (Object)` now returns `null` for objects that cannot be interpreted as a boolean (as documented), instead of `Boolean.FALSE`
+* **Behaviour change**: `CharsetHelper.getUTF8ByteCount` now counts U+0000 as 1 byte (standard UTF-8) instead of 2 bytes (modified UTF-8)
+* Deprecated `IntSet` for removal - use the new `IntHashSet` instead. Added the constructor `Homoglyph (Iterable <IntHashSet>)` and deprecated the one taking `IntSet` objects for removal
+* Deprecated `LZWCodec.LZWEncodeDictionary` for removal, as the encoder no longer uses it
+* Fixed the Javadoc of `BasicThreadFactoryBuilder.build ()` and `reset ()`: `build ()` does not reset the builder
+* **Behaviour change**: `HashCodeCalculator.hashCode (Object)` and `append (int, Object)` (and therefore `HashCodeGenerator.append (Object)` and `HashCodeGenerator.getHashCode (Object, Object...)`) now hash arrays by content, and `append (int, Object [])` hashes nested arrays by content. This makes the hash codes consistent with `EqualsHelper.equals (Object, Object)`, which compares arrays deeply. Hash codes of objects with array members change
+* `LoggingInvocationHandler` now passes the original exception of the target method to the caller, instead of an `UndeclaredThrowableException` wrapping an `InvocationTargetException`, and logs it
+* **Behaviour change**: `NonBlockingProperties.equals` now follows the `Map` contract and is therefore equal to any other `Map` with the same entries (previously it was only equal to `NonBlockingProperties` objects, which made the comparison asymmetric)
+* Fixed `CollectionHelperExt.createSortedMapMapped` failing for `null` keys - it now uses the same `null` safe comparator as the other `createSortedMap` methods
+* Replaced `String.toCharArray ()` copies with `charAt` based access in all modules where the array was only read (e.g. `StringHelper`, `StringReplace`, `StringCount`, `RFC1945Helper`, `RFC7230Helper`, `JsonEscapeHelper`, `XMLCharHelper`, `XMLMaskHelper`, `LevenshteinDistance`), which avoids an allocation and copy per call. The `char []` overloads share the implementation via `CharBuffer.wrap`
+* Added `StringReplace.getReplaceMultipleResultLength (String, char [], char [][])` and used it in `XMLMaskHelper.getMaskedXMLTextLength`, which no longer copies the text
+* Added the nested class `ThirdPartyModule.ThirdPartyModuleBuilder`, accessible via `ThirdPartyModule.builder ()` and `ThirdPartyModule.builder (IThirdPartyModule)`. All constructors of `ThirdPartyModule` except the one with all parameters were deprecated for removal
+* Fixed `StringDecoder.decode` looping forever when a multi-byte character was split between two calls; the incomplete bytes are now kept and completed by the next `decode` or `finish` call
+* Fixed `StringEncoder.getAsNewArray` truncating the output for charsets with more than 3 bytes per character (e.g. UTF-32)
+* Fixed data races in `SerializationConverterRegistry` and `ImageDataManager` caused by map lookups that modify the map under a read lock
+* `ConcurrentCollectorMultiple` now passes a new list per batch to the performer, so the performer may keep it, and no longer resends the objects of a failed batch
+* Fixed a race in `AbstractConcurrentCollector` where an object could be queued after `stopQueuingNewObjects` and was never processed; `drainQueue` no longer loses the stop marker on a full queue
+* `ConcurrentCollectorSingle` and `ConcurrentCollectorMultiple` now set the performer thread-safely and are annotated `@ThreadSafe`
+* Fixed `ThreadDeadlockDetector` failing with a `NullPointerException` for threads that ended in the meantime; exceptions no longer silently stop the detection timer, and `ThreadDeadlockDetectionTimer.stop ()` now also ends the timer thread
 
 v12.5.3 - 2026-10-26
 * **Bug fix**: `AbstractRevocationCheckBuilder.build ()` configured a `PKIXRevocationChecker` with the options of the `ERevocationCheckMode` and the soft fail setting, but never registered it with the PKIX parameters.
