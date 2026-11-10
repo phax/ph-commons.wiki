@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.6.1 - work in progress
+* `CollectionSort.getSortedIndices`, `CollectionSort.sortInlineStable` and `IntArrayList.sortStable` now use a binary insertion sort for short ranges, which needs fewer comparator calls (for example a quarter less for random input) and still one per element for sorted input
+
 v12.6.0 - 2026-11-10
 * Added the constant `CMimeType.IMAGE_SVG_XML` for `image/svg+xml`
 * `AbstractSimpleDAO` and `AbstractWALDAO` now treat an existing 0 byte file like a non-existing file and run `onInit ()` instead of failing with a `DAOException`
