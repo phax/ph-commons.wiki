@@ -7,6 +7,9 @@
 
 # Releases
 
+v12.7.1 - 2026-11-13
+* Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
+
 v12.7.0 - 2026-11-13
 * Updated to Parent POM 3.2.0
 * Updated to BouncyCastle 1.87
