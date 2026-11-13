@@ -7,7 +7,9 @@
 
 # Releases
 
-v12.6.1 - work in progress
+v12.7.0 - 2026-11-13
+* Updated to Parent POM 3.2.0
+* Updated to BouncyCastle 1.87
 * `CollectionSort.getSortedIndices`, `CollectionSort.sortInlineStable` and `IntArrayList.sortStable` now use a binary insertion sort for short ranges, which needs fewer comparator calls (for example a quarter less for random input) and still one per element for sorted input
 
 v12.6.0 - 2026-11-10
