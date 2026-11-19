@@ -7,6 +7,10 @@
 
 # Releases
 
+v12.7.2 - work in progress
+* Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
+  It refuses content that is not a ZIP archive and applies the limits of `ZipWalkerSettings` (nesting depth, number of entries, total uncompressed size) to protect against ZIP bombs
+
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
 
@@ -76,9 +80,12 @@ v12.6.0 - 2026-11-10
 * Fixed `LevenshteinDistance.getDistance` with custom costs using the insertion cost instead of the deletion cost for an empty first argument
 * Fixed `GraphVizHelper` not masking `<`, `>` and `&` in labels
 * `ObjectNameHelper.getCleanPropertyValue` now also quotes values containing `=`, `"`, `*`, `?` or a line feed, so that they can be used in an `ObjectName`
-* **Behaviour change**: `RunLengthCodec` now follows the PDF `RunLengthDecode` filter (ISO 32000-1, 7.4.5) and TIFF PackBits: a length byte `n` from 0 to 127 is followed by `n + 1` literal bytes. Previously only `n` bytes were copied, so data produced by PDF and PackBits encoders was decoded incorrectly
+* **Behaviour change**: `RunLengthCodec` now follows the PDF `RunLengthDecode` filter (ISO 32000-1, 7.4.5) and TIFF PackBits: a length byte `n` from 0 to 127 is followed by `n + 1` literal bytes.
+  Previously only `n` bytes were copied, so data produced by PDF and PackBits encoders was decoded incorrectly
 * `RunLengthCodec` now also supports encoding and implements `IByteArrayCodec`
-* **Behaviour change**: `SerializationConverterRegistry` now only registers the passed class itself instead of the class and all its super classes and interfaces (including `Object`). Sub classes of a registered class still find its converter. Previously every class got a converter (e.g. the `BufferedImage` converter for a `Thread`), which led to a `ClassCastException` instead of the `TypeConverterException` for missing converters
+* **Behaviour change**: `SerializationConverterRegistry` now only registers the passed class itself instead of the class and all its super classes and interfaces (including `Object`).
+  Sub classes of a registered class still find its converter.
+  Previously every class got a converter (e.g. the `BufferedImage` converter for a `Thread`), which led to a `ClassCastException` instead of the `TypeConverterException` for missing converters
 * Fixed `EJavaVersion.JDK_1_1` overlapping with `EJavaVersion.JDK_1_2`, and added `EJavaVersion.JDK_27`
 * `EJVMVendor` now detects the server VM of current Oracle and OpenJDK builds (`... Server VM`), and was extended by `ECLIPSE_ADOPTIUM`, `AMAZON`, `AZUL`, `BELLSOFT`, `IBM`, `MICROSOFT`, `RED_HAT` and `SAP` (determined from the `java.vm.vendor` system property)
 * Fixed `StringParser.isUnsignedLong` rejecting values greater than `Long.MAX_VALUE`
@@ -102,10 +109,12 @@ v12.6.0 - 2026-11-10
 * Fixed `CombinationGeneratorFlexible` returning the empty combination for an empty element list even if empty results are not allowed, and failing if there are more slots than elements
 * `GraphVizHelper.getGraphAsImageWithGraphVizNeato` now reads the error output of the process in parallel (so that it cannot block) and throws an `IOException` containing the error output if neato returns an exit code other than 0
 * Fixed the `@throws` documentation of many `ValueEnforcer` methods
-* **Behaviour change**: the XML name character checks of `XMLCharHelper` (`isInvalidXMLNameStartChar`, `isInvalidXMLNameChar`, `containsInvalidXMLNameChar` and `getAllInvalidXMLNameChars`) for XML 1.0 and XML 1.1 now delegate to `XmlNameChars`. XML 1.0 names now follow the XML 1.0 5th edition rules instead of the more restrictive 4th edition rules, and supplementary characters are checked by code point instead of as surrogate halves
+* **Behaviour change**: the XML name character checks of `XMLCharHelper` (`isInvalidXMLNameStartChar`, `isInvalidXMLNameChar`, `containsInvalidXMLNameChar` and `getAllInvalidXMLNameChars`) for XML 1.0 and XML 1.1 now delegate to `XmlNameChars`.
+  XML 1.0 names now follow the XML 1.0 5th edition rules instead of the more restrictive 4th edition rules, and supplementary characters are checked by code point instead of as surrogate halves
 * `CloneHelper.getClonedValue` now also uses a public `clone ()` method inherited from a super class, instead of only one declared in the class of the object itself
 * `SystemProperties.containsPropertyName` no longer copies all system properties, and returns `false` for a `null` name
-* Fixed the nullness annotations (`@NonNull` / `@Nullable`) and the Javadoc of many methods in all modules, so that they match the actual behaviour (e.g. `ValueEnforcer.noNullValue`, `ArrayHelper`, `CollectionHelper`, `PDTFactory`, `TypeConverterRegistry`). The behaviour of the methods is unchanged
+* Fixed the nullness annotations (`@NonNull` / `@Nullable`) and the Javadoc of many methods in all modules, so that they match the actual behaviour (e.g. `ValueEnforcer.noNullValue`, `ArrayHelper`, `CollectionHelper`, `PDTFactory`, `TypeConverterRegistry`).
+  The behaviour of the methods is unchanged
 * Changed the nullness of some interface methods to match their implementations: the filter parameters of `ICommonsCollection.getAtIndexMapped` and `ICommonsIterable.containsOnly` are now `@Nullable`; `ISettingsPersistence.readSettings (String/File/IHasInputStream)` are now `@Nullable`; `ICommonsMap.getSwappedKeyValues` is now `@NonNull`; the parameters of `IAggregator.apply (SRCTYPE...)` and `IMutableWrapper.update` are now `@NonNull`
 * Fixed American spellings in comments, Javadoc and log messages of all modules (e.g. "initialise", "behaviour", "optimise", "licence")
 * `WrappedList.getAll` and `WrappedSet.getAll` now always return an independent copy, also if no filter is provided (previously the result shared the wrapped collection)
@@ -113,16 +122,21 @@ v12.6.0 - 2026-11-10
 * Added `PagingHelper.getPage (List, IPagingSpec)` and `PagingHelper.getPage (List, IPagingSpec, Comparator)` and deprecated the overloads with the `bCopyList` parameter for removal, as the source list is never modified
 * **Behaviour change**: `StringParser.parseBoolObj (Object)` now returns `null` for objects that cannot be interpreted as a boolean (as documented), instead of `Boolean.FALSE`
 * **Behaviour change**: `CharsetHelper.getUTF8ByteCount` now counts U+0000 as 1 byte (standard UTF-8) instead of 2 bytes (modified UTF-8)
-* Deprecated `IntSet` for removal - use the new `IntHashSet` instead. Added the constructor `Homoglyph (Iterable <IntHashSet>)` and deprecated the one taking `IntSet` objects for removal
+* Deprecated `IntSet` for removal - use the new `IntHashSet` instead.
+  Added the constructor `Homoglyph (Iterable <IntHashSet>)` and deprecated the one taking `IntSet` objects for removal
 * Deprecated `LZWCodec.LZWEncodeDictionary` for removal, as the encoder no longer uses it
 * Fixed the Javadoc of `BasicThreadFactoryBuilder.build ()` and `reset ()`: `build ()` does not reset the builder
-* **Behaviour change**: `HashCodeCalculator.hashCode (Object)` and `append (int, Object)` (and therefore `HashCodeGenerator.append (Object)` and `HashCodeGenerator.getHashCode (Object, Object...)`) now hash arrays by content, and `append (int, Object [])` hashes nested arrays by content. This makes the hash codes consistent with `EqualsHelper.equals (Object, Object)`, which compares arrays deeply. Hash codes of objects with array members change
+* **Behaviour change**: `HashCodeCalculator.hashCode (Object)` and `append (int, Object)` (and therefore `HashCodeGenerator.append (Object)` and `HashCodeGenerator.getHashCode (Object, Object...)`) now hash arrays by content, and `append (int, Object [])` hashes nested arrays by content.
+  This makes the hash codes consistent with `EqualsHelper.equals (Object, Object)`, which compares arrays deeply.
+  Hash codes of objects with array members change
 * `LoggingInvocationHandler` now passes the original exception of the target method to the caller, instead of an `UndeclaredThrowableException` wrapping an `InvocationTargetException`, and logs it
 * **Behaviour change**: `NonBlockingProperties.equals` now follows the `Map` contract and is therefore equal to any other `Map` with the same entries (previously it was only equal to `NonBlockingProperties` objects, which made the comparison asymmetric)
 * Fixed `CollectionHelperExt.createSortedMapMapped` failing for `null` keys - it now uses the same `null` safe comparator as the other `createSortedMap` methods
-* Replaced `String.toCharArray ()` copies with `charAt` based access in all modules where the array was only read (e.g. `StringHelper`, `StringReplace`, `StringCount`, `RFC1945Helper`, `RFC7230Helper`, `JsonEscapeHelper`, `XMLCharHelper`, `XMLMaskHelper`, `LevenshteinDistance`), which avoids an allocation and copy per call. The `char []` overloads share the implementation via `CharBuffer.wrap`
+* Replaced `String.toCharArray ()` copies with `charAt` based access in all modules where the array was only read (e.g. `StringHelper`, `StringReplace`, `StringCount`, `RFC1945Helper`, `RFC7230Helper`, `JsonEscapeHelper`, `XMLCharHelper`, `XMLMaskHelper`, `LevenshteinDistance`), which avoids an allocation and copy per call.
+  The `char []` overloads share the implementation via `CharBuffer.wrap`
 * Added `StringReplace.getReplaceMultipleResultLength (String, char [], char [][])` and used it in `XMLMaskHelper.getMaskedXMLTextLength`, which no longer copies the text
-* Added the nested class `ThirdPartyModule.ThirdPartyModuleBuilder`, accessible via `ThirdPartyModule.builder ()` and `ThirdPartyModule.builder (IThirdPartyModule)`. All constructors of `ThirdPartyModule` except the one with all parameters were deprecated for removal
+* Added the nested class `ThirdPartyModule.ThirdPartyModuleBuilder`, accessible via `ThirdPartyModule.builder ()` and `ThirdPartyModule.builder (IThirdPartyModule)`.
+  All constructors of `ThirdPartyModule` except the one with all parameters were deprecated for removal
 * Fixed `StringDecoder.decode` looping forever when a multi-byte character was split between two calls; the incomplete bytes are now kept and completed by the next `decode` or `finish` call
 * Fixed `StringEncoder.getAsNewArray` truncating the output for charsets with more than 3 bytes per character (e.g. UTF-32)
 * Fixed data races in `SerializationConverterRegistry` and `ImageDataManager` caused by map lookups that modify the map under a read lock
@@ -142,10 +156,13 @@ v12.5.3 - 2026-10-26
 
 v12.5.2 - 2026-10-20
 * Added the new interface `ILogHandler` to `ph-base` (package `com.helger.base.log`) as a redirectable message sink with the levels `trace`, `debug`, `info`, `warn` and `error`.
-  It is composed of the new per-level interfaces `ITraceLogger`, `IDebugLogger`, `IInfoLogger`, `IWarnLogger` and `IErrorLogger`. Each of them has the variants `(String)`, `(Supplier)`, `(String, Throwable)` and `(Supplier, Throwable)`, and only the `(String, Throwable)` variant must be implemented.
+  It is composed of the new per-level interfaces `ITraceLogger`, `IDebugLogger`, `IInfoLogger`, `IWarnLogger` and `IErrorLogger`.
+  Each of them has the variants `(String)`, `(Supplier)`, `(String, Throwable)` and `(Supplier, Throwable)`, and only the `(String, Throwable)` variant must be implemented.
   Ready-made implementations are `LoggerLogHandler` (SLF4J `Logger`, the `Supplier` variants are only evaluated if the level is enabled), `NoOpLogHandler` and `ConsumerLogHandler` (a single `Consumer <String>` or `BiConsumer <String, Throwable>`), created via `ILogHandler.createForLogger`, `createNoOp`, `createForConsumer` and `createForBiConsumer`
-* `ConditionalLogger` now implements `ILogHandler`, so it can be used wherever an `ILogHandler` is expected. It gained the `(String)` and `(String, Throwable)` variants for `trace` and `debug`
-* Deprecated `IConditionalLogger` - use `ILogHandler` instead. It now extends `ILogHandler` and only keeps the methods taking an `Exception` as deprecated default methods that delegate to the new `Throwable` variants, so this change is source and binary compatible.
+* `ConditionalLogger` now implements `ILogHandler`, so it can be used wherever an `ILogHandler` is expected.
+  It gained the `(String)` and `(String, Throwable)` variants for `trace` and `debug`
+* Deprecated `IConditionalLogger` - use `ILogHandler` instead.
+  It now extends `ILogHandler` and only keeps the methods taking an `Exception` as deprecated default methods that delegate to the new `Throwable` variants, so this change is source and binary compatible.
   Passing an `Exception` to a `ConditionalLogger` or `IConditionalLogger` now creates a deprecation warning - cast it to `Throwable` or switch to `ILogHandler` to get rid of it
 * Added `ErrorListLogHandler` to `ph-diagnostics` (package `com.helger.diagnostics.log`), which collects the messages of an `ILogHandler` in an `ErrorList`
 
@@ -182,34 +199,51 @@ v12.5.0 - 2026-09-21
   A blocked resource is therefore now resolved to an empty document instead, which cannot be bypassed.
     * **Security fix**: `XMLTransformerFactory.createTransformerFactory (ErrorListener, URIResolver)` now applies `makeTransformerFactorySecure()` to the returned factory.
       Previously only the internal `getDefaultTransformerFactory()` instance was secured, so a factory created through the public method combined with a `URIResolver` that blocked a remote scheme still let XSLTC fetch that URL itself - the remote content ended up in the transformation result (SSRF via `document()`, `xsl:import` and `xsl:include`).
-    * **Incompatible change**: `XMLFactory.defaultCustomizeTransformerFactory (TransformerFactory)` now enables `FEATURE_SECURE_PROCESSING`, which was prepared but disabled in the code before. It is the only setting that stops the fetch described above, and it therefore also affects `XMLFactory.createDefaultTransformerFactory ()`.
+    * **Incompatible change**: `XMLFactory.defaultCustomizeTransformerFactory (TransformerFactory)` now enables `FEATURE_SECURE_PROCESSING`, which was prepared but disabled in the code before.
+      It is the only setting that stops the fetch described above, and it therefore also affects `XMLFactory.createDefaultTransformerFactory ()`.
       An `xsl:import`/`xsl:include` that is resolved by a `URIResolver` - as `DefaultTransformURIResolver` does for all class path and `file` based resources - keeps working unchanged.
       A stylesheet that relies on the XSLT processor resolving an include on its own now fails; either install a resolver, or call `XMLTransformerFactory.makeTransformerFactorySecure (aFactory, "file")` to allow that scheme explicitly.
     * `DefaultTransformURIResolver` returns an empty `DOMSource` instead of `null` for a resource whose URL scheme is not allowed, so that `document()` evaluates to an empty node set and the wrapped `URIResolver` is not consulted for a blocked resource either.
-    * `SimpleLSResourceResolver` returns an `LSInput` with an empty byte stream instead of `null` for a blocked resource. Note that an `LSInput` carrying only an empty *string data* is not sufficient - Xerces treats it like "no content at all" and opens the system ID anyway.
-    * `DefaultEntityResolver` now performs the same URL scheme check as the other two resolvers, using the new methods `setAllowedRemoteSchemes(String...)` and `getAllAllowedRemoteSchemes()`. A blocked entity resolves to an empty document. Previously this resolver resolved every system ID without restriction, which was documented as a security warning only.
+    * `SimpleLSResourceResolver` returns an `LSInput` with an empty byte stream instead of `null` for a blocked resource.
+      Note that an `LSInput` carrying only an empty *string data* is not sufficient - Xerces treats it like "no content at all" and opens the system ID anyway.
+    * `DefaultEntityResolver` now performs the same URL scheme check as the other two resolvers, using the new methods `setAllowedRemoteSchemes(String...)` and `getAllAllowedRemoteSchemes()`.
+      A blocked entity resolves to an empty document.
+      Previously this resolver resolved every system ID without restriction, which was documented as a security warning only.
     * Added `XMLSchemaValidationHelper.makeValidatorSecure (Validator, String...)` that denies the external DTD and schema access of a single `Validator`.
       This is needed because the JAXP contract of `SchemaFactory.setResourceResolver()` explicitly states that neither the resolver nor the properties of a `SchemaFactory` are inherited by the `Schema`, `Validator` and `ValidatorHandler` objects it creates - so a `Validator` obtained from an unsecured `SchemaFactory` read the external DTD of the instance document.
       It is now applied by `XMLSchemaValidationHelper.validate (...)` and by `SchemaCache.getValidatorFromSchema (Schema)`, the latter additionally propagating the `LSResourceResolver` of its `SchemaFactory` onto the `Validator`.
       Note that `XMLSchemaValidationHelper.validate (...)` reports a blocked external entity as an `IllegalArgumentException` and not in the error list, because that is how it handles all fatal parsing errors.
     * Added a secure StAX factory, which `ph-xml` was missing completely: `XMLFactory.createDefaultXMLInputFactory ()` and `XMLFactory.defaultCustomizeXMLInputFactory (XMLInputFactory)` disable `supportDTD` and `isSupportingExternalEntities` and install the new `com.helger.xml.stax.EmptyXMLResolver` as a non-bypassable floor, for implementations that ignore `supportDTD`.
       Contrary to all other XML APIs, StAX defines no `FEATURE_SECURE_PROCESSING` counterpart, so the limits on the internal entity expansion remain the ones of the implementation (see `XMLSystemProperties` for the JDK ones).
-* Added `IPagingSpec.get(StartIndex|MaxCount)AsInt` overloads for all consumers bound to int range.    
-* **Incompatible change**: `CompareHelper.compareTrueBeforeFalse (boolean, boolean)` and `compareFalseBeforeTrue (boolean, boolean)` did the exact opposite of what their names say - `compareTrueBeforeFalse` sorted `false` first and vice versa. Both now match their names (the Javadoc of `compareFalseBeforeTrue` was wrong as well and now reads "false before true").
-  The only affected caller inside ph-commons is `MutableBoolean.compareTo (MutableBoolean)`, which now sorts `false` before `true`, consistent with `Boolean.compareTo`. Code that sorted booleans with either method gets the reverse order than before.
-* **Bugfix**: `ThreadDescriptorList.getAsString ()` and `getAsMicroNode ()` threw a `NullPointerException` for every `Thread.State` that had no thread, because the internal state map only contained the states that actually occurred. Both methods are now safe, and a thread that died in the meantime (and therefore has no state anymore) no longer causes a `NullPointerException` either.
+* Added `IPagingSpec.get(StartIndex|MaxCount)AsInt` overloads for all consumers bound to int range.   
+* **Incompatible change**: `CompareHelper.compareTrueBeforeFalse (boolean, boolean)` and `compareFalseBeforeTrue (boolean, boolean)` did the exact opposite of what their names say - `compareTrueBeforeFalse` sorted `false` first and vice versa.
+  Both now match their names (the Javadoc of `compareFalseBeforeTrue` was wrong as well and now reads "false before true").
+  The only affected caller inside ph-commons is `MutableBoolean.compareTo (MutableBoolean)`, which now sorts `false` before `true`, consistent with `Boolean.compareTo`.
+  Code that sorted booleans with either method gets the reverse order than before.
+* **Bugfix**: `ThreadDescriptorList.getAsString ()` and `getAsMicroNode ()` threw a `NullPointerException` for every `Thread.State` that had no thread, because the internal state map only contained the states that actually occurred.
+  Both methods are now safe, and a thread that died in the meantime (and therefore has no state anymore) no longer causes a `NullPointerException` either.
 * **Incompatible change**: `ICommonsOrderedSet` and `ICommonsSortedSet` (and therefore `ICommonsNavigableSet`) replaced the no-argument `getFirst ()` and `getLast ()` with `getFirstOrNull ()` and `getLastOrNull ()` - the same change `ICommonsList` received in v11.1.5.
   The old no-argument methods were dead code since Java 21: `SequencedCollection.getFirst ()`/`getLast ()` of the implementation classes (`ArrayList`, `LinkedHashSet`, `TreeSet`, ...) shadow any interface default method of the same name, so the documented `@Nullable` contract never applied and an empty collection threw a `NoSuchElementException` instead.
   The `getFirst (default)` and `getLast (default)` overloads are unaffected.
-* **Bugfix**: `MimeTypeInfo.getPrimaryGlob ()` and `getPrimaryExtension (WithSource) ()` are documented as `@Nullable` but threw a `NoSuchElementException` for an info without globs resp. extensions, for the reason above. They now return `null` as documented.
-* **Bugfix**: `ArrayIteratorByte.next ()` ignored the offset, if the iterator was created with `bCopyNeeded == false` - it always started at index 0 of the source array instead of at the provided offset. The copying constructors were not affected, because they copy the requested range.
-* **Bugfix**: `ICommonsSortedMap.copyOfEntrySet ()` always threw a `ClassCastException`, if the map used the natural ordering of the keys, because `Map.Entry` is not `Comparable`. The returned set is now sorted by key in all cases - using the comparator of the map, if present, and the natural ordering of the keys otherwise. Additionally an entry with a `null` value no longer throws a `NullPointerException`, because the entries are copied with `MapEntry` instead of `Map.Entry.copyOf`.
-* **Incompatible change**: `ICommonsSortedMap.copyOfKeySet ()` and `copyOfKeySet (Predicate)` now use the comparator of the map, so that the copy has the same ordering as the map. Previously the copy always used the natural ordering of the keys, and a map with non-`Comparable` keys and a custom comparator could not be copied at all.
-* **Incompatible change**: `equals` of `WrappedCollection`, `WrappedList` and `WrappedSet` now unwraps the passed object, if it is one of these facades, so that two facades around equal collections are equal. Previously the wrapped collection was compared with the *facade*, so e.g. two `WrappedCollection` objects around equal `ArrayList`s were never equal, because `AbstractList.equals` rejects a non-`List` argument. A facade is still equal to the collection it wraps.
+* **Bugfix**: `MimeTypeInfo.getPrimaryGlob ()` and `getPrimaryExtension (WithSource) ()` are documented as `@Nullable` but threw a `NoSuchElementException` for an info without globs resp. extensions, for the reason above.
+  They now return `null` as documented.
+* **Bugfix**: `ArrayIteratorByte.next ()` ignored the offset, if the iterator was created with `bCopyNeeded == false` - it always started at index 0 of the source array instead of at the provided offset.
+  The copying constructors were not affected, because they copy the requested range.
+* **Bugfix**: `ICommonsSortedMap.copyOfEntrySet ()` always threw a `ClassCastException`, if the map used the natural ordering of the keys, because `Map.Entry` is not `Comparable`.
+  The returned set is now sorted by key in all cases - using the comparator of the map, if present, and the natural ordering of the keys otherwise.
+  Additionally an entry with a `null` value no longer throws a `NullPointerException`, because the entries are copied with `MapEntry` instead of `Map.Entry.copyOf`.
+* **Incompatible change**: `ICommonsSortedMap.copyOfKeySet ()` and `copyOfKeySet (Predicate)` now use the comparator of the map, so that the copy has the same ordering as the map.
+  Previously the copy always used the natural ordering of the keys, and a map with non-`Comparable` keys and a custom comparator could not be copied at all.
+* **Incompatible change**: `equals` of `WrappedCollection`, `WrappedList` and `WrappedSet` now unwraps the passed object, if it is one of these facades, so that two facades around equal collections are equal.
+  Previously the wrapped collection was compared with the *facade*, so e.g. two `WrappedCollection` objects around equal `ArrayList`s were never equal, because `AbstractList.equals` rejects a non-`List` argument.
+  A facade is still equal to the collection it wraps.
 * The `coverage` profile now enforces a minimum JaCoCo instruction coverage per module via `jacoco:check` - 80% for all modules, 90% for `ph-base` (configurable via the `jacoco.check.minimum` property)
 * Extended the unit tests of `ph-base`, `ph-bc`, `ph-collection`, `ph-commons`, `ph-config`, `ph-dao`, `ph-datetime`, `ph-diagnostics`, `ph-graph`, `ph-http`, `ph-io`, `ph-jaxb`, `ph-jaxb-adapter`, `ph-json`, `ph-scopes`, `ph-security`, `ph-settings`, `ph-text`, `ph-tree`, `ph-typeconvert`, `ph-url`, `ph-wsclient` and `ph-xml` to reach the new minimum code coverage.
-* All field names passed to the `ToStringGenerator` `append*` methods now start with an uppercase character, so that the `toString ()` output is consistent across all classes. This only changes the text of the `toString ()` results, which is not part of the API contract.
-* Extended the `ValueEnforcer` based parameter validation of the public API of `ph-config`, `ph-config-json`, `ph-json` and `ph-xml`. Methods that so far relied on an incidental `NullPointerException`, an `ArrayIndexOutOfBoundsException` or on no check at all now fail fast with a named message. Parser and serializer callbacks that are only invoked by a parser (e.g. the `IJsonParserHandler` implementations, `MicroSAXHandler` and the per-character helpers of `XMLCharHelper`) were deliberately left unchecked.
+* All field names passed to the `ToStringGenerator` `append*` methods now start with an uppercase character, so that the `toString ()` output is consistent across all classes.
+  This only changes the text of the `toString ()` results, which is not part of the API contract.
+* Extended the `ValueEnforcer` based parameter validation of the public API of `ph-config`, `ph-config-json`, `ph-json` and `ph-xml`.
+  Methods that so far relied on an incidental `NullPointerException`, an `ArrayIndexOutOfBoundsException` or on no check at all now fail fast with a named message.
+  Parser and serializer callbacks that are only invoked by a parser (e.g. the `IJsonParserHandler` implementations, `MicroSAXHandler` and the per-character helpers of `XMLCharHelper`) were deliberately left unchecked.
   * **Incompatible change**: `XMLHelper.getPathToNode (Node[, String])` and `getPathToNode2 (Node[, String])` now throw a `NullPointerException` instead of an `IllegalStateException` for a `null` node or a `null` separator.
   * **Incompatible change**: `AbstractMicroNode.internalSetParentNode (AbstractMicroNodeWithChildren)` now throws a `NullPointerException` instead of a `MicroException` for a `null` parent node.
   * `XPathHelper.createNewXPathExpression (XPath, String)` now enforces the documented `@Nonempty` contract of the XPath expression instead of only checking for `null`.
@@ -223,7 +257,8 @@ v12.4.0 - 2026-08-30
   RFC 5280 requires certificate extensions to be DER encoded, so such certificates are now rejected instead of guessed.
 * The revocation check no longer lets a failure to decode the "CRL Distribution Points" extension escape from `RevocationCheckBuilder.build ()`.
   It is now handled like a failed CRL download, so the result is `ERevoked.UNKNOWN` ("the revocation status cannot be determined") instead of an exception.
-* Added the constant `CHttpHeader.REPORTING_ENDPOINTS` for the `Reporting-Endpoints` HTTP response header of the Reporting API. It declares the named endpoints that the CSP `report-to` directive (see `CSPDirective.createReportTo (String)`) refers to.
+* Added the constant `CHttpHeader.REPORTING_ENDPOINTS` for the `Reporting-Endpoints` HTTP response header of the Reporting API.
+  It declares the named endpoints that the CSP `report-to` directive (see `CSPDirective.createReportTo (String)`) refers to.
 * Added a builder for the `Permissions-Policy` HTTP response header in the new package `com.helger.http.permissionspolicy`, modelled after the existing CSP builder.
   `PermissionsPolicy` collects an arbitrary number of `PermissionsPolicyDirective` objects and `PermissionsPolicy.getAsString ()` emits them comma separated, ready to be used as the value of `CHttpHeader.PERMISSIONS_POLICY`.
   `PermissionsPolicyAllowList` builds the allow list of a single directive - the wildcard `*` via `setAll ()`, the empty list `()` that disables a feature everywhere, `self`, `src` and quoted origins via `addOrigin (String)`; the shorthands `createNone ()`, `createAll ()` and `createSelf ()` cover the most common cases.
@@ -233,7 +268,8 @@ v12.4.0 - 2026-08-30
   `SortField` is a single logical field name plus an `ESortOrder`, `IPagingSpec`/`PagingSpec` combine a 0-based start index, a maximum count (both of type `long`; all count values &lt; 0 mean "no limit") and an ordered list of `SortField` objects.
   The intention is that a query API takes a single `IPagingSpec` parameter, so that it does not need to be extended whenever another paging or sorting aspect is needed.
   Deliberately no assumption is made about the underlying data store - the mapping of a field name onto a database column, a document field or a `Comparator` is up to the caller.
-  `PagingHelper.getPage (...)` applies a specification onto an in-memory collection, as the fallback for all data stores that cannot do it natively. It never modifies the source collection.
+  `PagingHelper.getPage (...)` applies a specification onto an in-memory collection, as the fallback for all data stores that cannot do it natively.
+  It never modifies the source collection.
 * Added the new method `AbstractMapBasedWALDAO.getAllPaged (Predicate, boolean, IPagingSpec, Comparator)` that applies a paging specification onto the contained items, as the in-memory implementation of a paged query.
 
 v12.3.5 - 2026-08-12
@@ -245,7 +281,8 @@ v12.3.5 - 2026-08-12
 * Added the new overload `HasInputStream.create (byte [], int, int)` to create a multi-read `IHasInputStream` on a part of a byte array, without having to copy it first.
 * Fixed XML writing to no longer lose the namespace of an attribute whose namespace URI is identical to the default namespace URI that is currently in scope.
   Such an attribute was written without a namespace prefix and therefore silently ended up in no namespace at all, because the default namespace never applies to attribute names (see https://www.w3.org/TR/xml-names/#defaulting).
-  A namespaced attribute now always gets a non-empty namespace prefix. This affects `XMLWriter`/`XMLSerializer` as well as `MicroWriter`/`MicroSerializer`.
+  A namespaced attribute now always gets a non-empty namespace prefix.
+  This affects `XMLWriter`/`XMLSerializer` as well as `MicroWriter`/`MicroSerializer`.
 * Fixed XML writing of elements without a namespace that are nested inside a default namespace.
   Previously the invalid namespace declaration `xmlns:ns0=""` was created - a namespace prefix can never be bound to the empty namespace URI - so that the created XML could not be parsed again.
   The default namespace is now correctly undeclared using `xmlns=""` instead.
@@ -260,7 +297,8 @@ v12.3.4 - 2026-08-04
   `QUERY` is idempotent (`isIdempodent ()`) and carries a payload in the request body (`isPayloadInBody ()`).
 * Added new constants in `CHttpHeader` for `X-Forwarded-*`
 * `ConfigWithFallback` no longer logs a "please rename" warning for outdated configuration keys that were resolved from a system property or an environment variable, as these sources usually cannot be renamed as easily as e.g. a configuration file.
-* Added iteration to the cache API. The new method `ICache.iterateCacheKey (Consumer)` invokes the provided consumer for each non-expired cache key, and `ICache.iterateCache (BiConsumer)` does the same for each non-expired key and value combination.
+* Added iteration to the cache API.
+  The new method `ICache.iterateCacheKey (Consumer)` invokes the provided consumer for each non-expired cache key, and `ICache.iterateCache (BiConsumer)` does the same for each non-expired key and value combination.
   Both are implemented in `AbstractMapBasedCache` (and therefore in `ManualCache`) as well as in `ProviderCache` and `Cache`.
   Cache implementations that map the cache key to a different storage key (`MappedKeyManualCache`, `MappedKeyProviderCache` and `MappedCache`) throw an `UnsupportedOperationException`, because they don't retain the original keys - `MappedKeyManualCache.iterateStorageCacheKey (Consumer)` and `MappedKeyManualCache.iterateStorageCache (BiConsumer)` were added to iterate the storage keys instead.
   Note: this is a breaking change for classes implementing `ICache` outside of ph-commons.
@@ -270,9 +308,11 @@ v12.3.4 - 2026-08-04
 
 v12.3.3 - 2026-07-15
 * Updated to BouncyCastle 1.85 (fixing a myriad of CVEs)
-* JSON writing now escapes all control characters (`U+0000`-`U+001F`) as `\u00XX` per RFC 8259. Previously control characters like `0x01` were written raw, producing output that strict JSON parsers reject.
+* JSON writing now escapes all control characters (`U+0000`-`U+001F`) as `\u00XX` per RFC 8259.
+  Previously control characters like `0x01` were written raw, producing output that strict JSON parsers reject.
 * parsing a JSON number with a huge positive exponent like `1e999999999` no longer lets an `ArithmeticException` escape the parser; it is now a regular, recoverable parse error.
-* added the new parser setting `maxExponent` (default `100000`, aligned with Jackson's `MAX_BIGINT_SCALE_MAGNITUDE`) that limits the absolute value of a numeric exponent, to bound the memory a single number token can force to be allocated. Configurable via `JsonReader.builder ().maxExponent (int)`.
+* added the new parser setting `maxExponent` (default `100000`, aligned with Jackson's `MAX_BIGINT_SCALE_MAGNITUDE`) that limits the absolute value of a numeric exponent, to bound the memory a single number token can force to be allocated.
+  Configurable via `JsonReader.builder ().maxExponent (int)`.
 * `JsonEscapeHelper.jsonUnescape` now throws a documented `IllegalArgumentException` for malformed input (a trailing escape char or an incomplete `\uXXXX` sequence) instead of an `ArrayIndexOutOfBoundsException` or `StringIndexOutOfBoundsException`.
 * reading a JSON object with a duplicate key now logs a warning (the last value still wins, as before).
 * fixed `JsonStringBuilder.backup (int)` to invalidate the cached String, so `getAsString ()` no longer returns a stale value after a backup.
@@ -281,23 +321,37 @@ v12.3.2 - 2026-07-05
 * Made the soft maps `AbstractSoftMap`, `SoftHashMap` and `SoftLinkedHashMap` thread-safe to avoid weird effects in cache eviction.
   Previously the maps were completely unsynchronized, although none of their operations is truly read-only: `get()` removes garbage collected entries, `size()` drains the internal `ReferenceQueue`, and `SoftLinkedHashMap` uses access order, so every read reorders the internal linked list.
   Concurrent `get()` calls (e.g. by multiple threads holding only a shared read lock, as in the `ph-cache` module) could therefore corrupt the internal map - for `SoftLinkedHashMap` typically by creating a cycle in the internal doubly linked list, so that a later iteration (like `evictExpired()`) never terminated while holding the cache write lock, blocking all other cache access.
-    * All map operations are now internally synchronized. Note that even seemingly read-only operations like `get()` and `size()` acquire the internal write lock, for the reasons outlined above.
+    * All map operations are now internally synchronized.
+      Note that even seemingly read-only operations like `get()` and `size()` acquire the internal write lock, for the reasons outlined above.
     * Iterators and the collection views (`entrySet()`, `keySet()`, `values()`) remain unsynchronized - as with `Collections.synchronizedMap()` the caller must ensure that the map is not modified concurrently while iterating.
-    * `containsKey()` is now O(1) and consistent with `get()`: entries whose value was garbage collected count as "not contained". The same applies to the new `containsValue()` implementation.
-    * Fixed `entrySet().contains()` and `entrySet().remove()` which always returned `false` because they compared the internal `SoftValue` wrappers by identity. Additionally each such call registered a temporary `SoftValue` with the internal `ReferenceQueue`, which could silently remove a live map entry once the probe value was garbage collected.
-    * `entrySet().add()` and `addAll()` now throw an explicit `UnsupportedOperationException`, in line with the `Map.entrySet()` contract. They never worked before either - the JDK entry set already rejected the addition.
+    * `containsKey()` is now O(1) and consistent with `get()`: entries whose value was garbage collected count as "not contained".
+      The same applies to the new `containsValue()` implementation.
+    * Fixed `entrySet().contains()` and `entrySet().remove()` which always returned `false` because they compared the internal `SoftValue` wrappers by identity.
+      Additionally each such call registered a temporary `SoftValue` with the internal `ReferenceQueue`, which could silently remove a live map entry once the probe value was garbage collected.
+    * `entrySet().add()` and `addAll()` now throw an explicit `UnsupportedOperationException`, in line with the `Map.entrySet()` contract.
+      They never worked before either - the JDK entry set already rejected the addition.
     * The callbacks `AbstractSoftMap.onEntryRemoved()` and `SoftLinkedHashMap.onRemoveEldestEntry()` are now invoked while the internal write lock is held.
-* `AbstractMapBasedCache.evictExpired()` no longer throws a `NullPointerException` when a cached value was garbage collected from the internal soft map but the stale entry was not yet cleaned up. Such stale entries are now dropped during the sweep, but are deliberately not counted as expired (neither in the return value nor in the `$expired` statistics counter).
-* The map returned by `AbstractMapBasedCache.createCache()` MUST be thread-safe, because it may be accessed by multiple threads concurrently holding only the cache's read lock. The default soft maps fulfill this requirement; custom overrides need to be checked.
+* `AbstractMapBasedCache.evictExpired()` no longer throws a `NullPointerException` when a cached value was garbage collected from the internal soft map but the stale entry was not yet cleaned up.
+  Such stale entries are now dropped during the sweep, but are deliberately not counted as expired (neither in the return value nor in the `$expired` statistics counter).
+* The map returned by `AbstractMapBasedCache.createCache()` MUST be thread-safe, because it may be accessed by multiple threads concurrently holding only the cache's read lock.
+  The default soft maps fulfill this requirement; custom overrides need to be checked.
 * Security by default in the external XML resource resolvers: remote URL schemes are no longer resolved unless explicitly allowed, to prevent Server Side Request Forgery (SSRF).
   Class path and file based resolution is unaffected, so setups where all XML Schemas and XSLT documents reside locally (the common case) keep working without any change.
-    * Added the new helper class `com.helger.xml.XMLResourceSchemeHelper` that decides whether a resolved resource may be accessed, based on its URL scheme. The schemes `http`, `https`, `ftp` and `ftps` are considered remote network schemes and are blocked by default; local schemes (`file`, `jar`, `classpath`, OSGi `bundle`, ...) and non-URL based resources are always considered safe.
-    * `SimpleLSResourceResolver` now blocks resolved resources with a remote URL scheme by default, preventing SSRF via XML Schema `xs:import`/`xs:include` or external entities. Use the new method `setAllowedRemoteSchemes(String...)` (plus `getAllAllowedRemoteSchemes()`) to explicitly allow specific remote schemes. A blocked resolution is logged as a warning and returns `null`, so the parser applies its own (restricted) default resolution.
-    * `DefaultTransformURIResolver` applies the same check to prevent SSRF via XSLT `document()`, `xsl:import` or `xsl:include`, with the same new `setAllowedRemoteSchemes(String...)`/`getAllAllowedRemoteSchemes()` methods. The scheme is checked before `exists()` is called, because `exists()` may already open a remote connection.
-    * `XMLTransformerFactory.makeTransformerFactorySecure()` now always sets the `ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET` attributes - previously they were left untouched when no allowed scheme was provided. Providing no scheme now denies all external DTD and stylesheet access. `TransformerFactory` implementations that don't support these attributes no longer fail - the `IllegalArgumentException` is caught and logged as a warning instead.
-    * Added a security warning to the Javadoc of `DefaultEntityResolver`: it resolves the passed system ID without restrictions and must not be installed when parsing untrusted XML. With the default (secure) parser configuration of `XMLFactory`, DOCTYPE declarations and external entities are disallowed, so this resolver is not invoked for external entities.
+    * Added the new helper class `com.helger.xml.XMLResourceSchemeHelper` that decides whether a resolved resource may be accessed, based on its URL scheme.
+      The schemes `http`, `https`, `ftp` and `ftps` are considered remote network schemes and are blocked by default; local schemes (`file`, `jar`, `classpath`, OSGi `bundle`, ...) and non-URL based resources are always considered safe.
+    * `SimpleLSResourceResolver` now blocks resolved resources with a remote URL scheme by default, preventing SSRF via XML Schema `xs:import`/`xs:include` or external entities.
+      Use the new method `setAllowedRemoteSchemes(String...)` (plus `getAllAllowedRemoteSchemes()`) to explicitly allow specific remote schemes.
+      A blocked resolution is logged as a warning and returns `null`, so the parser applies its own (restricted) default resolution.
+    * `DefaultTransformURIResolver` applies the same check to prevent SSRF via XSLT `document()`, `xsl:import` or `xsl:include`, with the same new `setAllowedRemoteSchemes(String...)`/`getAllAllowedRemoteSchemes()` methods.
+      The scheme is checked before `exists()` is called, because `exists()` may already open a remote connection.
+    * `XMLTransformerFactory.makeTransformerFactorySecure()` now always sets the `ACCESS_EXTERNAL_DTD` and `ACCESS_EXTERNAL_STYLESHEET` attributes - previously they were left untouched when no allowed scheme was provided.
+      Providing no scheme now denies all external DTD and stylesheet access.
+      `TransformerFactory` implementations that don't support these attributes no longer fail - the `IllegalArgumentException` is caught and logged as a warning instead.
+    * Added a security warning to the Javadoc of `DefaultEntityResolver`: it resolves the passed system ID without restrictions and must not be installed when parsing untrusted XML.
+      With the default (secure) parser configuration of `XMLFactory`, DOCTYPE declarations and external entities are disallowed, so this resolver is not invoked for external entities.
 * `XMLEmitter.onProcessingInstruction()` now throws an `IllegalArgumentException` if the processing instruction target or data contains the PI end marker `?>`, as that would allow breaking out of the processing instruction (XML injection).
-* Deprecated `PasswordHashCreatorSHA512` - it performs a single, unsalted SHA512 pass and is therefore vulnerable to brute force and rainbow table attacks. Use `PasswordHashCreatorPBKDF2_SHA256_600000_48` or `PasswordHashCreatorBCrypt` for hashing new passwords; the class is kept only to verify password hashes that were created with it in the past.
+* Deprecated `PasswordHashCreatorSHA512` - it performs a single, unsalted SHA512 pass and is therefore vulnerable to brute force and rainbow table attacks.
+  Use `PasswordHashCreatorPBKDF2_SHA256_600000_48` or `PasswordHashCreatorBCrypt` for hashing new passwords; the class is kept only to verify password hashes that were created with it in the past.
 
 v12.3.1 - 2026-07-01
 * Added a builder for `TrustedCAChecker` with a new `synchronizedRevocationCheck` option and deprecated the existing constructors for removal
@@ -311,20 +365,40 @@ v12.3.0 - 2026-06-10
   Each cache may now be configured with a `java.time.Duration` time-to-live; entries past their TTL are treated as a cache miss on the next read, removed under the write lock, and refetched via the value provider.
   A new `cache:<name>$expired` statistics counter tracks the number of expired entries that were dropped (distinct from `$remove` and `$clear`).
   Caches without a TTL behave exactly as before.
-    * New class `com.helger.cache.impl.CacheEntry<V>` — immutable value+expiration holder used as the internal storage type, replacing `Wrapper<V>`. A `null` expiration means "never expires". Provides `ofNoExpiration`, `ofExpirationDateTime` and `ofTimeToLive` factories. Mirrors the shape of `ExpiringObject` but lives in `ph-cache` to avoid a circular dependency on `ph-datetime`.
-    * `MappedCache` gained a new constructor overload that takes a `@Nullable Duration aTimeToLive`. Existing constructors delegate with `null` (no behavior change). New accessors `getTimeToLive()`, `hasTimeToLive()`, `setClockSupplier(Supplier<LocalDateTime>)` and `getClockSupplier()`. The clock supplier defaults to `LocalDateTime.now(ZoneOffset.UTC)` and can be replaced by tests for deterministic expiration assertions.
+    * New class `com.helger.cache.impl.CacheEntry<V>` — immutable value+expiration holder used as the internal storage type, replacing `Wrapper<V>`.
+      A `null` expiration means "never expires".
+      Provides `ofNoExpiration`, `ofExpirationDateTime` and `ofTimeToLive` factories.
+      Mirrors the shape of `ExpiringObject` but lives in `ph-cache` to avoid a circular dependency on `ph-datetime`.
+    * `MappedCache` gained a new constructor overload that takes a `@Nullable Duration aTimeToLive`.
+      Existing constructors delegate with `null` (no behavior change).
+      New accessors `getTimeToLive()`, `hasTimeToLive()`, `setClockSupplier(Supplier<LocalDateTime>)` and `getClockSupplier()`.
+      The clock supplier defaults to `LocalDateTime.now(ZoneOffset.UTC)` and can be replaced by tests for deterministic expiration assertions.
     * `Cache` gained a corresponding constructor overload accepting a `@Nullable Duration aTimeToLive`.
-    * Common configuration (`name`, `maxSize`, `allowNullValues`, `expireAfterWrite(Duration)`, `evictionInterval(Duration)`, `clockSupplier(Supplier<LocalDateTime>)`) was lifted into the new package-private base class `com.helger.cache.impl.CacheBuilderBase` (extending `IGenericImplTrait`). `CacheBuilder` (for `Cache`), the new `ProviderCacheBuilder` (for `ProviderCache`) and the new `ManualCacheBuilder` (for `ManualCache`) all extend this base and only contribute their type-specific bits (e.g. `valueProvider(Function)` for the provider-driven variants). Each `build()` rejects configurations where an eviction interval is set without a positive TTL (there would be nothing to evict). Zero or negative durations are treated as "disabled".
-    * `ManualCache.builder()` was added and returns a `ManualCacheBuilder`. `ProviderCache.builder()` now returns a `ProviderCacheBuilder` (previously a generic `CacheBuilder`). The previously available `CacheBuilder.buildManualCache()` and `CacheBuilder.buildProviderCache()` convenience methods were removed in favor of the dedicated builders; callers should switch to `ManualCache.builder()` / `ProviderCache.builder()` (or to `new ManualCacheBuilder<>()` / `new ProviderCacheBuilder<>()` directly).
-    * Added `IMutableCache.evictExpired()` returning the number of removed expired entries. For caches without a TTL this is a no-op returning `0`.
-    * `CRLCache` was migrated off `ExpiringObject<CRL>` and now stores `CRL` directly in a `ManualCache<String, CRL>` configured with the caching duration. The half-duration fallback ("re-fetch failed, keep the previous CRL for `cachingDuration/2`") is now expressed via the new `putInCache(K, V, Duration)` overload. Public API of `CRLCache` is unchanged.
-    * **Breaking change for subclasses of `MappedCache`**: the storage type of the protected methods `getFromCacheNoStats(...)`, `getFromCacheNoStatsNotLocked(...)`, `putInCacheNotLocked(...)` and `createCache()` changed from `Wrapper<VALUETYPE>` to `CacheEntry<VALUETYPE>`. External subclasses need to recompile against the new signatures. The public `IMutableCache` / `Cache` / `CacheBuilder` API stays source-compatible.
+    * Common configuration (`name`, `maxSize`, `allowNullValues`, `expireAfterWrite(Duration)`, `evictionInterval(Duration)`, `clockSupplier(Supplier<LocalDateTime>)`) was lifted into the new package-private base class `com.helger.cache.impl.CacheBuilderBase` (extending `IGenericImplTrait`).
+      `CacheBuilder` (for `Cache`), the new `ProviderCacheBuilder` (for `ProviderCache`) and the new `ManualCacheBuilder` (for `ManualCache`) all extend this base and only contribute their type-specific bits (e.g. `valueProvider(Function)` for the provider-driven variants).
+      Each `build()` rejects configurations where an eviction interval is set without a positive TTL (there would be nothing to evict).
+      Zero or negative durations are treated as "disabled".
+    * `ManualCache.builder()` was added and returns a `ManualCacheBuilder`.
+      `ProviderCache.builder()` now returns a `ProviderCacheBuilder` (previously a generic `CacheBuilder`).
+      The previously available `CacheBuilder.buildManualCache()` and `CacheBuilder.buildProviderCache()` convenience methods were removed in favor of the dedicated builders; callers should switch to `ManualCache.builder()` / `ProviderCache.builder()` (or to `new ManualCacheBuilder<>()` / `new ProviderCacheBuilder<>()` directly).
+    * Added `IMutableCache.evictExpired()` returning the number of removed expired entries.
+      For caches without a TTL this is a no-op returning `0`.
+    * `CRLCache` was migrated off `ExpiringObject<CRL>` and now stores `CRL` directly in a `ManualCache<String, CRL>` configured with the caching duration.
+      The half-duration fallback ("re-fetch failed, keep the previous CRL for `cachingDuration/2`") is now expressed via the new `putInCache(K, V, Duration)` overload.
+      Public API of `CRLCache` is unchanged.
+    * **Breaking change for subclasses of `MappedCache`**: the storage type of the protected methods `getFromCacheNoStats(...)`, `getFromCacheNoStatsNotLocked(...)`, `putInCacheNotLocked(...)` and `createCache()` changed from `Wrapper<VALUETYPE>` to `CacheEntry<VALUETYPE>`.
+      External subclasses need to recompile against the new signatures.
+      The public `IMutableCache` / `Cache` / `CacheBuilder` API stays source-compatible.
 * `CertificateRevocationCheckerDefaults` gained `freezeDefaults()` and `isDefaultsFrozen()`.
   After `freezeDefaults()` is called, every setter on the class (`setDefaultCRLCache`, `setRevocationCheckMode`, `setExceptionHdl`, `setSoftFailExceptionHdl`, `setAllowSoftFail`, `setExecuteInSynchronizedBlock`, `setCacheRevocationCheckResults`) throws `IllegalStateException`.
   This is a defence-in-depth trust-boundary harden: applications can call `freezeDefaults()` once during startup, after all legitimate configuration, to refuse any later (possibly malicious or accidental) attempt to swap the process-wide CRL cache or alter the revocation defaults.
   The freeze is irreversible by design.
   Note: this protects the *defaults* registry; it does not freeze a `CRLCache` instance whose reference is already shared - the new Javadoc on `CRLCache.setCRLOfURL(String, CRL)` explicitly calls out that method as a privileged API.
-    * Added the singleton `com.helger.cache.eviction.CacheEvictionScheduler` providing opt-in shared background eviction. One process-wide daemon thread (`ph-cache-evictor-%d`) serves all registered caches; the underlying `ScheduledExecutorService` is started lazily on the first `register(IMutableCache, Duration)` call and shut down automatically when the last cache is unregistered. Per-cache intervals are supported. A failing `evictExpired()` of one cache is caught and logged so it cannot stop the other caches. `CacheCleanUpRegistrarSPI` now also calls `CacheEvictionScheduler.shutdown()` during library cleanup.
+    * Added the singleton `com.helger.cache.eviction.CacheEvictionScheduler` providing opt-in shared background eviction.
+      One process-wide daemon thread (`ph-cache-evictor-%d`) serves all registered caches; the underlying `ScheduledExecutorService` is started lazily on the first `register(IMutableCache, Duration)` call and shut down automatically when the last cache is unregistered.
+      Per-cache intervals are supported.
+      A failing `evictExpired()` of one cache is caught and logged so it cannot stop the other caches.
+      `CacheCleanUpRegistrarSPI` now also calls `CacheEvictionScheduler.shutdown()` during library cleanup.
 * Relaxed `ExpiringObject` to accept a `@Nullable LocalDateTime` expiration in its constructor.
   A `null` expiration means "never expires", which aligns the implementation with the contract already documented on `IExpirable.getExpirationDateTime()`.
   Existing code that passes a non-null expiration continues to work unchanged
@@ -332,38 +406,63 @@ v12.3.0 - 2026-06-10
 
 v12.2.6 - 2026-05-18
 * Updated JAXB to 4.0.8
-* Deprecated `EErrorLevel.SUCCESS` (and `SingleError.builderSuccess()`) - success is not really an error level. Use `INFORMATION` instead. Marked as `forRemoval = true, since = "12.2.6"`.
-* Added new submodule `ph-telemetry` providing a vendor-neutral tracing abstraction. 
+* Deprecated `EErrorLevel.SUCCESS` (and `SingleError.builderSuccess()`) - success is not really an error level.
+  Use `INFORMATION` instead.
+  Marked as `forRemoval = true, since = "12.2.6"`.
+* Added new submodule `ph-telemetry` providing a vendor-neutral tracing abstraction.
   Exposes `Telemetry` (static facade), `ITelemetrySpan`, `ITelemetryTracerSPI` and `ETelemetrySpanKind` under `com.helger.telemetry`.
   Resolves the registered `ITelemetryTracerSPI` via `ServiceLoader` on first use and falls back to a built-in no-op tracer if none is on the classpath, so callers can write tracing code unconditionally.
   Span kinds mirror OpenTelemetry's `SpanKind` so an OTel-backed implementation can translate one-to-one.
   Convenience helpers `Telemetry.withSpan (name, kind, Function)` and `Telemetry.withSpanVoid (name, kind, Consumer)` start a span, record exceptions on it, and end it in a `finally` block.
 
 v12.2.5 - 2026-04-30
-* Added `IConfig.getAsConfigDuration (String)` and `IConfig.getAsConfigDuration (String, Consumer<String>)` for reading configuration values directly as `java.time.Duration`. The optional `Consumer<String>` is invoked once with a descriptive message on parse failure (so it can e.g. be logged); missing or blank values return `null` without invoking it.
-* Added the reusable parser `com.helger.config.value.parser.ConfigDurationParser` accepting human-friendly compound expressions like `5ms`, `2d5m23ms`, or `3d 4h 22m 5s`. Supported units are `ns`, `us`, `ms`, `s`, `m`, `h`, `d`. Each segment may carry its own optional sign (e.g. `5h -10m` = 4h 50m). Whitespace between segments, between sign and number, and between number and unit is permitted but not required. Unit suffixes are matched case-insensitively. Decimal values are not accepted. Inputs longer than `ConfigDurationParser.MAX_VALUE_LENGTH` (100) characters are rejected without further processing to bound the parser's work and mitigate denial-of-service / overflow attacks via overly long configuration values. The parser never throws — failures are reported via the error handler and a `null` return value.
+* Added `IConfig.getAsConfigDuration (String)` and `IConfig.getAsConfigDuration (String, Consumer<String>)` for reading configuration values directly as `java.time.Duration`.
+  The optional `Consumer<String>` is invoked once with a descriptive message on parse failure (so it can e.g. be logged); missing or blank values return `null` without invoking it.
+* Added the reusable parser `com.helger.config.value.parser.ConfigDurationParser` accepting human-friendly compound expressions like `5ms`, `2d5m23ms`, or `3d 4h 22m 5s`.
+  Supported units are `ns`, `us`, `ms`, `s`, `m`, `h`, `d`.
+  Each segment may carry its own optional sign (e.g. `5h -10m` = 4h 50m).
+  Whitespace between segments, between sign and number, and between number and unit is permitted but not required.
+  Unit suffixes are matched case-insensitively.
+  Decimal values are not accepted.
+  Inputs longer than `ConfigDurationParser.MAX_VALUE_LENGTH` (100) characters are rejected without further processing to bound the parser's work and mitigate denial-of-service / overflow attacks via overly long configuration values.
+  The parser never throws — failures are reported via the error handler and a `null` return value.
 
 v12.2.4 - 2026-04-29
 * Added new entries to `EMessageDigestAlgorithm` for the message digest algorithms guaranteed to be available on every Java 17+ runtime via the SUN provider: `SHA_512_224` (`SHA-512/224`), `SHA_512_256` (`SHA-512/256`), `SHA3_224` (`SHA3-224`), `SHA3_256` (`SHA3-256`), `SHA3_384` (`SHA3-384`) and `SHA3_512` (`SHA3-512`).
 * Hardened the CRL download path used by `AbstractRevocationCheckBuilder`:
-    * `IURLDownloader.createDefault()` now sets a connect timeout of 10 seconds and a read timeout of 60 seconds. Previously no timeouts were configured, so a slow or unreachable CRL distribution point could block revocation checks indefinitely.
+    * `IURLDownloader.createDefault()` now sets a connect timeout of 10 seconds and a read timeout of 60 seconds.
+      Previously no timeouts were configured, so a slow or unreachable CRL distribution point could block revocation checks indefinitely.
     * Added `IURLDownloader.createDefault(int nConnectTimeoutMS, int nReadTimeoutMS)` to override the defaults, plus the new constants `DEFAULT_CONNECT_TIMEOUT_MS` and `DEFAULT_READ_TIMEOUT_MS`.
-    * Added new class `CRLAllowList` with case-insensitive prefix matching to restrict which CRL distribution point URLs may be downloaded. Mitigates SSRF and unbounded-download risk against attacker-controlled certificates. An empty allow list keeps the legacy behavior of allowing every HTTP(S) URL.
-    * `CRLDownloader` now exposes `allowList()` and consults it before each download. Refused URLs are logged with a warning. Non-HTTP/HTTPS URLs are now also logged with a warning instead of being dropped silently.
-* `AbstractRevocationCheckBuilder.build()` no longer returns `ERevoked.REVOKED` when CRL retrieval fails. Previously a missing CRL (e.g. unreachable distribution point) was indistinguishable from a real revocation, which could wrongly block valid certificates during a CRL endpoint outage. The check now returns the new `ERevoked.UNKNOWN` value instead. The detection covers both directly observable CRL download failures (every distribution point of the certificate returned `null`) and the JDK-level `CertPathValidatorException` with reason `UNDETERMINED_REVOCATION_STATUS`.
+    * Added new class `CRLAllowList` with case-insensitive prefix matching to restrict which CRL distribution point URLs may be downloaded.
+      Mitigates SSRF and unbounded-download risk against attacker-controlled certificates.
+      An empty allow list keeps the legacy behavior of allowing every HTTP(S) URL.
+    * `CRLDownloader` now exposes `allowList()` and consults it before each download.
+      Refused URLs are logged with a warning.
+      Non-HTTP/HTTPS URLs are now also logged with a warning instead of being dropped silently.
+* `AbstractRevocationCheckBuilder.build()` no longer returns `ERevoked.REVOKED` when CRL retrieval fails.
+  Previously a missing CRL (e.g. unreachable distribution point) was indistinguishable from a real revocation, which could wrongly block valid certificates during a CRL endpoint outage.
+  The check now returns the new `ERevoked.UNKNOWN` value instead.
+  The detection covers both directly observable CRL download failures (every distribution point of the certificate returned `null`) and the JDK-level `CertPathValidatorException` with reason `UNDETERMINED_REVOCATION_STATUS`.
 * Added new enum value `ERevoked.UNKNOWN` with `isRevoked()` returning `false` (so existing callers do not start treating unverified certificates as revoked) and a new `isUnknown()` accessor.
 * Added default methods `IRevokedIndicator.isUnknown()` and `IRevokedIndicator.isKnown()` so callers can distinguish "verified not revoked" from "could not be verified".
-* Propagated the `UNKNOWN` revocation state through the higher-level certificate check API. Previously a CRL download failure would silently surface as `ECertificateCheckResult.VALID` when revocation caching was enabled, because the cache only exposed a `boolean isRevoked` view.
+* Propagated the `UNKNOWN` revocation state through the higher-level certificate check API.
+  Previously a CRL download failure would silently surface as `ECertificateCheckResult.VALID` when revocation caching was enabled, because the cache only exposed a `boolean isRevoked` view.
     * Added new enum value `ECertificateCheckResult.REVOCATION_STATUS_UNKNOWN` with `isValid()` returning `false`.
-    * Added new method `RevocationCheckResultCache.getRevocationStatus(X509Certificate)` returning the full `ERevoked` status. The existing `isRevoked(X509Certificate)` is preserved and now delegates to it.
+    * Added new method `RevocationCheckResultCache.getRevocationStatus(X509Certificate)` returning the full `ERevoked` status.
+      The existing `isRevoked(X509Certificate)` is preserved and now delegates to it.
     * `CertificateHelper.checkCertificate` and `TrustedCAChecker.checkCertificate` now return `REVOCATION_STATUS_UNKNOWN` whenever the underlying revocation check could not determine the certificate status.
 
 v12.2.3 - 2026-04-27
-* Fixed a regression from 12.2.0 that configuration properties resolved via `IConfigWithFallback.getAs...OrFallback` did not get their variables replaced. See [phoss-smp#478](https://github.com/phax/phoss-smp/issues/478) - thx @RohiNof
+* Fixed a regression from 12.2.0 that configuration properties resolved via `IConfigWithFallback.getAs...OrFallback` did not get their variables replaced.
+  See [phoss-smp#478](https://github.com/phax/phoss-smp/issues/478) - thx @RohiNof
 
 v12.2.2 - 2026-04-26
-* Added new setting `XMLWriterSettings.setUseExistingNamespaceDeclarations(boolean)` to preserve existing `xmlns:` attributes from the DOM as-is during serialization instead of filtering and rebuilding them via the namespace stack. This is important for documents like XSLT where namespace prefixes are referenced inside attribute values (e.g. `xs:boolean`, `u:gln`) and would otherwise be silently dropped. Default is `false` (backwards compatible). Supported by both `XMLWriter` (W3C DOM) and `MicroWriter` (Micro DOM).
-* Added new `IMicroReaderSettings` accepting `boolean bSaveNamespaceDeclarations` to preserve `xmlns:` attributes as regular attributes on `IMicroElement` during SAX parsing. Use in combination with `XMLWriterSettings.setUseExistingNamespaceDeclarations(true)` for round-trip fidelity of namespace declarations.
+* Added new setting `XMLWriterSettings.setUseExistingNamespaceDeclarations(boolean)` to preserve existing `xmlns:` attributes from the DOM as-is during serialization instead of filtering and rebuilding them via the namespace stack.
+  This is important for documents like XSLT where namespace prefixes are referenced inside attribute values (e.g. `xs:boolean`, `u:gln`) and would otherwise be silently dropped.
+  Default is `false` (backwards compatible).
+  Supported by both `XMLWriter` (W3C DOM) and `MicroWriter` (Micro DOM).
+* Added new `IMicroReaderSettings` accepting `boolean bSaveNamespaceDeclarations` to preserve `xmlns:` attributes as regular attributes on `IMicroElement` during SAX parsing.
+  Use in combination with `XMLWriterSettings.setUseExistingNamespaceDeclarations(true)` for round-trip fidelity of namespace declarations.
 * Added new method `MicroSAXHandler.setSaveNamespaceDeclarations(boolean)` to control whether namespace declarations are stored as attributes during SAX parsing.
 * Removed OSGI bundling
 
@@ -397,7 +496,8 @@ v12.2.0 - 2026-04-19
 
 v12.1.5 - 2026-03-16
 * Deprecated `IToBooleanFunction` in favour of `Predicate`
-* Added new method `ConfigFactory.addProfilePropertiesSources` which enables the loading of properties using the Spring profile pattern. See [#40](https://github.com/phax/ph-commons/issues/40)
+* Added new method `ConfigFactory.addProfilePropertiesSources` which enables the loading of properties using the Spring profile pattern.
+  See [#40](https://github.com/phax/ph-commons/issues/40)
 * Added new constant `DoNothingJsonParserHandler.INSTANCE`
 * Added new overload `Wrapper.get(Predicate)`
 * Updated `ph-http` constants to align with RFC 9110 (HTTP Semantics, 2022) and related specs:
@@ -443,8 +543,12 @@ v12.1.1 - 2025-12-16
 * Added new class `CertificateDecodeHelper` to help decode certificates more safely.
 
 v12.1.0 - 2025-11-02
-* Changed from Jakarta Nullable annotations to JSpecify. See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi. Backward incompatible change.
-* Extracted submodule `ph-csv` containing the CSV handling. This also changed the package of the classes from `com.helger.commons.csv` to `com.helger.csv`. Backward incompatible change.
+* Changed from Jakarta Nullable annotations to JSpecify.
+  See [#54](https://github.com/phax/ph-commons/issues/54) - thx @vlsi.
+  Backward incompatible change.
+* Extracted submodule `ph-csv` containing the CSV handling.
+  This also changed the package of the classes from `com.helger.commons.csv` to `com.helger.csv`.
+  Backward incompatible change.
 * `SafeXMLStreamWriter` now correctly honours `XMLWriterSettings.SerializeXMLDeclaration` setting
 
 v12.0.4 - 2025-10-19
@@ -453,7 +557,8 @@ v12.0.4 - 2025-10-19
 v12.0.3 - 2025-10-03
 * Updated to JAXB 4.0.6
 * Added `JDK_25` to enum `EJavaVersion`
-* Fixed bug in `PDTDisplayHelper.getPeriodText` in case where same day but earlier time is used. See https://github.com/phax/phoss-smp/issues/383
+* Fixed bug in `PDTDisplayHelper.getPeriodText` in case where same day but earlier time is used.
+  See https://github.com/phax/phoss-smp/issues/383
 
 v12.0.2 - 2025-09-22
 * Updated to BouncyCastle 1.82
@@ -531,7 +636,8 @@ v12.0.0-rc1 - 2025-08-20
     * Added new interface `IWriteToWriter`
     * Extended `IAppendable` and `HashCodeCalculator` with overloads that take arrays with offset and length
 * Incompatible changes
-    * `EqualsHelper` and `HashCodeGenerator` no longer work based on the SPI based registration. Instead the non-default cases need to be handled manually
+    * `EqualsHelper` and `HashCodeGenerator` no longer work based on the SPI based registration.
+      Instead the non-default cases need to be handled manually
     * By default the global debug mode (`GlobalDebug`) is disabled
     * Extended the `JsonReader` builder to include all the settings directly
     * Extracted all collection related methods from `EqualsHelper` to `CollectionEqualsHelper`
@@ -556,7 +662,8 @@ v11.2.5 - 2025-05-19
 * Fixed a bug in `ConfigWithFallback.getAsCharArrayOrFallback` so that fallbacks were performed in the wrong scenario
 
 v11.2.4 - 2025-05-14
-* Increased maximum string length for IDs created by `GlobalIDFactory`. See [#45](https://github.com/phax/ph-commons/issues/45) - thx @andreasa-winenet
+* Increased maximum string length for IDs created by `GlobalIDFactory`.
+  See [#45](https://github.com/phax/ph-commons/issues/45) - thx @andreasa-winenet
 * Added new class `StringIDFromUUIDFactory` using random UUIDs as String IDs
 
 v11.2.3 - 2025-05-13
@@ -621,20 +728,27 @@ v11.1.7 - 2024-09-10
 * The method `EnvVarHelper.getUnifiedSysEnvName` can now also remove invalid characters on demand 
 
 v11.1.6 - 2024-04-09
-* Updated to BouncyCastle 1.78. This fixes CVE-2024-29857, CVE-2024-30171, CVE-2024-30172 and CVE-2024-301XX. See [PR #43](https://github.com/phax/ph-commons/pull/43) - thx @problemzebra2
+* Updated to BouncyCastle 1.78.
+  This fixes CVE-2024-29857, CVE-2024-30171, CVE-2024-30172 and CVE-2024-301XX.
+  See [PR #43](https://github.com/phax/ph-commons/pull/43) - thx @problemzebra2
 
 v11.1.5 - 2024-03-27
 * Added new interface `IHasSizeLong`
 * Added new interface methods `IHasInputStream.withInputStreamDo` and `IHasInputStream.withBufferedInputStreamDo`
 * Added new interface method `IHasByteArray.isPartialArray`
 * Added build compatibility with Java 21
-* Deprecated method `ICommonsList.getFirst()` in favour of `ICommonsList.getFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-* Deprecated method `ICommonsList.getLast()` in favour of `ICommonsList.getLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-* Deprecated method `ICommonsList.removeFirst()` in favour of `ICommonsList.removeFirstOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
-* Deprecated method `ICommonsList.removeLast()` in favour of `ICommonsList.removeLastOrNull()` because of clash with JDK 21 API extension. See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.getFirst()` in favour of `ICommonsList.getFirstOrNull()` because of clash with JDK 21 API extension.
+  See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.getLast()` in favour of `ICommonsList.getLastOrNull()` because of clash with JDK 21 API extension.
+  See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.removeFirst()` in favour of `ICommonsList.removeFirstOrNull()` because of clash with JDK 21 API extension.
+  See [issue #42](https://github.com/phax/ph-commons/issues/42)
+* Deprecated method `ICommonsList.removeLast()` in favour of `ICommonsList.removeLastOrNull()` because of clash with JDK 21 API extension.
+  See [issue #42](https://github.com/phax/ph-commons/issues/42)
 
 v11.1.4 - 2024-02-15
-* Added support to detect Java 21. See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
+* Added support to detect Java 21.
+  See [PR #39](https://github.com/phax/ph-commons/pull/39) - thx @janwytze
 * Added "LTS" flag on the `EJavaVersion` enum entries
 * The default `ErrorTextProvider` was slightly changed to put the error field in brackets as well
 * Class `ErrorTextProvider.FormattableItem` is no longer `final`
@@ -644,7 +758,8 @@ v11.1.4 - 2024-02-15
 v11.1.3 - 2023-11-15
 * Updated to parent POM 2.0.5
 * Updated to SLF4J 2.0.9
-* Updated to BouncyCastle 1.77. See [PR #38](https://github.com/phax/ph-commons/pull/38) - thx @problemzebra2
+* Updated to BouncyCastle 1.77.
+  See [PR #38](https://github.com/phax/ph-commons/pull/38) - thx @problemzebra2
 * Fixed spelling error in `EXMLParserProperty.JAXP_SCHEMA_SORUCE`
 * Removed `final` from class `Version`
 * Added new method `IJsonArray.addIfNotEmpty`
@@ -660,7 +775,8 @@ v11.1.1 - 2023-08-10
 * Added overload of `CertificateHelper.convertStringToCertficate`
 
 v11.1.0 - 2023-07-31
-* Removed the explicit `SuppressFBWarnings` class in favour of an optional include of `spotbugs-annotations`. See [issue #36](https://github.com/phax/ph-commons/issues/36)
+* Removed the explicit `SuppressFBWarnings` class in favour of an optional include of `spotbugs-annotations`.
+  See [issue #36](https://github.com/phax/ph-commons/issues/36)
 * Changed the constructor parameter of `CollectingSAXErrorHandler` from `Supplier <ErrorList>` to `Supplier <? extends ErrorList>` 
 * Added new interface `IObjectPoolFactory` to extend the functionality of the `ObjectPool` class  
 
@@ -672,7 +788,8 @@ v11.0.6 - 2023-07-10
 v11.0.5 - 2023-06-18
 * Updated resilience in `WALListener` to correct handle activities, even if the ExecutorService is already shutdown
 * Logging warnings when a configuration value contains a trailing whitespace character
-* Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35)
+* Fixed a potential stack overflow when handling too deeply nested JSON objects.
+  See [issue #35](https://github.com/phax/ph-commons/issues/35)
 * Added support to detect Java 20
 
 v11.0.4 - 2023-04-29
@@ -731,7 +848,8 @@ v11.0.0 - 2022-09-11
 * Class `GenericJAXBMarhsaller` now also implements `IJAXBValidator`
 
 v10.2.5 - 2023-06-18
-* Fixed a potential stack overflow when handling too deeply nested JSON objects. See [issue #35](https://github.com/phax/ph-commons/issues/35) (backport from 11.0.5)
+* Fixed a potential stack overflow when handling too deeply nested JSON objects.
+  See [issue #35](https://github.com/phax/ph-commons/issues/35) (backport from 11.0.5)
 * Added support to detect Java 20 (backport from 11.0.5)
 * Updated to BouncyCastle 1.73 (backport from 11.0.3)
 
@@ -755,7 +873,8 @@ v10.2.0 - 2022-08-24
 * Added `StringHelper.getNot(Null|Empty)` overloads using a `Supplier`
 * Added new class `TextVariableHelper` that can be used to replace `${bla}` like variables
 * Added new class `ConfigWithFallback` that can deal with resolving configuration items with different keys
-* Added support for variable resolution in class `Config`. Use `setReplaceVariables(true)` to enable this functionality
+* Added support for variable resolution in class `Config`.
+  Use `setReplaceVariables(true)` to enable this functionality
 
 v10.1.8 - 2022-07-13
 * Added `StringHelper.isEmpty` and `StringHelper.isNotEmpty` for more consistent naming
@@ -826,9 +945,11 @@ v10.1.0 - 2021-05-02
 * Create new classes `XMLOffsetTime` and `AdapterXMLOffsetTime` similar to `OffsetTime` but with an optional zone offset
 * Create new classes `XMLOffsetDateTime` and `AdapterXMLOffsetDateTime` similar to `OffsetDateTime` but with an optional zone offset
 * Added method `Version.hasQualifier`
-* Changed `Version.parse` to use the new format by default. Added `Version.parseDotOnly` for the old version.
+* Changed `Version.parse` to use the new format by default.
+  Added `Version.parseDotOnly` for the old version.
 * Added missing `PDTToString.getAsString` overloads
-* Avoid the inclusion of JAXB and JAX-WS implementation artefacts. The JAXB implementation must now explicitly be added to an application pom.xml e.g. like this:
+* Avoid the inclusion of JAXB and JAX-WS implementation artefacts.
+  The JAXB implementation must now explicitly be added to an application pom.xml e.g. like this:
   ```xml
   <dependency>
     <groupId>com.sun.xml.bind</groupId>
@@ -860,7 +981,9 @@ v10.0.0 - 2021-03-21
 * Extended `HTTPHeaderMap` API
 * Fixed the data type of the custom HTTP headers in `WSClientConfig`
 * Changed the default value `DEFAULT_QUOTE_IF_NECESSARY` from `true` to `false`
-* Deprecated all the "multi map" classes in `ph-collection`. With the `computeIfAbsent` functions, most of the simplifications can be achieved with runtime features. They will be removed in the next major version.
+* Deprecated all the "multi map" classes in `ph-collection`.
+  With the `computeIfAbsent` functions, most of the simplifications can be achieved with runtime features.
+  They will be removed in the next major version.
 * Extended `ILocalDatePeriod` based on issue #23
 * Added classes `ILocalDateTimePeriod` and `LocalDateTimePeriod`
 * Added class `PasswordHashCreatorPBKDF2_SHA256_1000_48` for better PBKDF2 usage
