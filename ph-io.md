@@ -12,6 +12,7 @@ Highlights:
 * `FileSystemIterator` / `FileSystemRecursiveIterator` - file system traversal
 * `StreamHelperExt` / `ChannelHelper` - stream and NIO channel utilities
 * `ZipWalker` / `ZipWalkerSettings` - walk the entries of a ZIP archive (including nested archives) with a callback, with limits against ZIP bombs
+* `LimitedZipInputStream` - a `ZipInputStream` with the same header check and limits, for reading entry by entry
 * `FileRelativeIO` / `PathRelativeIO` - relative path I/O
 
 ## Maven usage
