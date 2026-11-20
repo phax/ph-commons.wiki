@@ -11,6 +11,7 @@ v12.7.2 - work in progress
 * Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
   It refuses content that is not a ZIP archive and applies the limits of `ZipWalkerSettings` (nesting depth, number of entries, total uncompressed size) to protect against ZIP bombs
 * Added the new class `LimitedZipInputStream` in `ph-io`, a `ZipInputStream` that applies the same header check and limits for readers that read entry by entry. A violation is reported with the new `InvalidZipException`
+* Added new class `UUID7Helper` in `ph-base` to create UUID v7 objects (RFC 9562), including a monotonic variant and a comparator for the unsigned UUID order
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
