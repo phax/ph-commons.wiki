@@ -15,6 +15,7 @@ v12.7.2 - work in progress
 * Improved the performance of `StringReplace.replaceMultipleTo` (`ph-base`): characters that are not searched for are skipped via a bit mask instead of comparing them with all search characters. `XMLWriter` (`ph-xml`) writes text about 3 times faster, as XML 1.0 text masking searches for 37 characters
 * Improved the performance of the `XMLCharHelper.containsInvalidXML*Char` methods (`ph-xml`): the character table of the XML version is resolved once per call instead of once per character
 * Improved the performance of `XMLMaskHelper.maskXMLTextTo` (`ph-xml`): leading characters that are neither invalid nor masked are found in a single pass and written as they are, and the `char[]` variants of `StringReplace.replaceMultipleTo` and `XMLCharHelper.containsInvalidXML*Char` work on the array directly instead of through a `CharBuffer`. `XMLWriter` writes a 220 KB document about 2 times faster than before, on a par with the JDK identity transformer
+* Improved the performance of `XmlWhitespace.collapseXmlWhitespace` (`ph-base`): characters above space are skipped with a single comparison, which makes collapsing an already collapsed long value (such as base64 content) about 3 times faster
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
