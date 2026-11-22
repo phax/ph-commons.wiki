@@ -16,6 +16,10 @@ v12.7.2 - work in progress
 * Improved the performance of the `XMLCharHelper.containsInvalidXML*Char` methods (`ph-xml`): the character table of the XML version is resolved once per call instead of once per character
 * Improved the performance of `XMLMaskHelper.maskXMLTextTo` (`ph-xml`): leading characters that are neither invalid nor masked are found in a single pass and written as they are, and the `char[]` variants of `StringReplace.replaceMultipleTo` and `XMLCharHelper.containsInvalidXML*Char` work on the array directly instead of through a `CharBuffer`. `XMLWriter` writes a 220 KB document about 2 times faster than before, on a par with the JDK identity transformer
 * Improved the performance of `XmlWhitespace.collapseXmlWhitespace` (`ph-base`): characters above space are skipped with a single comparison, which makes collapsing an already collapsed long value (such as base64 content) about 3 times faster
+* Improved the performance of `JsonParser` (`ph-json`): if the end of input is checked (the default), the source is read chunk wise into an internal buffer instead of char by char, and quoted strings are copied in runs instead of char by char. Reading JSON from a `String` is between 1.2 times (620 KB, pretty printed) and 1.5 times (3 MB, compact) faster
+* Added `JsonStringBuilder.append (char[], int, int)` in `ph-json`
+* Improved the performance of `JsonEscapeHelper` (`ph-json`): the characters to escape are looked up in a table instead of being searched in an array, and runs of characters that need no escaping are written in one go
+* `JsonWriter.writeToWriter` (`ph-json`) now buffers writers that are not buffered (like `OutputStreamWriter`). `JsonWriter.writeAsByteArray` and `writeToStream` are about 5 times faster, `writeAsString` about 1.5 times faster
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
