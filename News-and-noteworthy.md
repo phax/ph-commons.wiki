@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.7.2 - work in progress
+v12.8.0 - work in progress
 * Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
   It refuses content that is not a ZIP archive and applies the limits of `ZipWalkerSettings` (nesting depth, number of entries, total uncompressed size) to protect against ZIP bombs
 * Added the new class `LimitedZipInputStream` in `ph-io`, a `ZipInputStream` that applies the same header check and limits for readers that read entry by entry. A violation is reported with the new `InvalidZipException`
@@ -20,6 +20,10 @@ v12.7.2 - work in progress
 * Added `JsonStringBuilder.append (char[], int, int)` in `ph-json`
 * Improved the performance of `JsonEscapeHelper` (`ph-json`): the characters to escape are looked up in a table instead of being searched in an array, and runs of characters that need no escaping are written in one go
 * `JsonWriter.writeToWriter` (`ph-json`) now buffers writers that are not buffered (like `OutputStreamWriter`). `JsonWriter.writeAsByteArray` and `writeToStream` are about 5 times faster, `writeAsString` about 1.5 times faster
+* Fixed an `ArrayIndexOutOfBoundsException` when decoding bytes >= 0x80 with `Base64InputStream` and `Base64OutputStream` (`ph-base`). The input stream now skips them like all other invalid characters, the output stream rejects them with an `IOException`
+* Added the new module `ph-unittest-property` for property based testing with shrinking. It has no dependency on a test framework and can be used from JUnit 4 tests of all modules, including `ph-base`
+* Fixed a `NullPointerException` when decoding LZW data with an undefined code after a clear table code (`LZWCodec` in `ph-base`). A `DecodeException` is thrown instead
+* Fixed a `NullPointerException` when decoding invalid Base64 content with `RFC1522BCodec`, and a `StringIndexOutOfBoundsException` when decoding "=?=" with `RFC1522BCodec` or `RFC1522QCodec` (`ph-base`). A `DecodeException` is thrown instead
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts

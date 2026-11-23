@@ -36,6 +36,7 @@ This project has the following modules:
 * [[ph-text]] - contains generic components related to locale, language, country and multilingual texts (since 12.0.0-rc1)
 * [[ph-tree]] - generic tree structures and tree singleton base classes
 * [[ph-typeconvert]] - contains a generic component to maintain and execute Java type conversion rules (since 12.0.0-rc1)
+* [[ph-unittest-property]] - property based testing with shrinking, independent of the test framework (since 12.8.0)
 * [[ph-unittest-support]] - contains unittest support functionality (since 12.0.0-rc1)
 * [[ph-unittest-support-ext]] - contains unittest support functionality (since 12.0.0-rc1)
 * [[ph-url]] - URL related classes (since 12.0.0)
