@@ -30,6 +30,9 @@ v12.8.0 - work in progress
 * Added the attribute `zeroAllowed` (default `true`) to the annotation `@Nonnegative` (`ph-annotations`), to mark values that must be positive (&gt; 0). It is used for all 56 parameters across the modules that must be positive according to their `ValueEnforcer.isGT0` check, e.g. buffer sizes, capacities, matrix dimensions and the limits of `ZipWalkerSettings`
 * Fixed an `IllegalArgumentException` when an entry name of a ZIP archive is not valid in its charset (`ZipWalker` and `LimitedZipInputStream` in `ph-io`). `ZipWalker` reports a broken archive, `LimitedZipInputStream` throws a `ZipException`
 * **Behaviour change:** fixed the XML 1.1 serialisation (`XMLMaskHelper` and `XMLCharHelper` in `ph-xml`): the line ends U+0085 and U+2028 and the restricted characters U+007F to U+009F are now written as character references in attribute values, and U+2028 in text is written as `&#x2028;` instead of a line feed. Before, an XML parser changed these characters when reading the document back
+* Fixed `CSVReader` with "keep carriage returns" (`ph-csv`): reading stopped at the first empty line, so all following lines were lost, and quoted fields with consecutive line breaks were read as empty
+* Fixed the `MimeType` serialisation with `EMimeQuoting.URL_ESCAPE` (`ph-mime`): parameter values containing '%' or '+' were written unescaped and could not be parsed back
+* Fixed `forEach` of `IntIntMap`, `IntDoubleMap` and `IntFloatMap` (`ph-collection`): entries whose value equals `NO_VALUE` were skipped, although `size`, `containsKey` and `getAllKeys` contain them
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
