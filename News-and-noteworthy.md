@@ -27,6 +27,9 @@ v12.8.0 - work in progress
 * **Behaviour change:** `RFC1522BCodec` and `RFC1522QCodec` (`ph-base`) now report a missing "=?" prefix or "?=" postfix with a `DecodeException` instead of an `IllegalArgumentException`, like all other invalid input
 * **Behaviour change:** `ASCII85Codec` (`ph-base`) now decodes input shorter than 4 bytes instead of rejecting it with an `IllegalArgumentException`. "~>" is decoded to empty data
 * **Behaviour change:** `Base64` and `Base64OutputStream` (`ph-base`) with `DO_BREAK_LINES` no longer append a line break after the last line. Before, this happened if the input length was a multiple of 57 bytes. The output is now identical to the JDK MIME encoder (with `DO_NEWLINE_CRLF`)
+* Added the attribute `zeroAllowed` (default `true`) to the annotation `@Nonnegative` (`ph-annotations`), to mark values that must be positive (&gt; 0). It is used for the limits of `ZipWalkerSettings`
+* Fixed an `IllegalArgumentException` when an entry name of a ZIP archive is not valid in its charset (`ZipWalker` and `LimitedZipInputStream` in `ph-io`). `ZipWalker` reports a broken archive, `LimitedZipInputStream` throws a `ZipException`
+* **Behaviour change:** fixed the XML 1.1 serialisation (`XMLMaskHelper` and `XMLCharHelper` in `ph-xml`): the line ends U+0085 and U+2028 and the restricted characters U+007F to U+009F are now written as character references in attribute values, and U+2028 in text is written as `&#x2028;` instead of a line feed. Before, an XML parser changed these characters when reading the document back
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
