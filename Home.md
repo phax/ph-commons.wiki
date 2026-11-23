@@ -44,4 +44,5 @@ This project has the following modules:
 * [[ph-xml]] - everything to read and write XML, including "MicroDOM" my personal minimum XML representation shipping with its own serializer.
 
 Previously present modules:
+* [[ph-telemetry]] - vendor-neutral tracing and metrics abstraction (from v12.2.6 to v12.3.0, now a separate project at https://github.com/phax/ph-telemetry)
 * [[ph-less-commons]] - previously contained in ph-commons not really used but I was afraid to dump it :) (was deleted in v12.0.0-rc1)
