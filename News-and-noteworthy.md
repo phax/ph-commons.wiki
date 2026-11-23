@@ -24,6 +24,9 @@ v12.8.0 - work in progress
 * Added the new module `ph-unittest-property` for property based testing with shrinking. It has no dependency on a test framework and can be used from JUnit 4 tests of all modules, including `ph-base`
 * Fixed a `NullPointerException` when decoding LZW data with an undefined code after a clear table code (`LZWCodec` in `ph-base`). A `DecodeException` is thrown instead
 * Fixed a `NullPointerException` when decoding invalid Base64 content with `RFC1522BCodec`, and a `StringIndexOutOfBoundsException` when decoding "=?=" with `RFC1522BCodec` or `RFC1522QCodec` (`ph-base`). A `DecodeException` is thrown instead
+* **Behaviour change:** `RFC1522BCodec` and `RFC1522QCodec` (`ph-base`) now report a missing "=?" prefix or "?=" postfix with a `DecodeException` instead of an `IllegalArgumentException`, like all other invalid input
+* **Behaviour change:** `ASCII85Codec` (`ph-base`) now decodes input shorter than 4 bytes instead of rejecting it with an `IllegalArgumentException`. "~>" is decoded to empty data
+* **Behaviour change:** `Base64` and `Base64OutputStream` (`ph-base`) with `DO_BREAK_LINES` no longer append a line break after the last line. Before, this happened if the input length was a multiple of 57 bytes. The output is now identical to the JDK MIME encoder (with `DO_NEWLINE_CRLF`)
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
