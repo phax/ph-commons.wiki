@@ -48,6 +48,7 @@ v12.8.0 - 2026-11-23
 * Fixed `CSVReader` with "keep carriage returns" (`ph-csv`): reading stopped at the first empty line, so all following lines were lost, and quoted fields with consecutive line breaks were read as empty
 * Fixed the `MimeType` serialisation with `EMimeQuoting.URL_ESCAPE` (`ph-mime`): parameter values containing '%' or '+' were written unescaped and could not be parsed back
 * Fixed `forEach` of `IntIntMap`, `IntDoubleMap` and `IntFloatMap` (`ph-collection`): entries whose value equals `NO_VALUE` were skipped, although `size`, `containsKey` and `getAllKeys` contain them
+* Removed the obsolete dependency management entry for `com.helger.commons:ph-telemetry` from the parent POM - the module moved to the separate project `com.helger.telemetry:ph-telemetry` in v12.3.1
 
 v12.7.1 - 2026-11-13
 * Added the new module `ph-commons-bom` as a Maven BOM (Bill of Materials) for all ph-commons artifacts
