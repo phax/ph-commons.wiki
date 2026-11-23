@@ -7,29 +7,44 @@
 
 # Releases
 
-v12.8.0 - work in progress
+v12.8.0 - 2026-11-23
 * Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
   It refuses content that is not a ZIP archive and applies the limits of `ZipWalkerSettings` (nesting depth, number of entries, total uncompressed size) to protect against ZIP bombs
-* Added the new class `LimitedZipInputStream` in `ph-io`, a `ZipInputStream` that applies the same header check and limits for readers that read entry by entry. A violation is reported with the new `InvalidZipException`
+* Added the new class `LimitedZipInputStream` in `ph-io`, a `ZipInputStream` that applies the same header check and limits for readers that read entry by entry.
+  A violation is reported with the new `InvalidZipException`
 * Added new class `UUID7Helper` in `ph-base` to create UUID v7 objects (RFC 9562), including a monotonic variant and a comparator for the unsigned UUID order
-* Improved the performance of `StringReplace.replaceMultipleTo` (`ph-base`): characters that are not searched for are skipped via a bit mask instead of comparing them with all search characters. `XMLWriter` (`ph-xml`) writes text about 3 times faster, as XML 1.0 text masking searches for 37 characters
+* Improved the performance of `StringReplace.replaceMultipleTo` (`ph-base`): characters that are not searched for are skipped via a bit mask instead of comparing them with all search characters.
+  `XMLWriter` (`ph-xml`) writes text about 3 times faster, as XML 1.0 text masking searches for 37 characters
 * Improved the performance of the `XMLCharHelper.containsInvalidXML*Char` methods (`ph-xml`): the character table of the XML version is resolved once per call instead of once per character
-* Improved the performance of `XMLMaskHelper.maskXMLTextTo` (`ph-xml`): leading characters that are neither invalid nor masked are found in a single pass and written as they are, and the `char[]` variants of `StringReplace.replaceMultipleTo` and `XMLCharHelper.containsInvalidXML*Char` work on the array directly instead of through a `CharBuffer`. `XMLWriter` writes a 220 KB document about 2 times faster than before, on a par with the JDK identity transformer
+* Improved the performance of `XMLMaskHelper.maskXMLTextTo` (`ph-xml`): leading characters that are neither invalid nor masked are found in a single pass and written as they are, and the `char[]` variants of `StringReplace.replaceMultipleTo` and `XMLCharHelper.containsInvalidXML*Char` work on the array directly instead of through a `CharBuffer`.
+  `XMLWriter` writes a 220 KB document about 2 times faster than before, on a par with the JDK identity transformer
 * Improved the performance of `XmlWhitespace.collapseXmlWhitespace` (`ph-base`): characters above space are skipped with a single comparison, which makes collapsing an already collapsed long value (such as base64 content) about 3 times faster
-* Improved the performance of `JsonParser` (`ph-json`): if the end of input is checked (the default), the source is read chunk wise into an internal buffer instead of char by char, and quoted strings are copied in runs instead of char by char. Reading JSON from a `String` is between 1.2 times (620 KB, pretty printed) and 1.5 times (3 MB, compact) faster
+* Improved the performance of `JsonParser` (`ph-json`): if the end of input is checked (the default), the source is read chunk wise into an internal buffer instead of char by char, and quoted strings are copied in runs instead of char by char.
+  Reading JSON from a `String` is between 1.2 times (620 KB, pretty printed) and 1.5 times (3 MB, compact) faster
 * Added `JsonStringBuilder.append (char[], int, int)` in `ph-json`
 * Improved the performance of `JsonEscapeHelper` (`ph-json`): the characters to escape are looked up in a table instead of being searched in an array, and runs of characters that need no escaping are written in one go
-* `JsonWriter.writeToWriter` (`ph-json`) now buffers writers that are not buffered (like `OutputStreamWriter`). `JsonWriter.writeAsByteArray` and `writeToStream` are about 5 times faster, `writeAsString` about 1.5 times faster
-* Fixed an `ArrayIndexOutOfBoundsException` when decoding bytes >= 0x80 with `Base64InputStream` and `Base64OutputStream` (`ph-base`). The input stream now skips them like all other invalid characters, the output stream rejects them with an `IOException`
-* Added the new module `ph-unittest-property` for property based testing with shrinking. It has no dependency on a test framework and can be used from JUnit 4 tests of all modules, including `ph-base`
-* Fixed a `NullPointerException` when decoding LZW data with an undefined code after a clear table code (`LZWCodec` in `ph-base`). A `DecodeException` is thrown instead
-* Fixed a `NullPointerException` when decoding invalid Base64 content with `RFC1522BCodec`, and a `StringIndexOutOfBoundsException` when decoding "=?=" with `RFC1522BCodec` or `RFC1522QCodec` (`ph-base`). A `DecodeException` is thrown instead
+* `JsonWriter.writeToWriter` (`ph-json`) now buffers writers that are not buffered (like `OutputStreamWriter`).
+  `JsonWriter.writeAsByteArray` and `writeToStream` are about 5 times faster, `writeAsString` about 1.5 times faster
+* Fixed an `ArrayIndexOutOfBoundsException` when decoding bytes >= 0x80 with `Base64InputStream` and `Base64OutputStream` (`ph-base`).
+  The input stream now skips them like all other invalid characters, the output stream rejects them with an `IOException`
+* Added the new module `ph-unittest-property` for property based testing with shrinking.
+  It has no dependency on a test framework and can be used from JUnit 4 tests of all modules, including `ph-base`
+* Fixed a `NullPointerException` when decoding LZW data with an undefined code after a clear table code (`LZWCodec` in `ph-base`).
+  A `DecodeException` is thrown instead
+* Fixed a `NullPointerException` when decoding invalid Base64 content with `RFC1522BCodec`, and a `StringIndexOutOfBoundsException` when decoding "=?=" with `RFC1522BCodec` or `RFC1522QCodec` (`ph-base`).
+  A `DecodeException` is thrown instead
 * **Behaviour change:** `RFC1522BCodec` and `RFC1522QCodec` (`ph-base`) now report a missing "=?" prefix or "?=" postfix with a `DecodeException` instead of an `IllegalArgumentException`, like all other invalid input
-* **Behaviour change:** `ASCII85Codec` (`ph-base`) now decodes input shorter than 4 bytes instead of rejecting it with an `IllegalArgumentException`. "~>" is decoded to empty data
-* **Behaviour change:** `Base64` and `Base64OutputStream` (`ph-base`) with `DO_BREAK_LINES` no longer append a line break after the last line. Before, this happened if the input length was a multiple of 57 bytes. The output is now identical to the JDK MIME encoder (with `DO_NEWLINE_CRLF`)
-* Added the attribute `zeroAllowed` (default `true`) to the annotation `@Nonnegative` (`ph-annotations`), to mark values that must be positive (&gt; 0). It is used for all 56 parameters across the modules that must be positive according to their `ValueEnforcer.isGT0` check, e.g. buffer sizes, capacities, matrix dimensions and the limits of `ZipWalkerSettings`
-* Fixed an `IllegalArgumentException` when an entry name of a ZIP archive is not valid in its charset (`ZipWalker` and `LimitedZipInputStream` in `ph-io`). `ZipWalker` reports a broken archive, `LimitedZipInputStream` throws a `ZipException`
-* **Behaviour change:** fixed the XML 1.1 serialisation (`XMLMaskHelper` and `XMLCharHelper` in `ph-xml`): the line ends U+0085 and U+2028 and the restricted characters U+007F to U+009F are now written as character references in attribute values, and U+2028 in text is written as `&#x2028;` instead of a line feed. Before, an XML parser changed these characters when reading the document back
+* **Behaviour change:** `ASCII85Codec` (`ph-base`) now decodes input shorter than 4 bytes instead of rejecting it with an `IllegalArgumentException`.
+  "~>" is decoded to empty data
+* **Behaviour change:** `Base64` and `Base64OutputStream` (`ph-base`) with `DO_BREAK_LINES` no longer append a line break after the last line.
+  Before, this happened if the input length was a multiple of 57 bytes.
+  The output is now identical to the JDK MIME encoder (with `DO_NEWLINE_CRLF`)
+* Added the attribute `zeroAllowed` (default `true`) to the annotation `@Nonnegative` (`ph-annotations`), to mark values that must be positive (&gt; 0).
+  It is used for all 56 parameters across the modules that must be positive according to their `ValueEnforcer.isGT0` check, e.g. buffer sizes, capacities, matrix dimensions and the limits of `ZipWalkerSettings`
+* Fixed an `IllegalArgumentException` when an entry name of a ZIP archive is not valid in its charset (`ZipWalker` and `LimitedZipInputStream` in `ph-io`).
+  `ZipWalker` reports a broken archive, `LimitedZipInputStream` throws a `ZipException`
+* **Behaviour change:** fixed the XML 1.1 serialisation (`XMLMaskHelper` and `XMLCharHelper` in `ph-xml`): the line ends U+0085 and U+2028 and the restricted characters U+007F to U+009F are now written as character references in attribute values, and U+2028 in text is written as `&#x2028;` instead of a line feed.
+  Before, an XML parser changed these characters when reading the document back
 * Fixed `CSVReader` with "keep carriage returns" (`ph-csv`): reading stopped at the first empty line, so all following lines were lost, and quoted fields with consecutive line breaks were read as empty
 * Fixed the `MimeType` serialisation with `EMimeQuoting.URL_ESCAPE` (`ph-mime`): parameter values containing '%' or '+' were written unescaped and could not be parsed back
 * Fixed `forEach` of `IntIntMap`, `IntDoubleMap` and `IntFloatMap` (`ph-collection`): entries whose value equals `NO_VALUE` were skipped, although `size`, `containsKey` and `getAllKeys` contain them
