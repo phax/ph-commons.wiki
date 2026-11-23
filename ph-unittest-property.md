@@ -24,6 +24,7 @@ How shrinking works: all random decisions of a generator are recorded as a seque
 
 Configuration via system properties:
 * `ph.property.tries` - the number of samples per property (default 200). `setTries` in code takes precedence
+* `ph.property.tries.factor` - multiplies the number of samples of all properties, including the ones set in code with `setTries`. E.g. `-Dph.property.tries.factor=50` for a thorough nightly run
 * `ph.property.seed` - the seed of all runs, to reproduce a failure. Takes precedence over `setSeed` in code
 
 ## Maven usage
