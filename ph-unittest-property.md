@@ -27,6 +27,8 @@ Configuration via system properties:
 * `ph.property.tries.factor` - multiplies the number of samples of all properties, including the ones set in code with `setTries`. E.g. `-Dph.property.tries.factor=50` for a thorough nightly run
 * `ph.property.seed` - the seed of all runs, to reproduce a failure. Takes precedence over `setSeed` in code
 
+An invalid value of one of these system properties (no number, or a number of tries or a factor that is not positive) causes an `IllegalArgumentException` that names the system property.
+
 ## Maven usage
 
 Add the following to your pom.xml to use this artifact (test scope):
