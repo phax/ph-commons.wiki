@@ -8,6 +8,7 @@
 # Releases
 
 v12.9.0 - work in progress
+* Added the new interfaces `IHasCreationOffsetDateTime`, `IHasLastModificationOffsetDateTime`, `IHasDeletionOffsetDateTime` and `IHasTrashOffsetDateTime` in `ph-datetime`, the `OffsetDateTime` counterparts of `IHasCreationDateTime`, `IHasLastModificationDateTime`, `IHasDeletionDateTime` and `IHasTrashDateTime`, which are unambiguous across time zones and daylight saving time changes
 * Fixed `PDTWebDateHelper.getAsStringRFC822 (ZonedDateTime)` and `getAsStringRFC822 (OffsetDateTime)` not converting the date time to UTC.
   The local fields were printed with the fixed suffix `GMT`, so the result was wrong by the offset of the provided date time.
 * Fixed `PDTWebDateHelper.getDateTimeFromRFC822` and `PDTWebDateHelper.parseZonedDateTimeUsingMask` ignoring the provided or extracted time zone for masks without zone (e.g. `GMT`), so the date time was interpreted in the default time zone.
