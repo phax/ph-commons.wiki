@@ -7,6 +7,12 @@
 
 # Releases
 
+v12.8.1 - work in progress
+* Fixed `PDTWebDateHelper.getAsStringRFC822 (ZonedDateTime)` and `getAsStringRFC822 (OffsetDateTime)` not converting the date time to UTC.
+  The local fields were printed with the fixed suffix `GMT`, so the result was wrong by the offset of the provided date time.
+* Fixed `PDTWebDateHelper.getDateTimeFromRFC822` and `PDTWebDateHelper.parseZonedDateTimeUsingMask` ignoring the provided or extracted time zone for masks without zone (e.g. `GMT`), so the date time was interpreted in the default time zone.
+* `HttpHeaderMap.getDateTimeAsString (LocalDateTime)` now interprets the value in the default time zone, as `HttpHeaderMap.setDateHeader (String, LocalDateTime)` already did.
+
 v12.8.0 - 2026-11-23
 * Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
   It refuses content that is not a ZIP archive and applies the limits of `ZipWalkerSettings` (nesting depth, number of entries, total uncompressed size) to protect against ZIP bombs
