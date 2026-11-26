@@ -7,11 +7,15 @@
 
 # Releases
 
-v12.8.1 - work in progress
+v12.9.0 - work in progress
 * Fixed `PDTWebDateHelper.getAsStringRFC822 (ZonedDateTime)` and `getAsStringRFC822 (OffsetDateTime)` not converting the date time to UTC.
   The local fields were printed with the fixed suffix `GMT`, so the result was wrong by the offset of the provided date time.
 * Fixed `PDTWebDateHelper.getDateTimeFromRFC822` and `PDTWebDateHelper.parseZonedDateTimeUsingMask` ignoring the provided or extracted time zone for masks without zone (e.g. `GMT`), so the date time was interpreted in the default time zone.
 * `HttpHeaderMap.getDateTimeAsString (LocalDateTime)` now interprets the value in the default time zone, as `HttpHeaderMap.setDateHeader (String, LocalDateTime)` already did.
+* Added `XMLFactory.createNonCoalescingXMLInputFactory ()` - a hardened `XMLInputFactory` that reports large character data in chunks
+* Added the new class `ShallowXMLStreamReader` with the interface `IShallowElementSelector` - a filtering `XMLStreamReader` that reports selected elements without their content, e.g. to read the header of a large envelope via JAXB with constant memory
+* Added the new class `StAXTextContentReader` - a `Reader` over the character data of the current element of an `XMLStreamReader`
+* Added the new class `StAXHelper` with `readCurrentElementAsDOM` to read a single element of an `XMLStreamReader` into a DOM
 
 v12.8.0 - 2026-11-23
 * Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
