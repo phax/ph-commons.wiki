@@ -17,6 +17,19 @@ v12.9.0 - work in progress
 * Added the new class `ShallowXMLStreamReader` with the interface `IShallowElementSelector` - a filtering `XMLStreamReader` that reports selected elements without their content, e.g. to read the header of a large envelope via JAXB with constant memory
 * Added the new class `StAXTextContentReader` - a `Reader` over the character data of the current element of an `XMLStreamReader`
 * Added the new class `StAXHelper` with `readCurrentElementAsDOM` to read a single element of an `XMLStreamReader` into a DOM
+* Fixed `StringHelper.startsWith (CharSequence, CharSequence)` and `StringHelper.endsWith (CharSequence, CharSequence)` returning `false` if the two sequences are of different types (e.g. a `String` and a `StringBuilder`).
+  Only the characters are compared now
+* `StringImplode.imploderMap ()` no longer merges map entries whose keys are mapped to the same string - all entries are imploded in the order of the source map
+* Added the new class `MultiCharReplacer` in `ph-base` - a reusable, precomputed replacement of a set of characters with a set of strings, as done by `StringReplace.replaceMultiple*`.
+  `XMLMaskHelper` (`ph-xml`) and `URLCleanser` (`ph-io`) use it, so that masking a long text takes up to about 40% less time
+* Added `StringHex.appendHexEncoded`, `StringHex.appendHexStringLeadingZero (StringBuilder, long, int, boolean)` and `StringHex.getHexDecoded (CharSequence)` in `ph-base`
+* Improved the performance of the `StringParser.parse(Byte|Short|Int|Long|UnsignedInt)*` and `StringParser.is(Int|Long|UnsignedInt|UnsignedLong)` methods (`ph-base`): input that is not an integer number is rejected by a syntax check instead of a `NumberFormatException`, which is more than 100 times faster
+* Improved the performance of several `ph-base` string methods, mostly by avoiding intermediate strings and arrays:
+  `StringHelper.startsWith`, `endsWith`, `startsWithIgnoreCase`, `endsWithIgnoreCase`, `getRepeated`, `trimStartRepeatedly`, `trimEndRepeatedly` and `getExplodedArray` with a maximum,
+  `StringRemove.removeAll (String, char)` and `removeMultiple`,
+  `StringReplace.replaceAll (String, char, char)`, `replaceMultiple*` (except for very short inputs) and `replaceMultipleTo (String, char[], char, Writer)`,
+  the `StringImplode` builders,
+  `StringHex.getHexStringLeadingZero2` and the `char[]` variants of `StringHex.getHexDecoded`, `StringCount.getCharCount` and `StringHelper.containsAny`
 
 v12.8.0 - 2026-11-23
 * Added the new package `com.helger.io.zip` in `ph-io` with `ZipWalker` to walk all entries of a ZIP archive, including nested archives, with a callback (`IZipWalkerCallback`) for file entries and optionally for directory entries.
