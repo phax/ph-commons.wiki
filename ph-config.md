@@ -167,6 +167,74 @@ Duration aDur2 = ConfigDurationParser.parseDuration (sValue,
 
 A `null` or blank input returns `null` without invoking the error handler. Any other parse failure invokes the error handler (if non-`null`) with a descriptive message and also returns `null` — the parser never throws.
 
+## Byte size values
+
+Since ph-config 12.9.1, configuration values can be parsed directly into a number of bytes (as `Long`) via two default methods on `IConfig`:
+
+```java
+@Nullable Long getAsConfigByteSize (@Nullable String sKey);
+@Nullable Long getAsConfigByteSize (@Nullable String sKey, @Nullable Consumer<String> aParseErrorHdl);
+```
+
+The error handler and variable replacement behave exactly as for the duration values above.
+
+Example:
+```java
+IConfig aConfig = ConfigFactory.getDefaultConfig ();
+Long aMaxSize = aConfig.getAsConfigByteSize ("upload.maxsize",
+                                             sErr -> LOGGER.warn ("Invalid upload.maxsize: " + sErr));
+```
+
+### Format
+
+The string format is:
+* One or more `[+]<number><unit>` segments, summed together.
+* Each segment may carry an optional plus sign (`+`). Negative values are not supported, so a minus sign (`-`) is rejected.
+* Whitespace between segments, between sign and number, and between number and unit is permitted but not required.
+* Unit suffixes are matched **case-sensitively**: an upper case `B` means bytes, a lower case `b` means bits.
+* The number may contain a decimal part (`1.5GB`). At least one digit is required on each side of the decimal point.
+* A value consisting of a single number without a unit (`1024`) is interpreted as bytes. Within a value with more than one segment, every segment needs a unit.
+* The same unit may appear more than once (the values are added).
+* The sum of all segments is calculated exactly and is then rounded down to whole bytes. It must fit into a `long`.
+* The input is capped at `ConfigByteSizeParser.MAX_VALUE_LENGTH` (100) characters. Longer inputs are rejected without further processing.
+
+Supported units:
+
+| Suffix | Meaning | Bytes |
+|--------|---------|-------|
+| `B` | byte | 1 |
+| `kB`, `MB`, `GB`, `TB`, `PB` | kilobyte, megabyte, gigabyte, terabyte, petabyte (decimal, SI); `KB` is an alias for `kB` | 10^3, 10^6, 10^9, 10^12, 10^15 |
+| `KiB`, `MiB`, `GiB`, `TiB`, `PiB` | kibibyte, mebibyte, gibibyte, tebibyte, pebibyte (binary, IEC) | 2^10, 2^20, 2^30, 2^40, 2^50 |
+| `b` | bit | 1/8 |
+| `kb`, `Mb`, `Gb`, `Tb`, `Pb` | kilobit, megabit, gigabit, terabit, petabit (decimal, SI) | 10^3/8, 10^6/8, 10^9/8, 10^12/8, 10^15/8 |
+| `Kib`, `Mib`, `Gib`, `Tib`, `Pib` | kibibit, mebibit, gibibit, tebibit, pebibit (binary, IEC) | 2^10/8, 2^20/8, 2^30/8, 2^40/8, 2^50/8 |
+
+Any other spelling (e.g. `Kb`, `mb`, `gb`, `MIB`) is rejected.
+
+Examples:
+
+| Input         | Result |
+|---------------|--------|
+| `1024`        | 1,024 bytes |
+| `512MB`       | 512,000,000 bytes |
+| `512MiB`      | 536,870,912 bytes |
+| `1.5GiB`      | 1,610,612,736 bytes |
+| `1GiB 512MiB` | 1,610,612,736 bytes |
+| `100Mb`       | 12,500,000 bytes |
+| `1GB + 1B`    | 1,000,000,001 bytes |
+
+### Reusable parser
+
+The underlying parser, `com.helger.config.value.parser.ConfigByteSizeParser`, is also exposed as a static utility for use outside of `IConfig`:
+
+```java
+Long aSize = ConfigByteSizeParser.parseByteSize ("1GiB 512MiB");
+Long aSize2 = ConfigByteSizeParser.parseByteSize (sValue,
+                                                  sErr -> LOGGER.warn ("Bad byte size: " + sErr));
+```
+
+A `null` or blank input returns `null` without invoking the error handler. Any other parse failure invokes the error handler (if non-`null`) with a descriptive message and also returns `null` — the parser never throws.
+
 ## Callbacks
 
 The `Config` class supports optional callbacks for monitoring configuration access (since v9.4.5):

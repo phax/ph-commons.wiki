@@ -12,6 +12,10 @@ v12.9.1 - work in progress
   A DTD is requested from an `LSResourceResolver` e.g. by a `DOCTYPE` in an XML Schema; it is now answered with an empty DTD, so that no local files are read (remote files were already blocked).
   Use the new method `setLoadExternalDtds (true)` (plus `isLoadExternalDtds ()`, default `DEFAULT_LOAD_EXTERNAL_DTDS`) to load them again.
   Internal DTD subsets are not affected; an XML Schema that uses entities declared only in the external DTD can no longer be read by default
+* Added `IConfig.getAsConfigByteSize (String)` and `IConfig.getAsConfigByteSize (String, Consumer<String>)` for reading configuration values directly as a number of bytes
+* Added the reusable parser `com.helger.config.value.parser.ConfigByteSizeParser` accepting human-friendly byte sizes like `1024`, `512MB`, `1.5GiB`, `1GiB 512MiB` or `100Mb`.
+  Units are case-sensitive: decimal (`kB` or `KB`, `MB`, `GB`, `TB`, `PB`) and binary (`KiB`, `MiB`, `GiB`, `TiB`, `PiB`) bytes, and with a lower case `b` the respective bits (e.g. `Mb`, `Mib`).
+  Negative values are not supported
 
 v12.9.0 - 2026-11-27
 * Added the new interfaces `IHasCreationOffsetDateTime`, `IHasLastModificationOffsetDateTime`, `IHasDeletionOffsetDateTime` and `IHasTrashOffsetDateTime` in `ph-datetime`, the `OffsetDateTime` counterparts of `IHasCreationDateTime`, `IHasLastModificationDateTime`, `IHasDeletionDateTime` and `IHasTrashDateTime`, which are unambiguous across time zones and daylight saving time changes
