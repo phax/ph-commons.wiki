@@ -7,6 +7,12 @@
 
 # Releases
 
+v12.9.1 - work in progress
+* **`SimpleLSResourceResolver` no longer loads external DTDs by default.**
+  A DTD is requested from an `LSResourceResolver` e.g. by a `DOCTYPE` in an XML Schema; it is now answered with an empty DTD, so that no local files are read (remote files were already blocked).
+  Use the new method `setLoadExternalDtds (true)` (plus `isLoadExternalDtds ()`, default `DEFAULT_LOAD_EXTERNAL_DTDS`) to load them again.
+  Internal DTD subsets are not affected; an XML Schema that uses entities declared only in the external DTD can no longer be read by default
+
 v12.9.0 - 2026-11-27
 * Added the new interfaces `IHasCreationOffsetDateTime`, `IHasLastModificationOffsetDateTime`, `IHasDeletionOffsetDateTime` and `IHasTrashOffsetDateTime` in `ph-datetime`, the `OffsetDateTime` counterparts of `IHasCreationDateTime`, `IHasLastModificationDateTime`, `IHasDeletionDateTime` and `IHasTrashDateTime`, which are unambiguous across time zones and daylight saving time changes
 * Fixed `PDTWebDateHelper.getAsStringRFC822 (ZonedDateTime)` and `getAsStringRFC822 (OffsetDateTime)` not converting the date time to UTC.
