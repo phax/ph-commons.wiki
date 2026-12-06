@@ -16,6 +16,15 @@ v12.9.1 - work in progress
 * Added the reusable parser `com.helger.config.value.parser.ConfigByteSizeParser` accepting human-friendly byte sizes like `1024`, `512MB`, `1.5GiB`, `1GiB 512MiB` or `100Mb`.
   Units are case-sensitive: decimal (`kB` or `KB`, `MB`, `GB`, `TB`, `PB`) and binary (`KiB`, `MiB`, `GiB`, `TiB`, `PiB`) bytes, and with a lower case `b` the respective bits (e.g. `Mb`, `Mib`).
   Negative values are not supported
+* Aligned the `NonBlocking*` classes in `com.helger.base.io.nonblocking` with their JDK 17 counterparts (without the synchronisation):
+  * `NonBlockingStringReader` reads a `String` source directly instead of copying it into a `char[]` first, so creating it no longer costs a copy and the memory of the string (reading 1 MiB in 8 KiB blocks is 5-7 times faster than before)
+  * Fixed `NonBlockingStringReader.skip` with a negative value skipping backwards past the offset passed in the constructor
+  * Added `NonBlockingByteArrayInputStream.readAllBytes ()`, `readNBytes (byte[], int, int)` and `transferTo (OutputStream)`, which work directly on the internal buffer instead of the generic `InputStream` implementations (`readAllBytes` is 3.5-65 times faster, `transferTo` no longer copies)
+  * Added `NonBlockingByteArrayOutputStream.writeBytes (byte[])`; growing the buffer is now overflow-safe as in the JDK
+  * `NonBlockingCharArrayWriter.toString ()` now returns the content, as `CharArrayWriter.toString ()` does (deprecated in favour of `getAsString ()`, like in `NonBlockingStringWriter`)
+  * `NonBlockingBufferedInputStream` grows its buffer overflow-safe; `NonBlockingBufferedInputStream.available ()` and `NonBlockingPushbackInputStream.available ()` no longer overflow
+  * `NonBlockingBufferedReader.close ()` marks the reader as closed even if closing the wrapped reader fails
+  * `NonBlockingBufferedWriter` now uses a default buffer of 8192 chars like `BufferedWriter` (was 16 KiB), which makes creating it for small data about 25-30% faster
 
 v12.9.0 - 2026-11-27
 * Added the new interfaces `IHasCreationOffsetDateTime`, `IHasLastModificationOffsetDateTime`, `IHasDeletionOffsetDateTime` and `IHasTrashOffsetDateTime` in `ph-datetime`, the `OffsetDateTime` counterparts of `IHasCreationDateTime`, `IHasLastModificationDateTime`, `IHasDeletionDateTime` and `IHasTrashDateTime`, which are unambiguous across time zones and daylight saving time changes
