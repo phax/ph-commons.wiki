@@ -7,7 +7,7 @@
 
 # Releases
 
-v12.9.1 - work in progress
+v12.9.1 - 2026-12-07
 * **`SimpleLSResourceResolver` no longer loads external DTDs by default.**
   A DTD is requested from an `LSResourceResolver` e.g. by a `DOCTYPE` in an XML Schema; it is now answered with an empty DTD, so that no local files are read (remote files were already blocked).
   Use the new method `setLoadExternalDtds (true)` (plus `isLoadExternalDtds ()`, default `DEFAULT_LOAD_EXTERNAL_DTDS`) to load them again.
