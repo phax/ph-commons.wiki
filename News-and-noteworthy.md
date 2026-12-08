@@ -7,6 +7,14 @@
 
 # Releases
 
+v12.9.2 - work in progress
+* Added the new class `ConfigKeyHelper` in `ph-config` with `isValidKey`, `getUnifiedKey`, `getUnifiedKeyOrThrow` and `warnOnceOnInvalidKey` to check configuration key names against the rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` with at most 255 characters (the same rule as the ph-oton user settings) - see [#69](https://github.com/phax/ph-commons/issues/69)
+* `ph-config` now logs a warning (once per key) for configuration keys that are invalid or not lower case - both for keys looked up via `Config` and for keys read from properties and JSON files.
+  The behaviour is otherwise unchanged; invalid keys will be rejected in the next major version
+* Added `ConfigKeyHelper.VALUE_MAX_LENGTH` (4,194,304 characters, the same as for the ph-oton user settings), `ConfigKeyHelper.isValidValueLength` and `ConfigKeyHelper.warnOnceOnTooLongValue`.
+  `ph-config` now logs a warning (once per key) for configuration values that are longer - both for values looked up via `Config` and for values read from properties and JSON files.
+  Such values will be ignored in the next major version
+
 v12.9.1 - 2026-12-07
 * **`SimpleLSResourceResolver` no longer loads external DTDs by default.**
   A DTD is requested from an `LSResourceResolver` e.g. by a `DOCTYPE` in an XML Schema; it is now answered with an empty DTD, so that no local files are read (remote files were already blocked).

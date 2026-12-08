@@ -17,6 +17,71 @@ See `ConfigFactory.getDefaultConfig ()` for the starting point. By default the f
 * Note: The usage of variable default values (as in `${xyz:default}`) is available since v11.1.11 (See below)
 * Note: The JSON configuration sources (priorities 195 and 185) are only available if the `ph-config-json` module is on the classpath. Without it, the default configuration only loads `.properties` files.
 
+## Configuration key names
+
+Since ph-config 12.9.2 configuration keys are checked against a strict naming rule. The same rule is used for the per-user settings of ph-oton (since 10.10.0), so that both stay consistent.
+
+A valid configuration key
+* consists of dot separated parts made of lower case ASCII letters (`a`-`z`), digits (`0`-`9`), `_` and `-`
+* starts with a letter
+* has no dot at the start or at the end and contains no `..`
+* is at most 255 characters long (`ConfigKeyHelper.KEY_MAX_LENGTH`)
+
+This is the regular expression `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` (`ConfigKeyHelper.KEY_REGEX`).
+
+Examples of valid keys: `ui.help.extended`, `datatables.page-size`, `smp.backend`, `x_int`.
+Examples of invalid keys: `UI.Help` (upper case), `0abc` (starts with a digit), `a..b`, `a.`, `a b`.
+
+The unified form of a key is the key trimmed and lower cased with `Locale.ROOT`. A key is only valid as it is, if it is already in its unified form.
+
+### Current behaviour: warn only
+
+In v12.x invalid keys only lead to a warning. The behaviour is otherwise unchanged: keys are neither trimmed nor lower cased, lookups stay case sensitive and nothing is rejected.
+
+A warning is logged
+* for every key looked up via `Config`, `ConfigWithFallback`, `ConfigSubset` and `ConfigSubsetWithFallback` (`getConfiguredValue`, `containsConfiguredValue` and all methods based on them, including variables like `${name}`). For a `ConfigSubset` the key including the prefix is checked.
+* for every key read from a properties file (`ConfigurationSourceProperties`) or a JSON file (`ConfigurationSourceJson`), when the file is loaded and when it is reloaded. For the `$count` keys that the JSON source creates for arrays, only the array key itself is checked.
+
+Keys of system properties, environment variables and `ConfigurationSourceFunction` are only checked when they are looked up.
+
+The warning is logged only once per key (for the whole JVM), so the log is not flooded. It distinguishes between keys that are only not in their unified form (e.g. `Ui.Help`) and keys that are invalid even after trimming and lower casing.
+
+### Next major version: reject
+
+In the next major version invalid keys will be rejected with an `IllegalArgumentException`, and lookups will be trimmed and case insensitive.
+Note: two keys that only differ in case (e.g. `a.b` and `A.B`) will then collide. Use the warnings to rename such keys in time.
+
+### Maximum value length
+
+Since ph-config 12.9.2 configuration values may be at most 4,194,304 (4 Mi) characters long (`ConfigKeyHelper.VALUE_MAX_LENGTH`).
+This is the same limit as for the ph-oton user settings, so that a configuration value can always be stored as a user setting and the other way round.
+In UTF-8 such a value takes at most 12 MiB, so it fits e.g. into a DB2 `CLOB(16M)` column.
+
+In v12.x a value that is longer only leads to a warning, once per key. The value itself is not logged. It is checked
+* when it is looked up via `Config` (and all classes based on it) - before variables are replaced
+* when a properties or JSON file is loaded or reloaded
+
+In the next major version such values will be ignored with an error log.
+
+### Reusable helper
+
+The class `com.helger.config.ConfigKeyHelper` offers the check for other code:
+
+```java
+// Checks the key as it is - no trimming, no lower casing
+boolean bValid = ConfigKeyHelper.isValidKey ("ui.help.extended");
+// Trims and lower cases the key - null if the result is invalid
+String sUnified = ConfigKeyHelper.getUnifiedKey ("  UI.Help.Extended ");
+// Same, but throws an IllegalArgumentException if the result is invalid
+String sUnified2 = ConfigKeyHelper.getUnifiedKeyOrThrow (sKey);
+// Logs a warning once per key if the key is invalid; returns true if a warning was logged
+ConfigKeyHelper.warnOnceOnInvalidKey (sKey, "read from my source");
+// Checks the maximum value length
+boolean bValidLength = ConfigKeyHelper.isValidValueLength (sValue);
+// Logs a warning once per key if the value is too long; returns true if a warning was logged
+ConfigKeyHelper.warnOnceOnTooLongValue (sKey, sValue, "read from my source");
+```
+
 ## Environment Variables
 
 The name of the respective environment variables are created using `EnvVarHelper.getUnifiedSysEnvName` - they are basically mapped onto the regular expression `[A-Z_]+[A-Z0-9_]*` - each unsupported character is replaced with an underscore character (`_`).
