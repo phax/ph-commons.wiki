@@ -7,13 +7,15 @@
 
 # Releases
 
-v12.9.2 - work in progress
+v12.9.2 - 2026-12-12
 * Added the new class `ConfigKeyHelper` in `ph-config` with `isValidKey`, `getUnifiedKey`, `getUnifiedKeyOrThrow` and `warnOnceOnInvalidKey` to check configuration key names against the rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` with at most 255 characters (the same rule as the ph-oton user settings) - see [#69](https://github.com/phax/ph-commons/issues/69)
 * `ph-config` now logs a warning (once per key) for configuration keys that are invalid or not lower case - both for keys looked up via `Config` and for keys read from properties and JSON files.
   The behaviour is otherwise unchanged; invalid keys will be rejected in the next major version
 * Added `ConfigKeyHelper.VALUE_MAX_LENGTH` (4,194,304 characters, the same as for the ph-oton user settings), `ConfigKeyHelper.isValidValueLength` and `ConfigKeyHelper.warnOnceOnTooLongValue`.
   `ph-config` now logs a warning (once per key) for configuration values that are longer - both for values looked up via `Config` and for values read from properties and JSON files.
   Such values will be ignored in the next major version
+* Added the new class `CCommonsVersion` in `ph-base` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-commons-version.properties`
+* Added the new class `BuildVersionInfo` in `ph-base` with `readFromClassPath (Class, String)` to read the version and build timestamp of a library from a Maven filtered properties file (keys `version` and `timestamp`)
 
 v12.9.1 - 2026-12-07
 * **`SimpleLSResourceResolver` no longer loads external DTDs by default.**
@@ -305,7 +307,7 @@ v12.5.0 - 2026-09-21
       Note that `XMLSchemaValidationHelper.validate (...)` reports a blocked external entity as an `IllegalArgumentException` and not in the error list, because that is how it handles all fatal parsing errors.
     * Added a secure StAX factory, which `ph-xml` was missing completely: `XMLFactory.createDefaultXMLInputFactory ()` and `XMLFactory.defaultCustomizeXMLInputFactory (XMLInputFactory)` disable `supportDTD` and `isSupportingExternalEntities` and install the new `com.helger.xml.stax.EmptyXMLResolver` as a non-bypassable floor, for implementations that ignore `supportDTD`.
       Contrary to all other XML APIs, StAX defines no `FEATURE_SECURE_PROCESSING` counterpart, so the limits on the internal entity expansion remain the ones of the implementation (see `XMLSystemProperties` for the JDK ones).
-* Added `IPagingSpec.get(StartIndex|MaxCount)AsInt` overloads for all consumers bound to int range.   
+* Added `IPagingSpec.get(StartIndex|MaxCount)AsInt` overloads for all consumers bound to int range.  
 * **Incompatible change**: `CompareHelper.compareTrueBeforeFalse (boolean, boolean)` and `compareFalseBeforeTrue (boolean, boolean)` did the exact opposite of what their names say - `compareTrueBeforeFalse` sorted `false` first and vice versa.
   Both now match their names (the Javadoc of `compareFalseBeforeTrue` was wrong as well and now reads "false before true").
   The only affected caller inside ph-commons is `MutableBoolean.compareTo (MutableBoolean)`, which now sorts `false` before `true`, consistent with `Boolean.compareTo`.
