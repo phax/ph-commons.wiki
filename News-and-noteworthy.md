@@ -11,6 +11,8 @@ v12.9.3 - work in progress
 * Deprecated quoting the whole HTTP header value in `HttpHeaderMap` for removal: `DEFAULT_QUOTE_IF_NECESSARY`, `getUnifiedValue (String, boolean)` and the `bQuoteIfNecessary` overloads of `forEachSingleHeader`, `forEachHeaderLine` and `getAllHeaderLines`.
   It created invalid values for most structured headers (e.g. `"multipart/related; boundary=..."`), as HTTP allows quoted strings only in specific places such as parameter values (RFC 9110, section 5.6.4).
   Use `getUnifiedValue (String)`, which still replaces `\r`, `\n` and `\t`, and quote parameter values with `EMimeQuoting.QUOTED_STRING` or the `MimeType` parameters - see [#71](https://github.com/phax/ph-commons/issues/71)
+* Added `XMLWriterSettings.setMaskLineBreaksInAttributeValues (boolean)` (default `true`). When disabled, `\n` and `\r\n` in attribute values are written literally instead of as `&#xA;`, which keeps e.g. long XPath expressions readable.
+  This is lossy, as an XML parser normalises literal line breaks in attribute values to spaces. A `\r` on its own and `\t` keep their character references - see [#70](https://github.com/phax/ph-commons/issues/70)
 
 v12.9.2 - 2026-12-12
 * Added the new class `ConfigKeyHelper` in `ph-config` with `isValidKey`, `getUnifiedKey`, `getUnifiedKeyOrThrow` and `warnOnceOnInvalidKey` to check configuration key names against the rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` with at most 255 characters (the same rule as the ph-oton user settings) - see [#69](https://github.com/phax/ph-commons/issues/69)
