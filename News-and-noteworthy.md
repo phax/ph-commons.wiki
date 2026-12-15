@@ -7,6 +7,11 @@
 
 # Releases
 
+v12.9.3 - work in progress
+* Deprecated quoting the whole HTTP header value in `HttpHeaderMap` for removal: `DEFAULT_QUOTE_IF_NECESSARY`, `getUnifiedValue (String, boolean)` and the `bQuoteIfNecessary` overloads of `forEachSingleHeader`, `forEachHeaderLine` and `getAllHeaderLines`.
+  It created invalid values for most structured headers (e.g. `"multipart/related; boundary=..."`), as HTTP allows quoted strings only in specific places such as parameter values (RFC 9110, section 5.6.4).
+  Use `getUnifiedValue (String)`, which still replaces `\r`, `\n` and `\t`, and quote parameter values with `EMimeQuoting.QUOTED_STRING` or the `MimeType` parameters - see [#71](https://github.com/phax/ph-commons/issues/71)
+
 v12.9.2 - 2026-12-12
 * Added the new class `ConfigKeyHelper` in `ph-config` with `isValidKey`, `getUnifiedKey`, `getUnifiedKeyOrThrow` and `warnOnceOnInvalidKey` to check configuration key names against the rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` with at most 255 characters (the same rule as the ph-oton user settings) - see [#69](https://github.com/phax/ph-commons/issues/69)
 * `ph-config` now logs a warning (once per key) for configuration keys that are invalid or not lower case - both for keys looked up via `Config` and for keys read from properties and JSON files.
