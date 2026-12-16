@@ -7,7 +7,8 @@
 
 # Releases
 
-v12.9.3 - work in progress
+v12.9.3 - 2026-12-16
+* Added `LogEscapeHelper` in `com.helger.base.log` to escape control characters and Unicode line separators in values that are written into log messages (CWE-117 log injection). `getEscaped` escapes them as `\r`, `\n`, `\t` or `\uXXXX`, and `containsCharToEscape` can be used to reject single line values like identifiers
 * Deprecated quoting the whole HTTP header value in `HttpHeaderMap` for removal: `DEFAULT_QUOTE_IF_NECESSARY`, `getUnifiedValue (String, boolean)` and the `bQuoteIfNecessary` overloads of `forEachSingleHeader`, `forEachHeaderLine` and `getAllHeaderLines`.
   It created invalid values for most structured headers (e.g. `"multipart/related; boundary=..."`), as HTTP allows quoted strings only in specific places such as parameter values (RFC 9110, section 5.6.4).
   Use `getUnifiedValue (String)`, which still replaces `\r`, `\n` and `\t`, and quote parameter values with `EMimeQuoting.QUOTED_STRING` or the `MimeType` parameters - see [#71](https://github.com/phax/ph-commons/issues/71)
