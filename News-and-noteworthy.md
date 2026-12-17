@@ -7,6 +7,10 @@
 
 # Releases
 
+v12.9.4 - work in progress
+* `ConfigKeyHelper.warnOnceOnInvalidKey` no longer warns for configuration keys that only differ in case from a valid key (e.g. `http.useDNSClientCache`), as such keys will keep working when lookups become case insensitive in the next major version.
+  Keys with leading or trailing whitespace and invalid keys still log a warning
+
 v12.9.3 - 2026-12-16
 * Added `LogEscapeHelper` in `com.helger.base.log` to escape control characters and Unicode line separators in values that are written into log messages (CWE-117 log injection). `getEscaped` escapes them as `\r`, `\n`, `\t` or `\uXXXX`, and `containsCharToEscape` can be used to reject single line values like identifiers
 * Deprecated quoting the whole HTTP header value in `HttpHeaderMap` for removal: `DEFAULT_QUOTE_IF_NECESSARY`, `getUnifiedValue (String, boolean)` and the `bQuoteIfNecessary` overloads of `forEachSingleHeader`, `forEachHeaderLine` and `getAllHeaderLines`.
