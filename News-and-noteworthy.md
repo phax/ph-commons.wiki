@@ -7,18 +7,43 @@
 
 # Releases
 
-v12.9.4 - work in progress
+v12.9.4 - 2026-12-19
 * `ConfigKeyHelper.warnOnceOnInvalidKey` no longer warns for configuration keys that only differ in case from a valid key (e.g. `http.useDNSClientCache`), as such keys will keep working when lookups become case insensitive in the next major version.
   Keys with leading or trailing whitespace and invalid keys still log a warning
 * Added the optional `value` to `@Immutable`, `@ThreadSafe` and `@NotThreadSafe`, for a developer comment explaining the thread-safety contract (e.g. `@NotThreadSafe ("Hands out the mutable process identifiers")`)
+* `ph-http` now escapes values from HTTP headers with `LogEscapeHelper` before logging them (`HttpDigestAuth`, the `Forwarded` header parser, `AcceptMimeTypeHandler` and `AcceptEncodingHandler`).
+  `HttpBasicAuth` no longer logs the header value or the encoded credentials at all
+* Fixed the logger of `HttpBasicAuth`, which was created for `HttpDigestAuth`
+* `BasicAuthServerBuilder`, `DigestAuthServerBuilder` and `CacheControlBuilder` now implement `IBuilder <String>`.
+  Added `CacheControlBuilder.build ()`, which returns the same as `getAsHTTPHeaderValue ()`
+* `PasswordSalt` now copies the byte array passed to its constructor
+* `MimeTypeInfo` is now correctly declared `@NotThreadSafe` instead of `@Immutable`
+* Deprecated the `append...` methods of `IMicroNode` for removal (deprecated without `forRemoval` since v12.0.0) - use the respective `add...` methods instead
+* Removed the stale `META-INF/services` files for the no longer existing equals and hash code SPIs from `ph-jaxb-adapter`
+* Added the missing stream ownership annotations (`@WillClose`, `@WillNotClose`, `@WillCloseWhenClosed`) to the stream, reader and writer parameters in `ph-base`, `ph-io`, `ph-security` and `ph-xml`
+* `JsonParserSettings` now implements `ICloneable` (`getClone ()`)
+* Added the read-only interface `IZipWalkerSettings`, implemented by `ZipWalkerSettings`
+* `CommonsMock.Param.toString ()` now uses the common `ToStringGenerator` format
+* Added the missing `@Immutable`, `@ThreadSafe` and `@NotThreadSafe` annotations to all public classes, and missing `@NonNull`/`@Nullable` and `@ReturnsMutableCopy`/`@ReturnsMutableObject` annotations
+* `IHasID.getID ()` and `IMicroNode.getNodeValue ()` are now annotated `@NonNull`, `IPair.getFirst ()`/`getSecond ()` are annotated `@Nullable`
+* `KeyStoreDescriptor`, `TrustStoreDescriptor` and `KeyStoreAndKeyDescriptor` now load the key store and key under a lock, so they are loaded only once also with concurrent access
+* The fallback zone offset suppliers of `AdapterOffsetDate`, `AdapterOffsetDateTime` and `AdapterOffsetTime` are now guarded by a lock
+* Fixed a race condition in `TypeConverterRuleFixedSourceAnyDestination`: concurrent conversions of the same source type to different destination types could return the wrong type
+* `PDTZoneID.getDefaultZoneIDs ()` now returns a copy of the internal list
+* `LoadedKey` and `LoadedKeyStore` now copy the error parameters passed in
+* `AbstractRFC1522Codec`, `RFC1522BCodec` and `StringInputStreamProvider` are now `@Immutable`
+* The getters of `CholeskyDecomposition`, `EigenvalueDecomposition` and `SingularValueDecomposition` that share internal data are now documented as such
 
 v12.9.3 - 2026-12-16
-* Added `LogEscapeHelper` in `com.helger.base.log` to escape control characters and Unicode line separators in values that are written into log messages (CWE-117 log injection). `getEscaped` escapes them as `\r`, `\n`, `\t` or `\uXXXX`, and `containsCharToEscape` can be used to reject single line values like identifiers
+* Added `LogEscapeHelper` in `com.helger.base.log` to escape control characters and Unicode line separators in values that are written into log messages (CWE-117 log injection).
+  `getEscaped` escapes them as `\r`, `\n`, `\t` or `\uXXXX`, and `containsCharToEscape` can be used to reject single line values like identifiers
 * Deprecated quoting the whole HTTP header value in `HttpHeaderMap` for removal: `DEFAULT_QUOTE_IF_NECESSARY`, `getUnifiedValue (String, boolean)` and the `bQuoteIfNecessary` overloads of `forEachSingleHeader`, `forEachHeaderLine` and `getAllHeaderLines`.
   It created invalid values for most structured headers (e.g. `"multipart/related; boundary=..."`), as HTTP allows quoted strings only in specific places such as parameter values (RFC 9110, section 5.6.4).
   Use `getUnifiedValue (String)`, which still replaces `\r`, `\n` and `\t`, and quote parameter values with `EMimeQuoting.QUOTED_STRING` or the `MimeType` parameters - see [#71](https://github.com/phax/ph-commons/issues/71)
-* Added `XMLWriterSettings.setMaskLineBreaksInAttributeValues (boolean)` (default `true`). When disabled, `\n` and `\r\n` in attribute values are written literally instead of as `&#xA;`, which keeps e.g. long XPath expressions readable.
-  This is lossy, as an XML parser normalises literal line breaks in attribute values to spaces. A `\r` on its own and `\t` keep their character references - see [#70](https://github.com/phax/ph-commons/issues/70)
+* Added `XMLWriterSettings.setMaskLineBreaksInAttributeValues (boolean)` (default `true`).
+  When disabled, `\n` and `\r\n` in attribute values are written literally instead of as `&#xA;`, which keeps e.g. long XPath expressions readable.
+  This is lossy, as an XML parser normalises literal line breaks in attribute values to spaces.
+  A `\r` on its own and `\t` keep their character references - see [#70](https://github.com/phax/ph-commons/issues/70)
 
 v12.9.2 - 2026-12-12
 * Added the new class `ConfigKeyHelper` in `ph-config` with `isValidKey`, `getUnifiedKey`, `getUnifiedKeyOrThrow` and `warnOnceOnInvalidKey` to check configuration key names against the rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*` with at most 255 characters (the same rule as the ph-oton user settings) - see [#69](https://github.com/phax/ph-commons/issues/69)
