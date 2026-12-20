@@ -7,6 +7,11 @@
 
 # Releases
 
+v12.9.5 - work in progress
+* Added the optional `threadSafety` to `@IsSPIInterface` (new enum `ESPIThreadSafety` with `REQUIRED`, `NOT_REQUIRED` and `UNSPECIFIED`, the default), stating whether implementations of the SPI interface must be thread-safe
+* `@Immutable`, `@ThreadSafe` and `@NotThreadSafe` now have runtime retention (was class retention), so that they can be checked via reflection
+* `SPITestHelper` warns about implementations of an SPI interface with `threadSafety = REQUIRED` that are not annotated `@ThreadSafe` or `@Immutable` (or inherit it from a superclass). Added `SPITestHelper.isThreadSafetyRequirementFulfilled`
+
 v12.9.4 - 2026-12-19
 * `ConfigKeyHelper.warnOnceOnInvalidKey` no longer warns for configuration keys that only differ in case from a valid key (e.g. `http.useDNSClientCache`), as such keys will keep working when lookups become case insensitive in the next major version.
   Keys with leading or trailing whitespace and invalid keys still log a warning
