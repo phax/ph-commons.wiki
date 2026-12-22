@@ -8,6 +8,9 @@
 # Releases
 
 v12.9.5 - work in progress
+* The errors created by `AbstractTransformErrorListener` (and therefore by `CollectingTransformErrorListener`, `WrappedCollectingTransformErrorListener` and `LoggingTransformErrorListener`) are now of the new type `TransformError` (a `SingleError` with the linked `TransformerException` available via `getLinkedTransformerException()`), so that diagnostics of the XSLT processor can be told apart from other errors without evaluating the error text.
+  They now have an error ID: `TransformError.ERROR_ID_TRANSFORMATION_WARNING`, `ERROR_ID_TRANSFORMATION_ERROR` or `ERROR_ID_TRANSFORMATION_FATAL_ERROR`.
+  Subclasses can provide a more specific error ID by overriding the new method `getErrorID(TransformerException, String)`
 * Added the optional `threadSafety` to `@IsSPIInterface` (new enum `ESPIThreadSafety` with `REQUIRED`, `NOT_REQUIRED` and `UNSPECIFIED`, the default), stating whether implementations of the SPI interface must be thread-safe
 * `@Immutable`, `@ThreadSafe` and `@NotThreadSafe` now have runtime retention (was class retention), so that they can be checked via reflection
 * `SPITestHelper` warns about implementations of an SPI interface with `threadSafety = REQUIRED` that are not annotated `@ThreadSafe` or `@Immutable` (or inherit it from a superclass). Added `SPITestHelper.isThreadSafetyRequirementFulfilled`
