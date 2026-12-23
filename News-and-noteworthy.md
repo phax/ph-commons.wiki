@@ -13,6 +13,10 @@ v12.9.5 - work in progress
   Subclasses can provide a more specific error ID by overriding the new method `getErrorID(TransformerException, String)`
 * Added the optional `threadSafety` to `@IsSPIInterface` (new enum `ESPIThreadSafety` with `REQUIRED`, `NOT_REQUIRED` and `UNSPECIFIED`, the default), stating whether implementations of the SPI interface must be thread-safe
 * `@Immutable`, `@ThreadSafe` and `@NotThreadSafe` now have runtime retention (was class retention), so that they can be checked via reflection
+* Moved `ITableColumn`, `SortColumn` and `TableColumnHelper` from ph-oton-core (`com.helger.photon.core.paging`) to `ph-collection` (`com.helger.collection.paging`), so that they can be used without ph-oton, e.g. in REST services.
+  The ph-oton types are deprecated for removal
+* `ESortOrder` now implements `IHasID <String>` with the IDs `asc` and `desc`. Added `ESortOrder.getFromIDOrNull (String)` and `ESortOrder.getFromIDOrDefault (String, ESortOrder)`
+* Added the textual representation of a `SortField` for e.g. HTTP query parameters: `SortField.getAsString ()` creates `name:asc` respectively `name:desc`, and `SortField.parseOrNull (String)` parses it back (the sort order is optional and defaults to ascending)
 * `SPITestHelper` warns about implementations of an SPI interface with `threadSafety = REQUIRED` that are not annotated `@ThreadSafe` or `@Immutable` (or inherit it from a superclass). Added `SPITestHelper.isThreadSafetyRequirementFulfilled`
 
 v12.9.4 - 2026-12-19
