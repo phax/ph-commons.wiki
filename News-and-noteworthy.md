@@ -19,6 +19,7 @@ v12.9.5 - work in progress
 * Added the textual representation of a `SortField` for e.g. HTTP query parameters: `SortField.getAsString ()` creates `name:asc` respectively `name:desc`, and `SortField.parseOrNull (String)` parses it back (the sort order is optional and defaults to ascending)
 * `SPITestHelper` warns about implementations of an SPI interface with `threadSafety = REQUIRED` that are not annotated `@ThreadSafe` or `@Immutable` (or inherit it from a superclass). Added `SPITestHelper.isThreadSafetyRequirementFulfilled`
 * All methods that always throw an `UnsupportedOperationException` are annotated with `@UnsupportedOperation` (e.g. in `AbstractSoftMap`, `FilterIterator`, the `ph-cache` cache implementations and `EMimeQuoting`)
+* `CSVParser.parseLineMulti` no longer copies a quoted field spanning multiple lines on every line break, so that parsing such fields takes linear instead of quadratic time and memory (see [PR #72](https://github.com/phax/ph-commons/pull/72) - thanks to @wissaaamm)
 
 v12.9.4 - 2026-12-19
 * `ConfigKeyHelper.warnOnceOnInvalidKey` no longer warns for configuration keys that only differ in case from a valid key (e.g. `http.useDNSClientCache`), as such keys will keep working when lookups become case insensitive in the next major version.
